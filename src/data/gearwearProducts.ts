@@ -16,7 +16,6 @@ import cg4Img from '../assets/images/cg4.png';
 import cg5Img from '../assets/images/cg5.png';
 
 // Cycling Gloves Assets
-import cy1Img from '../assets/images/cycling_glove_safetyline_1.png';
 import cy2Img from '../assets/images/cycling_glove_safetyline_2.png';
 import cy4Img from '../assets/images/cycling_glove_safetyline_4.png';
 import cy6Img from '../assets/images/cycling_glove_safetyline_6.png';
@@ -218,33 +217,6 @@ export const gearwearProducts: Product[] = [
   },
 
   // Cycling Gloves Category (GW-CG)
-  {
-    id: 'prod-cg-01',
-    name: 'Safety Line Pro-Aero Carbon Cycling Gloves',
-    slug: 'safety-line-pro-aero-carbon-cycling-gloves',
-    categoryId: 'cat-gearwear',
-    categoryName: 'Gearwear',
-    subcategory: 'cycling-gloves',
-    shortDescription: 'Professional aerodynamic road cycling gloves featuring multi-density 5mm shock-absorbing gel palm pads, moisture-wicking micro-mesh, and Safety Line pull-tab release.',
-    longDescription: 'Professional aerodynamic road cycling gloves engineered for high-cadence road racing, time trials, and criteriums. Built with multi-density 5mm shock-absorbing gel palm pads to eliminate ulnar nerve pressure, 4-way stretch breathable micro-mesh backhand, and embroidered Safety Line SL emblem.',
-    material: 'Microfiber Synthetic Leather, Gel Padding & Breathable Aero Mesh',
-    sizes: ['XS', 'S', 'M', 'L', 'XL'],
-    colors: ['Carbon Black / Neon Yellow Aero', 'Team Edition'],
-    features: [
-      'Multi-zone anatomical silicone gel pads shielding the ulnar nerve',
-      '4-way stretch aerodynamic micro-mesh back for continuous cooling',
-      'Finger pull-loops and wrist tab for effortless removal',
-      'Absorbent micro-fleece thumb panel for sweat clearance'
-    ],
-    productCode: 'GW-CG-01',
-    status: 'Active',
-    displayOrder: 1,
-    coverImage: cy1Img,
-    galleryImages: [cy1Img],
-    seoTitle: 'Safety Line Pro-Aero Carbon Cycling Gloves | UCI Pro',
-    seoDescription: 'Professional aerodynamic road cycling gloves with shock-absorbing gel palm and aero mesh.',
-    createdAt: '2026-03-14T08:00:00.000Z'
-  },
   {
     id: 'prod-cg-02',
     name: 'Safety Line Veloce Signal Aero Cycling Gloves',

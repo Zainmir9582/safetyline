@@ -5,7 +5,7 @@ import mechanicsGlovesImg from '../assets/images/mechanics_glove_1.png';
 import tacticalPoliceGlovesImg from '../assets/images/blank_police_glove_1792247591145.jpg';
 import motorcarsGlovesImg from '../assets/images/blank_racing_glove_1792247541163.jpg';
 import cg1Img from '../assets/images/cg1.png';
-import cyclingGlovesImg from '../assets/images/cycling_glove_safetyline_1.png';
+import cyclingGlovesImg from '../assets/images/cycling_gloves_safetyline_10.png';
 import roadCyclingImg from '../assets/images/blank_road_cycling_1792247567857.jpg';
 import weightLiftingImg from '../assets/images/weight_lifting_1.png';
 import tacticalGlovesImg from '../assets/images/blank_tactical_glove_1792247540904.jpg';

@@ -15,7 +15,7 @@ import { getGearwearWindowBySlug } from './data/gearwearWindows';
 import { getAccessoriesWindowBySlug } from './data/accessoriesWindows';
 import { Award, ArrowRight } from 'lucide-react';
 
-const LOCAL_STORAGE_PRODUCTS_KEY = 'safetyline_catalogue_v30';
+const LOCAL_STORAGE_PRODUCTS_KEY = 'safetyline_catalogue_v31';
 
 export default function App() {
   const currentPath = usePath();
@@ -24,6 +24,7 @@ export default function App() {
   const [products, setProducts] = useState<Product[]>(() => {
     try {
       // Clear legacy storage keys that may have cached previous products
+      localStorage.removeItem('safetyline_catalogue_v30');
       localStorage.removeItem('safetyline_catalogue_v29');
       localStorage.removeItem('safetyline_catalogue_v28');
       localStorage.removeItem('safetyline_catalogue_v27');

@@ -38,7 +38,6 @@ import cg4SlideImg from '../assets/images/cg4_slide.png';
 import cg5SlideImg from '../assets/images/cg5_slide.png';
 
 // Cycling Gloves Assets
-import cy1Img from '../assets/images/cycling_glove_safetyline_1.png';
 import cy2Img from '../assets/images/cycling_glove_safetyline_2.png';
 import cy4Img from '../assets/images/cycling_glove_safetyline_4.png';
 import cy6Img from '../assets/images/cycling_glove_safetyline_6.png';
@@ -161,20 +160,6 @@ export const CAR_RACING_GLOVE_MODELS: CarRacingGloveSpec[] = [
 ];
 
 export const CYCLING_GLOVE_MODELS: CarRacingGloveSpec[] = [
-  {
-    code: 'GW-CG-01',
-    name: 'Safety Line Pro-Aero Carbon Cycling Gloves',
-    livery: 'Carbon Black / Neon Yellow Aero',
-    image: cy1Img,
-    slideImage: cy1Img,
-    badge: 'UCI Pro Aero',
-    flameRating: 'UV Solar Block UPF 50+ Certified',
-    palmMatrix: 'Gel-Padded Non-Slip Microfiber Grip with Ulnar Nerve Protection',
-    seamType: 'Ergonomic 4-Way Stretch Breathable Mesh with Low-Profile Seams',
-    knuckleArmor: 'Ventilated Air-Mesh Dorsal Shield with Pull Tabs',
-    targetDiscipline: 'Road Cycling, Criterium & Time Trial',
-    summary: 'Professional aerodynamic road cycling gloves featuring multi-density 5mm shock-absorbing gel palm pads, moisture-wicking micro-mesh, and Safety Line pull-tab release.'
-  },
   {
     code: 'GW-CG-02',
     name: 'Safety Line Veloce Signal Aero Cycling Gloves',
