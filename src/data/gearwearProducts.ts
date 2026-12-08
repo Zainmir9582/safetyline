@@ -20,7 +20,6 @@ import cy1Img from '../assets/images/cycling_glove_safetyline_1.png';
 import cy2Img from '../assets/images/cycling_glove_safetyline_2.png';
 import cy3Img from '../assets/images/cycling_glove_safetyline_3.png';
 import cy4Img from '../assets/images/cycling_glove_safetyline_4.png';
-import cy5Img from '../assets/images/cycling_glove_safetyline_5.png';
 import cy6Img from '../assets/images/cycling_glove_safetyline_6.png';
 import cy9Img from '../assets/images/cycling_glove_safetyline_9.png';
 
@@ -325,33 +324,6 @@ export const gearwearProducts: Product[] = [
     seoTitle: 'Safety Line Endurance Gel Road Cycling Gloves | White',
     seoDescription: 'Endurance road cycling gloves with vibration isolation and gel padding.',
     createdAt: '2026-03-15T08:00:00.000Z'
-  },
-  {
-    id: 'prod-cg-05',
-    name: 'Safety Line Grand Prix Monza Aero Cycling Gloves',
-    slug: 'safety-line-grand-prix-monza-aero-cycling-gloves',
-    categoryId: 'cat-gearwear',
-    categoryName: 'Gearwear',
-    subcategory: 'cycling-gloves',
-    shortDescription: 'Championship-tier cycling gloves designed with radiant Monza Red aero backing, dual-density gel cushioning, and official Safety Line branding.',
-    longDescription: 'Championship-tier cycling gloves designed with radiant Monza Red aero backing, dual-density gel cushioning, Kevlar® reinforced thumb saddle, and official Safety Line branding.',
-    material: 'Dual-Density Gel, Kevlar® Thumb Saddle & Monza Red Aero Knit',
-    sizes: ['XS', 'S', 'M', 'L', 'XL'],
-    colors: ['Championship Monza Red / Black'],
-    features: [
-      'Dual-density ergonomic gel palm with Kevlar® thumb saddle',
-      'Pre-curved articulated finger sidewalls for racing grip',
-      'Breathable aero fabric with pull tab gauntlet',
-      'UPF 50+ solar barrier protection'
-    ],
-    productCode: 'GW-CG-05',
-    status: 'Active',
-    displayOrder: 5,
-    coverImage: cy5Img,
-    galleryImages: [cy5Img],
-    seoTitle: 'Safety Line Grand Prix Monza Aero Cycling Gloves | Red',
-    seoDescription: 'Championship Monza Red cycling gloves with dual-density gel palm and Kevlar saddle.',
-    createdAt: '2026-03-15T12:00:00.000Z'
   },
   {
     id: 'prod-cg-06',

@@ -42,7 +42,6 @@ import cy1Img from '../assets/images/cycling_glove_safetyline_1.png';
 import cy2Img from '../assets/images/cycling_glove_safetyline_2.png';
 import cy3Img from '../assets/images/cycling_glove_safetyline_3.png';
 import cy4Img from '../assets/images/cycling_glove_safetyline_4.png';
-import cy5Img from '../assets/images/cycling_glove_safetyline_5.png';
 import cy6Img from '../assets/images/cycling_glove_safetyline_6.png';
 import cy9Img from '../assets/images/cycling_glove_safetyline_9.png';
 
@@ -201,20 +200,6 @@ export const CYCLING_GLOVE_MODELS: CarRacingGloveSpec[] = [
     knuckleArmor: 'Breathable Stretch Vent Backing',
     targetDiscipline: 'Century Rides, Gran Fondo & Ultra Endurance',
     summary: 'Engineered for long-distance century rides and Gran Fondo racing. Features advanced gel vibration damping, absorbent micro-fleece thumb wipe, and secure velcro closure.'
-  },
-  {
-    code: 'GW-CG-05',
-    name: 'Safety Line Grand Prix Monza Aero Cycling Gloves',
-    livery: 'Championship Monza Red / Black',
-    image: cy5Img,
-    slideImage: cy5Img,
-    badge: 'Grand Prix Edition',
-    flameRating: 'UPF 50+ Sun & Wind Barrier',
-    palmMatrix: 'Dual-Density Ergonomic Gel Palm with Kevlar® Thumb Saddle',
-    seamType: 'Pre-Curved Articulated Finger Sidewalls',
-    knuckleArmor: 'Breathable Aero Fabric with Pull Tab Gauntlet',
-    targetDiscipline: 'Sprint Circuit, Road & Track Racing',
-    summary: 'Championship-tier cycling gloves designed with radiant Monza Red aero backing, dual-density gel cushioning, and official Safety Line branding.'
   },
   {
     code: 'GW-CG-06',
