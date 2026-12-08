@@ -40,11 +40,12 @@ import cg5SlideImg from '../assets/images/cg5_slide.png';
 // Cycling Gloves Assets
 import cy1Img from '../assets/images/cycling_glove_safetyline_1.png';
 import cy2Img from '../assets/images/cycling_glove_safetyline_2.png';
-import cy3Img from '../assets/images/cycling_glove_safetyline_3.png';
 import cy4Img from '../assets/images/cycling_glove_safetyline_4.png';
 import cy5Img from '../assets/images/cycling_glove_safetyline_5.png';
 import cy6Img from '../assets/images/cycling_glove_safetyline_6.png';
 import cy9Img from '../assets/images/cycling_glove_safetyline_9.png';
+import cy10Img from '../assets/images/cycling_gloves_safetyline_10.jpeg';
+import cy11Img from '../assets/images/cycling_gloves_safetyline_11.jpeg';
 
 // Golf Gloves Assets
 import gg1Img from '../assets/images/golf_glove_1.png';
@@ -187,7 +188,20 @@ export const CYCLING_GLOVE_MODELS: CarRacingGloveSpec[] = [
     targetDiscipline: 'Road Racing, Criterium & Night Training',
     summary: 'High-visibility aerodynamic cycling gloves engineered with fluorescent signal accents, shock-absorbing gel palm pads, and breathable stretch airflow mesh.'
   },
-
+  {
+    code: 'GW-CG-03',
+    name: 'Safety Line Stealth Pro Road Cycling Gloves',
+    livery: 'Stealth Black / Reflex White',
+    image: cy10Img,
+    slideImage: cy10Img,
+    badge: 'Stealth Half-Finger',
+    flameRating: 'Reinforced Suede & Ribbed Mesh',
+    palmMatrix: 'Anatomical Silicon Hex Grip Palm with Foam Protection',
+    seamType: 'Low-Profile Flatlock Aero Seams with Velcro Wrist Strap',
+    knuckleArmor: 'Padded Metacarpal Cushion & Air Vents',
+    targetDiscipline: 'Road Sprints, Urban Cycling & Endurance Training',
+    summary: 'Sleek stealth black half-finger cycling gloves featuring high-traction silicone hex palm grip, padded knuckle protection, and embroidered Safety Line wrist closure.'
+  },
   {
     code: 'GW-CG-04',
     name: 'Safety Line Endurance Gel Road Cycling Gloves',
@@ -243,6 +257,20 @@ export const CYCLING_GLOVE_MODELS: CarRacingGloveSpec[] = [
     knuckleArmor: 'TPR Impact Guards & Flexible Mesh',
     targetDiscipline: 'Gravel Grinding, Cyclocross & Mountain Biking',
     summary: 'Rugged all-weather gravel and cross-country cycling gloves built with abrasion-resistant palm reinforcement, touchscreen compatibility, and Safety Line wrist security.'
+  },
+  {
+    code: 'GW-CG-11',
+    name: 'Safety Line Trail-Grip Knuckle Armor Cycling Gloves',
+    livery: 'Stealth Matte Black / Safety Line Emblem',
+    image: cy11Img,
+    slideImage: cy11Img,
+    badge: 'Trail-Grip Armor',
+    flameRating: 'High-Abrasion Trail & Road Spec',
+    palmMatrix: 'High-Traction Half-Finger Palm for Brake & Shifter Control',
+    seamType: 'Heavy-Duty Velcro Wrist Closure with SL IND Emblem',
+    knuckleArmor: 'Segmented Dorsal Knuckle Armor & Ribbed Stretch Mesh',
+    targetDiscipline: 'Trail Riding, Gravel Sprints & Urban Commuting',
+    summary: 'All-terrain fingerless cycling gloves featuring padded dorsal knuckle protection, high-traction handlebar grip, and adjustable Safety Line wrist strap.'
   }
 ];
 
