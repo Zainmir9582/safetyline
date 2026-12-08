@@ -21,8 +21,8 @@ import cy2Img from '../assets/images/cycling_glove_safetyline_2.png';
 import cy4Img from '../assets/images/cycling_glove_safetyline_4.png';
 import cy6Img from '../assets/images/cycling_glove_safetyline_6.png';
 import cy9Img from '../assets/images/cycling_glove_safetyline_9.png';
-import cy10Img from '../assets/images/cycling_gloves_safetyline_10.jpeg';
-import cy11Img from '../assets/images/cycling_gloves_safetyline_11.jpeg';
+import cy10Img from '../assets/images/cycling_gloves_safetyline_10.png';
+import cy11Img from '../assets/images/cycling_gloves_safetyline_11.png';
 
 // Golf Gloves Assets
 import gg1Img from '../assets/images/golf_glove_1.png';
