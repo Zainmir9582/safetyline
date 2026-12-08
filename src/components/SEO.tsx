@@ -6,8 +6,8 @@ interface SEOProps {
   keywords?: string;
   image?: string;
   url?: string;
-  type?: string;
-  schema?: Record<string, any> | null;
+  type?: 'website' | 'product';
+  schema?: any;
 }
 
 export default function SEO({
@@ -17,84 +17,93 @@ export default function SEO({
   image = 'https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=1200',
   url,
   type = 'website',
-  schema,
+  schema
 }: SEOProps) {
-  const currentUrl = url || (typeof window !== 'undefined' ? window.location.href : '');
-  const fullTitle = title
-    ? `${title} | Safety Line`
+  const currentUrl = url || window.location.href;
+  const fullTitle = title 
+    ? `${title} | Safety Line` 
     : 'Safety Line | Premium Athletic Gearwear & Luxury Fine Hosiery';
-  const defaultDesc =
-    'Safety Line is a master-engineered B2B digital catalogue and custom manufacturing house specializing in high-compression athletic Gearwear and luxury French/Italian-spun Hosiery.';
-  const finalDesc = description || defaultDesc;
-  const finalKeywords =
-    keywords ||
-    'Safety Line, Gearwear, fine hosiery, elite athletic clothing, compression leggings, cashmere socks, silk lace stockings, premium garments, custom apparel manufacturer, B2B digital catalogue';
+  const defaultDescription = 'Safety Line is a master-engineered B2B digital catalogue and custom manufacturing house specializing in high-compression athletic Gearwear and luxury French/Italian-spun Hosiery.';
+  const fullDescription = description || defaultDescription;
+  const defaultKeywords = 'Safety Line, Gearwear, fine hosiery, elite athletic clothing, compression leggings, cashmere socks, silk lace stockings, premium garments, custom apparel manufacturer, B2B digital catalogue';
+  const fullKeywords = keywords || defaultKeywords;
 
   useEffect(() => {
+    // 1. Update title
     document.title = fullTitle;
 
-    const setMetaTag = (attr: 'name' | 'property', key: string, value: string) => {
-      let tag = document.querySelector(`meta[${attr}="${key}"]`);
-      if (!tag) {
-        tag = document.createElement('meta');
-        tag.setAttribute(attr, key);
-        document.head.appendChild(tag);
+    // 2. Helper to set meta tags
+    const setMetaTag = (nameAttr: string, valueAttr: string, content: string) => {
+      let element = document.querySelector(`meta[${nameAttr}="${valueAttr}"]`);
+      if (!element) {
+        element = document.createElement('meta');
+        element.setAttribute(nameAttr, valueAttr);
+        document.head.appendChild(element);
       }
-      tag.setAttribute('content', value);
+      element.setAttribute('content', content);
     };
 
-    setMetaTag('name', 'description', finalDesc);
-    setMetaTag('name', 'keywords', finalKeywords);
+    // Standard Metas
+    setMetaTag('name', 'description', fullDescription);
+    setMetaTag('name', 'keywords', fullKeywords);
     setMetaTag('name', 'robots', 'index, follow');
 
+    // Open Graph
     setMetaTag('property', 'og:title', fullTitle);
-    setMetaTag('property', 'og:description', finalDesc);
+    setMetaTag('property', 'og:description', fullDescription);
     setMetaTag('property', 'og:image', image);
     setMetaTag('property', 'og:url', currentUrl);
     setMetaTag('property', 'og:type', type);
     setMetaTag('property', 'og:site_name', 'Safety Line');
 
+    // Twitter Card
     setMetaTag('name', 'twitter:card', 'summary_large_image');
     setMetaTag('name', 'twitter:title', fullTitle);
-    setMetaTag('name', 'twitter:description', finalDesc);
+    setMetaTag('name', 'twitter:description', fullDescription);
     setMetaTag('name', 'twitter:image', image);
 
-    const oldScript = document.getElementById('seo-structured-data');
-    if (oldScript) oldScript.remove();
+    // 3. Dynamic JSON-LD structured data injection
+    const existingScript = document.getElementById('seo-structured-data');
+    if (existingScript) {
+      existingScript.remove();
+    }
 
     const defaultSchema = {
       '@context': 'https://schema.org',
       '@type': 'Organization',
-      name: 'Safety Line',
-      url: typeof window !== 'undefined' ? window.location.origin : '',
-      logo: 'https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=200',
-      description: defaultDesc,
-      address: {
+      'name': 'Safety Line',
+      'url': window.location.origin,
+      'logo': 'https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=200',
+      'description': defaultDescription,
+      'address': {
         '@type': 'PostalAddress',
-        streetAddress: 'Safety Line Industrial Complex',
-        addressLocality: 'Sialkot',
-        addressCountry: 'PK',
+        'streetAddress': 'Safety Line Industrial Complex',
+        'addressLocality': 'Sialkot',
+        'addressCountry': 'PK'
       },
-      hasMap: 'https://maps.app.goo.gl/YgFYKJhcfPioRnH27',
-      contactPoint: {
+      'hasMap': 'https://maps.app.goo.gl/YgFYKJhcfPioRnH27',
+      'contactPoint': {
         '@type': 'ContactPoint',
-        telephone: '+92 3040000445',
-        contactType: 'customer service',
-        email: 'info@safetyline-ind.com',
-      },
+        'telephone': '+92 3040000445',
+        'contactType': 'customer service',
+        'email': 'info@safetyline-ind.com'
+      }
     };
+
+    const finalSchema = schema || defaultSchema;
 
     const script = document.createElement('script');
     script.id = 'seo-structured-data';
     script.type = 'application/ld+json';
-    script.innerHTML = JSON.stringify(schema || defaultSchema);
+    script.innerHTML = JSON.stringify(finalSchema);
     document.head.appendChild(script);
 
     return () => {
-      const cleanupScript = document.getElementById('seo-structured-data');
-      if (cleanupScript) cleanupScript.remove();
+      // Clean up dynamic schema script when unmounted
+      const s = document.getElementById('seo-structured-data');
+      if (s) s.remove();
     };
-  }, [fullTitle, finalDesc, finalKeywords, image, currentUrl, type, schema]);
+  }, [fullTitle, fullDescription, fullKeywords, image, currentUrl, type, schema]);
 
   return null;
 }

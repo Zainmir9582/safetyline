@@ -5,53 +5,64 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Sora", "Space Grotesk", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Modern Athletic Minimalism Exact Palette */
+  --color-primary: #0B3D3B;     /* Deep teal */
+  --color-secondary: #FF5A36;   /* Coral-orange */
+  --color-accent: #D9F0EC;      /* Soft mint */
+  --color-page-bg: #FFFFFF;     /* Pure background */
+  --color-copy: #1A1A1A;        /* High-contrast body text */
 }
 
+/* Base resets & theme styles */
 html {
   font-family: var(--font-sans);
   scroll-behavior: smooth;
-  color: #1a1a1a;
-  background-color: #ffffff;
+  background-color: #FFFFFF;
+  color: #1A1A1A;
 }
 
 body {
-  color: #1a1a1a;
-  background-color: #ffffff;
+  overflow-x: hidden;
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
+  background-color: #FFFFFF;
+  color: #1A1A1A;
 }
 
+/* Custom Athletic Scrollbar */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f4faf9;
+  background: #F4FAF9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #b2dfd8;
+  background: #B2DFD8;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0b3d3b;
+  background: #0B3D3B;
 }
 
+/* Selection */
 ::selection {
-  color: #ffffff;
-  background-color: #ff5a36;
+  background-color: #FF5A36;
+  color: #FFFFFF;
 }
 
+/* Subtle performance dot grid pattern utility */
 .athletic-grid-pattern {
-  background-image: radial-gradient(#0b3d3b14 1px, transparent 1px);
+  background-image: radial-gradient(rgba(11, 61, 59, 0.08) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 .athletic-grid-pattern-dark {
-  background-image: radial-gradient(#d9f0ec1f 1px, transparent 1px);
+  background-image: radial-gradient(rgba(217, 240, 236, 0.12) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
@@ -59,52 +70,49 @@ body {
   0% {
     background-position: -200% 0;
   }
-  to {
+  100% {
     background-position: 200% 0;
   }
 }
 
 .animate-shimmer {
-  animation: 5s ease-in-out infinite shimmer;
+  animation: shimmer 5s ease-in-out infinite;
 }
 
 @keyframes floatGlow {
-  0%,
-  to {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
     opacity: 0.25;
-    transform: translateY(0) scale(1);
   }
   50% {
-    opacity: 0.45;
     transform: translateY(-10px) scale(1.08);
+    opacity: 0.45;
   }
 }
 
 .animate-float-glow {
-  animation: 6s ease-in-out infinite floatGlow;
+  animation: floatGlow 6s ease-in-out infinite;
 }
 
+/* Radiant Shining Glow for the "L" Word (LINE) and Brand Insignia */
 @keyframes radiantLuminance {
-  0%,
-  to {
-    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.85))
-      drop-shadow(0 0 24px rgba(94, 234, 212, 0.6));
+  0%, 100% {
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.85)) drop-shadow(0 0 24px rgba(94, 234, 212, 0.6));
     text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 30px rgba(45, 212, 191, 0.6);
   }
   50% {
-    filter: drop-shadow(0 0 22px #ffffff)
-      drop-shadow(0 0 40px rgba(94, 234, 212, 0.95));
-    text-shadow: 0 0 25px #ffffff, 0 0 50px rgba(94, 234, 212, 0.9);
+    filter: drop-shadow(0 0 22px rgba(255, 255, 255, 1)) drop-shadow(0 0 40px rgba(94, 234, 212, 0.95));
+    text-shadow: 0 0 25px rgba(255, 255, 255, 1), 0 0 50px rgba(94, 234, 212, 0.9);
   }
 }
 
 .animate-radiant-l-word {
-  animation: 3.5s ease-in-out infinite radiantLuminance;
+  animation: radiantLuminance 3.5s ease-in-out infinite;
 }
 
+/* Ambient Radial Light Sweeps */
 @keyframes ambientLightBeam {
-  0%,
-  to {
+  0%, 100% {
     opacity: 0.35;
     transform: rotate(0deg) scale(1);
   }
@@ -115,41 +123,49 @@ body {
 }
 
 .animate-light-beam {
-  animation: 8s ease-in-out infinite ambientLightBeam;
+  animation: ambientLightBeam 8s ease-in-out infinite;
 }
 
+/* Button & Card Shine Sweep Transition */
 .btn-glow-shine {
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   overflow: hidden;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-glow-shine::after {
-  content: "";
-  pointer-events: none;
-  background: linear-gradient(65deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
-  width: 45%;
-  height: 220%;
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  content: '';
   position: absolute;
   top: -60%;
   left: -70%;
+  width: 45%;
+  height: 220%;
+  background: linear-gradient(
+    65deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
   transform: rotate(25deg);
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
 }
 
 .btn-glow-shine:hover::after {
   transform: translateX(450%) rotate(25deg);
 }
 
+/* Clean, Crisp Text Hover Motion (No Creepy Blur) */
 .text-hover-lift {
-  transition: transform 0.22s cubic-bezier(0.2, 0, 0, 1), color 0.2s, letter-spacing 0.22s;
+  transition: transform 0.22s cubic-bezier(0.2, 0, 0, 1), color 0.2s ease, letter-spacing 0.22s ease;
 }
 
 .text-hover-lift:hover {
-  letter-spacing: 0.015em;
   transform: translateY(-1.5px);
+  letter-spacing: 0.015em;
 }
 
+/* Animated Form Loading Spinner & Shimmer Bar */
 @keyframes formProgressPulse {
   0% {
     width: 0%;
@@ -160,11 +176,12 @@ body {
   60% {
     width: 72%;
   }
-  to {
+  100% {
     width: 100%;
   }
 }
 
 .animate-form-progress {
-  animation: 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards formProgressPulse;
+  animation: formProgressPulse 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
+
