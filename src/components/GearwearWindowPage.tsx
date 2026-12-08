@@ -41,7 +41,6 @@ import cg5SlideImg from '../assets/images/cg5_slide.png';
 import cy1Img from '../assets/images/cycling_glove_safetyline_1.png';
 import cy2Img from '../assets/images/cycling_glove_safetyline_2.png';
 import cy4Img from '../assets/images/cycling_glove_safetyline_4.png';
-import cy5Img from '../assets/images/cycling_glove_safetyline_5.png';
 import cy6Img from '../assets/images/cycling_glove_safetyline_6.png';
 import cy9Img from '../assets/images/cycling_glove_safetyline_9.png';
 import cy10Img from '../assets/images/cycling_gloves_safetyline_10.jpeg';
@@ -91,6 +90,8 @@ export interface CarRacingGloveSpec {
   livery: string;
   image: string;
   slideImage: string;
+  galleryImages?: string[];
+  slug?: string;
   badge: string;
   flameRating: string;
   palmMatrix: string;
@@ -189,18 +190,20 @@ export const CYCLING_GLOVE_MODELS: CarRacingGloveSpec[] = [
     summary: 'High-visibility aerodynamic cycling gloves engineered with fluorescent signal accents, shock-absorbing gel palm pads, and breathable stretch airflow mesh.'
   },
   {
-    code: 'GW-CG-03',
-    name: 'Safety Line Stealth Pro Road Cycling Gloves',
-    livery: 'Stealth Black / Reflex White',
+    code: 'GW-CG-10',
+    name: 'Safety Line Stealth Knuckle-Guard Fingerless Cycling Gloves',
+    livery: 'Stealth Matte Black / Safety Line SL IND Trim',
     image: cy10Img,
     slideImage: cy10Img,
-    badge: 'Stealth Half-Finger',
-    flameRating: 'Reinforced Suede & Ribbed Mesh',
-    palmMatrix: 'Anatomical Silicon Hex Grip Palm with Foam Protection',
-    seamType: 'Low-Profile Flatlock Aero Seams with Velcro Wrist Strap',
-    knuckleArmor: 'Padded Metacarpal Cushion & Air Vents',
-    targetDiscipline: 'Road Sprints, Urban Cycling & Endurance Training',
-    summary: 'Sleek stealth black half-finger cycling gloves featuring high-traction silicone hex palm grip, padded knuckle protection, and embroidered Safety Line wrist closure.'
+    galleryImages: [cy10Img, cy11Img],
+    slug: 'safety-line-stealth-knuckle-guard-cycling-gloves',
+    badge: 'Stealth Knuckle Guard',
+    flameRating: 'Ribbed Mesh & Suede Knuckle Shield',
+    palmMatrix: 'High-Traction Half-Finger Bar & Shifter Grip',
+    seamType: 'Heavy-Duty Velcro Wrist Strap with SL IND Emblem',
+    knuckleArmor: 'Segmented Padded Dorsal Knuckle Guard',
+    targetDiscipline: 'Road Sprints, Trail Riding & Urban Commuting',
+    summary: 'Stealth black half-finger cycling gloves engineered with segmented dorsal knuckle padding, breathable ribbed stretch mesh, high-traction bar grip, and Safety Line hook-and-loop wrist closure.'
   },
   {
     code: 'GW-CG-04',
@@ -215,20 +218,6 @@ export const CYCLING_GLOVE_MODELS: CarRacingGloveSpec[] = [
     knuckleArmor: 'Breathable Stretch Vent Backing',
     targetDiscipline: 'Century Rides, Gran Fondo & Ultra Endurance',
     summary: 'Engineered for long-distance century rides and Gran Fondo racing. Features advanced gel vibration damping, absorbent micro-fleece thumb wipe, and secure velcro closure.'
-  },
-  {
-    code: 'GW-CG-05',
-    name: 'Safety Line Grand Prix Monza Aero Cycling Gloves',
-    livery: 'Championship Monza Red / Black',
-    image: cy5Img,
-    slideImage: cy5Img,
-    badge: 'Grand Prix Edition',
-    flameRating: 'UPF 50+ Sun & Wind Barrier',
-    palmMatrix: 'Dual-Density Ergonomic Gel Palm with Kevlar® Thumb Saddle',
-    seamType: 'Pre-Curved Articulated Finger Sidewalls',
-    knuckleArmor: 'Breathable Aero Fabric with Pull Tab Gauntlet',
-    targetDiscipline: 'Sprint Circuit, Road & Track Racing',
-    summary: 'Championship-tier cycling gloves designed with radiant Monza Red aero backing, dual-density gel cushioning, and official Safety Line branding.'
   },
   {
     code: 'GW-CG-06',
@@ -257,20 +246,6 @@ export const CYCLING_GLOVE_MODELS: CarRacingGloveSpec[] = [
     knuckleArmor: 'TPR Impact Guards & Flexible Mesh',
     targetDiscipline: 'Gravel Grinding, Cyclocross & Mountain Biking',
     summary: 'Rugged all-weather gravel and cross-country cycling gloves built with abrasion-resistant palm reinforcement, touchscreen compatibility, and Safety Line wrist security.'
-  },
-  {
-    code: 'GW-CG-11',
-    name: 'Safety Line Trail-Grip Knuckle Armor Cycling Gloves',
-    livery: 'Stealth Matte Black / Safety Line Emblem',
-    image: cy11Img,
-    slideImage: cy11Img,
-    badge: 'Trail-Grip Armor',
-    flameRating: 'High-Abrasion Trail & Road Spec',
-    palmMatrix: 'High-Traction Half-Finger Palm for Brake & Shifter Control',
-    seamType: 'Heavy-Duty Velcro Wrist Closure with SL IND Emblem',
-    knuckleArmor: 'Segmented Dorsal Knuckle Armor & Ribbed Stretch Mesh',
-    targetDiscipline: 'Trail Riding, Gravel Sprints & Urban Commuting',
-    summary: 'All-terrain fingerless cycling gloves featuring padded dorsal knuckle protection, high-traction handlebar grip, and adjustable Safety Line wrist strap.'
   }
 ];
 
@@ -636,6 +611,11 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
 
   // Quick Inspection Modal State
   const [inspectGlove, setInspectGlove] = useState<CarRacingGloveSpec | null>(null);
+  const [activeInspectImgIdx, setActiveInspectImgIdx] = useState<number>(0);
+
+  useEffect(() => {
+    setActiveInspectImgIdx(0);
+  }, [inspectGlove]);
 
   // Automatic continuous slideshow cycling every 3 seconds
   useEffect(() => {
@@ -1244,6 +1224,24 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                           </div>
                         ) : null}
 
+                        {/* Multi-image gallery thumbnails when product has multiple angles */}
+                        {product.galleryImages && product.galleryImages.length > 1 && (
+                          <div className="absolute bottom-3 left-3 flex items-center gap-1.5 bg-white/95 backdrop-blur-xs p-1 rounded-lg border border-slate-200 shadow-xs">
+                            {product.galleryImages.map((imgSrc, gIdx) => (
+                              <div
+                                key={gIdx}
+                                className="w-8 h-8 rounded border border-slate-200 bg-white overflow-hidden flex items-center justify-center"
+                              >
+                                <img
+                                  src={imgSrc}
+                                  alt={`${product.name} view ${gIdx + 1}`}
+                                  className="w-full h-full object-contain"
+                                />
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
                         {/* Quick View Button on Hover */}
                         <div className="absolute bottom-3 right-3 bg-slate-900/85 text-white px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold flex items-center gap-1 shadow-md opacity-0 group-hover:opacity-100 transition-opacity">
                           <EyeIcon className="w-3 h-3 text-[#EA2227]" />
@@ -1630,12 +1628,40 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
               {/* Modal Body */}
               <div className="p-6 space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-                  <div className="aspect-square bg-slate-50 rounded-2xl flex items-center justify-center p-4 border border-slate-200">
-                    <img
-                      src={inspectGlove.image}
-                      alt={inspectGlove.name}
-                      className="w-full h-full object-contain filter drop-shadow-[0_15px_25px_rgba(0,0,0,0.18)]"
-                    />
+                  <div className="space-y-3">
+                    <div className="aspect-square bg-slate-50 rounded-2xl flex items-center justify-center p-4 border border-slate-200 overflow-hidden">
+                      <img
+                        src={
+                          (inspectGlove.galleryImages && inspectGlove.galleryImages.length > 0
+                            ? inspectGlove.galleryImages[activeInspectImgIdx]
+                            : inspectGlove.image) || inspectGlove.image
+                        }
+                        alt={inspectGlove.name}
+                        className="w-full h-full object-contain filter drop-shadow-[0_15px_25px_rgba(0,0,0,0.18)]"
+                      />
+                    </div>
+                    {inspectGlove.galleryImages && inspectGlove.galleryImages.length > 1 && (
+                      <div className="flex items-center gap-2.5">
+                        {inspectGlove.galleryImages.map((imgSrc, imgIdx) => (
+                          <button
+                            key={imgIdx}
+                            type="button"
+                            onClick={() => setActiveInspectImgIdx(imgIdx)}
+                            className={`w-16 h-16 rounded-xl p-1.5 border-2 bg-white overflow-hidden transition-all cursor-pointer ${
+                              activeInspectImgIdx === imgIdx
+                                ? 'border-[#EA2227] shadow-sm'
+                                : 'border-slate-200 opacity-70 hover:opacity-100'
+                            }`}
+                          >
+                            <img
+                              src={imgSrc}
+                              alt={`${inspectGlove.name} view ${imgIdx + 1}`}
+                              className="w-full h-full object-contain"
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   <div className="space-y-3">
@@ -1684,6 +1710,19 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                     <SparklesIcon className="w-4 h-4" />
                     <span>Request Quotation & OEM Customization</span>
                   </button>
+
+                  {inspectGlove.slug && (
+                    <button
+                      onClick={() => {
+                        const targetSlug = inspectGlove.slug!;
+                        setInspectGlove(null);
+                        navigate(`/product/${targetSlug}`);
+                      }}
+                      className="py-3 px-4 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-[#0B3D3B] hover:bg-[#072725] text-white cursor-pointer"
+                    >
+                      Full Product Page
+                    </button>
+                  )}
 
                   <button
                     onClick={() => setInspectGlove(null)}

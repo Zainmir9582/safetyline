@@ -19,7 +19,6 @@ import cg5Img from '../assets/images/cg5.png';
 import cy1Img from '../assets/images/cycling_glove_safetyline_1.png';
 import cy2Img from '../assets/images/cycling_glove_safetyline_2.png';
 import cy4Img from '../assets/images/cycling_glove_safetyline_4.png';
-import cy5Img from '../assets/images/cycling_glove_safetyline_5.png';
 import cy6Img from '../assets/images/cycling_glove_safetyline_6.png';
 import cy9Img from '../assets/images/cycling_glove_safetyline_9.png';
 import cy10Img from '../assets/images/cycling_gloves_safetyline_10.jpeg';
@@ -274,30 +273,30 @@ export const gearwearProducts: Product[] = [
     createdAt: '2026-03-14T10:00:00.000Z'
   },
   {
-    id: 'prod-cg-03',
-    name: 'Safety Line Stealth Pro Road Cycling Gloves',
-    slug: 'safety-line-stealth-pro-road-cycling-gloves',
+    id: 'prod-cg-10',
+    name: 'Safety Line Stealth Knuckle-Guard Fingerless Cycling Gloves',
+    slug: 'safety-line-stealth-knuckle-guard-cycling-gloves',
     categoryId: 'cat-gearwear',
     categoryName: 'Gearwear',
     subcategory: 'cycling-gloves',
-    shortDescription: 'Sleek stealth black cycling gloves featuring high-traction silicone hex palm grip, ergonomic ulnar pressure relief, and absorbent thumb sweat wipe.',
-    longDescription: 'Sleek stealth black cycling gloves featuring high-traction silicone hex palm grip, ergonomic ulnar pressure relief, padded metacarpal cushions, and Terry thumb sweat wipe.',
-    material: 'Synthetic Suede, Silicone Hex Traction & Flex Vent Mesh',
+    shortDescription: 'Stealth black half-finger cycling gloves engineered with segmented dorsal knuckle padding, breathable ribbed stretch mesh, high-traction bar grip, and Safety Line hook-and-loop wrist closure.',
+    longDescription: 'Built for road sprints, urban cycling, and aggressive trail riding. Features a segmented synthetic suede-framed knuckle shield, breathable ribbed stretch-knit backhand, half-finger tactile brake & shifter control, reinforced thumb grip overlay, quick-pull wrist loop, and a heavy-duty Velcro wrist strap emblazoned with the official Safety Line SL IND emblem.',
+    material: 'Ribbed Stretch Mesh, Synthetic Suede Overlay & Padded Knuckle Guard',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-    colors: ['Stealth Black / Reflex White'],
+    colors: ['Stealth Matte Black / Safety Line SL IND Trim'],
     features: [
-      'Anatomical silicon hex grip palm with foam protection',
-      'Low-profile flatlock aero seams with terry sweat wipe',
-      'Padded metacarpal cushion & air vents for zero fatigue',
-      'Ergonomic ulnar nerve relief structure'
+      'Segmented padded dorsal knuckle shield with reinforced synthetic suede framing',
+      'Breathable ribbed stretch-mesh backhand for continuous airflow',
+      'High-traction half-finger cut for direct handlebar, brake & shifter feedback',
+      'Heavy-duty adjustable Velcro wrist strap with embroidered Safety Line SL IND emblem'
     ],
-    productCode: 'GW-CG-03',
+    productCode: 'GW-CG-10',
     status: 'Active',
     displayOrder: 3,
     coverImage: cy10Img,
-    galleryImages: [cy10Img],
-    seoTitle: 'Safety Line Stealth Pro Road Cycling Gloves | Black',
-    seoDescription: 'Stealth black road cycling gloves with silicone hex grip palm and ulnar protection.',
+    galleryImages: [cy10Img, cy11Img],
+    seoTitle: 'Safety Line Stealth Knuckle-Guard Fingerless Cycling Gloves | Black',
+    seoDescription: 'Stealth black half-finger cycling gloves with padded knuckle guard, ribbed mesh, and Safety Line wrist closure.',
     createdAt: '2026-03-14T12:00:00.000Z'
   },
   {
@@ -326,33 +325,6 @@ export const gearwearProducts: Product[] = [
     seoTitle: 'Safety Line Endurance Gel Road Cycling Gloves | White',
     seoDescription: 'Endurance road cycling gloves with vibration isolation and gel padding.',
     createdAt: '2026-03-15T08:00:00.000Z'
-  },
-  {
-    id: 'prod-cg-05',
-    name: 'Safety Line Grand Prix Monza Aero Cycling Gloves',
-    slug: 'safety-line-grand-prix-monza-aero-cycling-gloves',
-    categoryId: 'cat-gearwear',
-    categoryName: 'Gearwear',
-    subcategory: 'cycling-gloves',
-    shortDescription: 'Championship-tier cycling gloves designed with radiant Monza Red aero backing, dual-density gel cushioning, and official Safety Line branding.',
-    longDescription: 'Championship-tier cycling gloves designed with radiant Monza Red aero backing, dual-density gel cushioning, Kevlar® reinforced thumb saddle, and official Safety Line branding.',
-    material: 'Dual-Density Gel, Kevlar® Thumb Saddle & Monza Red Aero Knit',
-    sizes: ['XS', 'S', 'M', 'L', 'XL'],
-    colors: ['Championship Monza Red / Black'],
-    features: [
-      'Dual-density ergonomic gel palm with Kevlar® thumb saddle',
-      'Pre-curved articulated finger sidewalls for racing grip',
-      'Breathable aero fabric with pull tab gauntlet',
-      'UPF 50+ solar barrier protection'
-    ],
-    productCode: 'GW-CG-05',
-    status: 'Active',
-    displayOrder: 5,
-    coverImage: cy5Img,
-    galleryImages: [cy5Img],
-    seoTitle: 'Safety Line Grand Prix Monza Aero Cycling Gloves | Red',
-    seoDescription: 'Championship Monza Red cycling gloves with dual-density gel palm and Kevlar saddle.',
-    createdAt: '2026-03-15T12:00:00.000Z'
   },
   {
     id: 'prod-cg-06',
@@ -407,33 +379,6 @@ export const gearwearProducts: Product[] = [
     seoTitle: 'Safety Line All-Weather Gravel & MTB Cycling Gloves | Slate',
     seoDescription: 'Rugged all-weather gravel and mountain biking gloves with TPR impact guards.',
     createdAt: '2026-03-17T08:00:00.000Z'
-  },
-  {
-    id: 'prod-cg-11',
-    name: 'Safety Line Trail-Grip Knuckle Armor Cycling Gloves',
-    slug: 'safety-line-trail-grip-knuckle-armor-cycling-gloves',
-    categoryId: 'cat-gearwear',
-    categoryName: 'Gearwear',
-    subcategory: 'cycling-gloves',
-    shortDescription: 'All-terrain half-finger cycling gloves featuring padded dorsal knuckle protection, high-traction handlebar grip, and adjustable Safety Line wrist strap.',
-    longDescription: 'Engineered for aggressive trail cycling, gravel sprints, and urban road riding. Combines breathable ribbed stretch-knit backing with segmented padded knuckle armor, reinforced suede finger cuffs, and a heavy-duty Velcro wrist closure featuring the Safety Line SL IND emblem.',
-    material: 'Ribbed Stretch Mesh, Synthetic Suede & Padded Knuckle Guard',
-    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-    colors: ['Stealth Matte Black / Safety Line Emblem'],
-    features: [
-      'Segmented dorsal knuckle armor shielding against trail brush and impacts',
-      'High-traction half-finger palm cut for direct brake & shifter control',
-      'Breathable ribbed stretch-mesh upper keeping hands cool on climbs',
-      'Heavy-duty adjustable Velcro wrist strap with embroidered Safety Line emblem'
-    ],
-    productCode: 'GW-CG-11',
-    status: 'Active',
-    displayOrder: 5,
-    coverImage: cy11Img,
-    galleryImages: [cy11Img],
-    seoTitle: 'Safety Line Trail-Grip Knuckle Armor Cycling Gloves | Black',
-    seoDescription: 'All-terrain fingerless cycling gloves with padded knuckle armor and high-traction handlebar grip.',
-    createdAt: '2026-03-17T12:00:00.000Z'
   },
 
   // 2.5. Golf Gloves Category (GW-GG)
