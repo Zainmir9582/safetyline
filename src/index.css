@@ -1,125 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Archivo", "Plus Jakarta Sans", sans-serif;
-  --font-serif: "Playfair Display", Georgia, serif;
+  --font-display: "Sora", "Space Grotesk", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-
-  /* Safety Line Industrial Atelier — 60/30/10 Palette */
-  --color-canvas: #F7F6F2;
-  --color-surface: #FFFFFF;
-  --color-stone: #ECE9E1;
-  --color-obsidian: #0E1A19;
-  --color-forest: #122B29;
-  --color-ink: #141918;
-  --color-muted: #525957;
-  --color-hairline: #E2DFD7;
-  --color-crimson: #D92227;
-  --color-crimson-hover: #B5191D;
-
-  /* Legacy alias mappings kept clean for compatibility */
-  --color-primary: #122B29;
-  --color-secondary: #D92227;
-  --color-accent: #ECE9E1;
-  --color-page-bg: #F7F6F2;
-  --color-copy: #141918;
 }
 
-/* Base resets & editorial defaults */
 html {
   font-family: var(--font-sans);
   scroll-behavior: smooth;
-  background-color: #F7F6F2;
-  color: #141918;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  color: #1a1a1a;
+  background-color: #ffffff;
 }
 
 body {
-  overflow-x: hidden;
+  color: #1a1a1a;
+  background-color: #ffffff;
   margin: 0;
   padding: 0;
-  background-color: #F7F6F2;
-  color: #141918;
+  overflow-x: hidden;
 }
 
-/* Typographic Discipline */
-h1, h2, h3, .font-display {
-  font-family: var(--font-display);
-  text-wrap: balance;
-}
-
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
-/* Clean Architectural Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #ECE9E1;
+  background: #f4faf9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #B8B4AA;
-  border-radius: 3px;
+  background: #b2dfd8;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #122B29;
+  background: #0b3d3b;
 }
 
 ::selection {
-  background-color: #D92227;
-  color: #FFFFFF;
+  color: #ffffff;
+  background-color: #ff5a36;
 }
 
-/* Focus accessibility ring */
-:focus-visible {
-  outline: 2px solid #D92227;
-  outline-offset: 2px;
-}
-
-/* Restrained Hairline Grid Texture (low-contrast architectural blueprint only) */
 .athletic-grid-pattern {
-  background-image: linear-gradient(to right, rgba(20, 25, 24, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(20, 25, 24, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-image: radial-gradient(#0b3d3b14 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 .athletic-grid-pattern-dark {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 56px 56px;
-}
-
-/* Modal inquiry progress bar */
-@keyframes formProgressPulse {
-  0% { width: 0%; }
-  30% { width: 38%; }
-  60% { width: 72%; }
-  100% { width: 100%; }
-}
-
-.animate-form-progress {
-  animation: formProgressPulse 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  background-image: radial-gradient(#d9f0ec1f 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
 @keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0% {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
 }
 
-/* Respect reduced motion globally */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+.animate-shimmer {
+  animation: 5s ease-in-out infinite shimmer;
+}
+
+@keyframes floatGlow {
+  0%,
+  to {
+    opacity: 0.25;
+    transform: translateY(0) scale(1);
   }
+  50% {
+    opacity: 0.45;
+    transform: translateY(-10px) scale(1.08);
+  }
+}
+
+.animate-float-glow {
+  animation: 6s ease-in-out infinite floatGlow;
+}
+
+@keyframes radiantLuminance {
+  0%,
+  to {
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.85))
+      drop-shadow(0 0 24px rgba(94, 234, 212, 0.6));
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 30px rgba(45, 212, 191, 0.6);
+  }
+  50% {
+    filter: drop-shadow(0 0 22px #ffffff)
+      drop-shadow(0 0 40px rgba(94, 234, 212, 0.95));
+    text-shadow: 0 0 25px #ffffff, 0 0 50px rgba(94, 234, 212, 0.9);
+  }
+}
+
+.animate-radiant-l-word {
+  animation: 3.5s ease-in-out infinite radiantLuminance;
+}
+
+@keyframes ambientLightBeam {
+  0%,
+  to {
+    opacity: 0.35;
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: rotate(4deg) scale(1.05);
+  }
+}
+
+.animate-light-beam {
+  animation: 8s ease-in-out infinite ambientLightBeam;
+}
+
+.btn-glow-shine {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-glow-shine::after {
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(65deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+  width: 45%;
+  height: 220%;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  position: absolute;
+  top: -60%;
+  left: -70%;
+  transform: rotate(25deg);
+}
+
+.btn-glow-shine:hover::after {
+  transform: translateX(450%) rotate(25deg);
+}
+
+.text-hover-lift {
+  transition: transform 0.22s cubic-bezier(0.2, 0, 0, 1), color 0.2s, letter-spacing 0.22s;
+}
+
+.text-hover-lift:hover {
+  letter-spacing: 0.015em;
+  transform: translateY(-1.5px);
+}
+
+@keyframes formProgressPulse {
+  0% {
+    width: 0%;
+  }
+  30% {
+    width: 38%;
+  }
+  60% {
+    width: 72%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.animate-form-progress {
+  animation: 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards formProgressPulse;
 }
