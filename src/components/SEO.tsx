@@ -14,16 +14,26 @@ export default function SEO({
   title,
   description,
   keywords,
-  image = 'https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=1200',
+  image = 'https://safetyline-ind.com/safetyline_factory.jpg',
   url,
   type = 'website',
   schema
 }: SEOProps) {
-  const currentUrl = url || window.location.href;
+  const canonicalOrigin = 'https://safetyline-ind.com';
+  const rawPathname = typeof window !== 'undefined' ? (window.location.pathname.replace(/\/+$/, '').toLowerCase() || '/') : '/';
+  const normalizedPath =
+    rawPathname === '/hosiery' ||
+    rawPathname === '/products/hosiery' ||
+    rawPathname === '/catalog/hosiery' ||
+    rawPathname === '/products/accessories' ||
+    rawPathname === '/catalog/accessories'
+      ? '/accessories'
+      : rawPathname;
+  const currentUrl = url || `${canonicalOrigin}${normalizedPath}`;
   const fullTitle = title 
-    ? `${title} | Safety Line` 
-    : 'Safety Line | Safety Protective Gloves, Gearwear & Apparel';
-  const defaultDescription = 'Safety Line is an international manufacturer and exporter of safety protective gloves, tactical and motorsport handwear, gymwear, t-shirts, jackets, hoodies, and tracksuits from Sialkot, Pakistan.';
+    ? (title.includes('Safety Line') ? title : `${title} | Safety Line`)
+    : 'Safety Line | Protective Gloves, Gearwear & Apparel';
+  const defaultDescription = 'Safety Line manufactures and exports safety protective gloves, tactical and motorsport handwear, gymwear, t-shirts, jackets, hoodies, and tracksuits from Sialkot, Pakistan.';
   const fullDescription = description || defaultDescription;
   const defaultKeywords = 'Safety Line, Gearwear, safety protective gloves, tactical gloves, golf gloves, mechanics gloves, racing gloves, cycling gloves, gymwear, jackets, hoodies, tracksuits, Sialkot manufacturer';
   const fullKeywords = keywords || defaultKeywords;
@@ -32,7 +42,7 @@ export default function SEO({
     // 1. Update title
     document.title = fullTitle;
 
-    // 2. Helper to set meta tags
+    // 2. Helper to set meta tags and canonical link
     const setMetaTag = (nameAttr: string, valueAttr: string, content: string) => {
       let element = document.querySelector(`meta[${nameAttr}="${valueAttr}"]`);
       if (!element) {
@@ -42,6 +52,14 @@ export default function SEO({
       }
       element.setAttribute('content', content);
     };
+
+    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', currentUrl);
 
     // Standard Metas
     setMetaTag('name', 'description', fullDescription);
@@ -72,8 +90,8 @@ export default function SEO({
       '@context': 'https://schema.org',
       '@type': 'Organization',
       'name': 'Safety Line',
-      'url': window.location.origin,
-      'logo': 'https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=200',
+      'url': canonicalOrigin,
+      'logo': `${canonicalOrigin}/safetyline_logo.png`,
       'description': defaultDescription,
       'address': {
         '@type': 'PostalAddress',
