@@ -1005,7 +1005,7 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#EA2227] hover:bg-[#d0171c] text-white text-xs font-mono font-bold uppercase tracking-wider shadow-md shadow-[#EA2227]/30 active:scale-95 transition-all cursor-pointer border border-[#FF5A36]/40"
                   >
                     <SparklesIcon className="w-3.5 h-3.5" />
-                    <span>Request OEM Spec Pack</span>
+                    <span>Request OEM Quote &amp; Samples</span>
                   </button>
                 </div>
               </div>

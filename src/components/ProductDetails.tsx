@@ -46,18 +46,7 @@ export default function ProductDetails({ slug, products, onUpdateProduct }: Prod
   const stageRef = useRef<HTMLDivElement>(null);
 
   // Feedback states
-  const [feedbacks, setFeedbacks] = useState<ProductFeedback[]>([
-    {
-      id: 'fb-initial-1',
-      productId: product?.id || '',
-      productName: product?.name || '',
-      author: 'Coach Marcus Lindqvist',
-      email: 'm.lindqvist@nordicathletic.se',
-      rating: 5,
-      message: 'Exceptional thermal regulation during high-cadence endurance trials. Fabric holds shape flawlessly after 40+ wash cycles.',
-      createdAt: '2026-02-10T14:30:00Z'
-    }
-  ]);
+  const [feedbacks, setFeedbacks] = useState<ProductFeedback[]>([]);
   const [author, setAuthor] = useState('');
   const [email, setEmail] = useState('');
   const [rating, setRating] = useState(5);
@@ -599,7 +588,7 @@ export default function ProductDetails({ slug, products, onUpdateProduct }: Prod
                 <div className="bg-[#FAFCFB] p-4 rounded-xl border border-slate-200 space-y-1">
                   <span className="text-[10px] text-slate-400 font-mono uppercase tracking-wider block font-bold">Quality Standard</span>
                   <span className="text-[#0B3D3B] text-xs font-bold inline-flex items-center gap-1">
-                    <ShieldCheck className="w-4 h-4 text-[#FF5A36]" /> OEKO-TEX Standard 100
+                    <ShieldCheck className="w-4 h-4 text-[#FF5A36]" /> Press-Cut &amp; Seam Inspected
                   </span>
                 </div>
               </div>
@@ -648,7 +637,7 @@ export default function ProductDetails({ slug, products, onUpdateProduct }: Prod
                 </div>
               )}
 
-              {/* Safety Line Ind Official Manufacturing Passport Card */}
+              {/* Safety Line Manufacturing Card */}
               <div className="p-4 sm:p-5 bg-gradient-to-r from-slate-50 via-white to-slate-50 border-2 border-slate-200/80 rounded-2xl shadow-xs flex items-center justify-between gap-4">
                 <div className="flex items-center">
                   <div>
@@ -658,31 +647,31 @@ export default function ProductDetails({ slug, products, onUpdateProduct }: Prod
                       </span>
                     </div>
                     <p className="text-[10px] font-mono text-slate-500 uppercase tracking-wider font-semibold">
-                      Official Specification File • Serial SL-{product.productCode}
+                      Product Code: {product.productCode}
                     </p>
                     <span className="text-[9px] text-emerald-700 font-mono font-bold inline-flex items-center gap-1 mt-0.5">
                       <ShieldCheck className="w-3 h-3 text-emerald-600" />
-                      100% Guaranteed European Textile Standard
+                      Manufactured in Sialkot, Pakistan
                     </span>
                   </div>
                 </div>
 
                 <div className="hidden sm:block text-right shrink-0">
-                  <span className="text-[9px] font-mono uppercase text-slate-400 block font-bold">Standard</span>
+                  <span className="text-[9px] font-mono uppercase text-slate-400 block font-bold">Production</span>
                   <span className="text-xs font-mono font-bold text-[#0B3D3B] bg-[#D9F0EC] px-2 py-0.5 rounded">
-                    ISO 9001:2015
+                    Direct OEM
                   </span>
                 </div>
               </div>
 
-              {/* Digital Catalogue Notice (Strictly NO Cart / NO Price) */}
+              {/* Wholesale & OEM Note */}
               <div className="p-4 bg-[#D9F0EC]/30 border border-[#D9F0EC] rounded-xl space-y-1">
                 <span className="font-display font-bold text-[#0B3D3B] text-xs uppercase tracking-wider flex items-center gap-1.5">
                   <HelpCircle className="w-4 h-4 text-[#FF5A36] shrink-0" />
-                  Showcase & Wholesale Procurement Note
+                  Wholesale &amp; Custom Orders
                 </span>
                 <p className="text-slate-600 text-xs font-normal leading-relaxed">
-                  This item is part of our digital product catalogue. Direct ordering, bespoke team specifications, and wholesale sample swatch packs are handled directly by our concierge.
+                  Custom sizing, private-label branding, packaging, and bulk export orders are handled directly by our sales team.
                 </p>
               </div>
             </div>
@@ -704,7 +693,7 @@ export default function ProductDetails({ slug, products, onUpdateProduct }: Prod
                 className="btn-glow-shine bg-[#0B3D3B] hover:bg-[#072725] text-white font-bold text-xs tracking-wider uppercase py-4 px-5 rounded-xl inline-flex items-center justify-center space-x-2 transition-all shadow-sm active:scale-95 cursor-pointer border border-emerald-500/30"
               >
                 <Sparkles className="w-4 h-4 text-emerald-300" />
-                <span>Request OEM Spec Pack</span>
+                <span>Request Quote / Sample</span>
               </button>
 
               <a
@@ -826,7 +815,7 @@ export default function ProductDetails({ slug, products, onUpdateProduct }: Prod
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Erik Sundberg"
+                      placeholder="Enter your name"
                       value={author}
                       onChange={(e) => setAuthor(e.target.value)}
                       className="w-full bg-[#FAFCFB] border border-slate-200 focus:border-[#0B3D3B] focus:bg-white rounded-lg px-3.5 py-2 text-xs text-[#1A1A1A] outline-none transition-all"
@@ -838,7 +827,7 @@ export default function ProductDetails({ slug, products, onUpdateProduct }: Prod
                     <input
                       type="email"
                       required
-                      placeholder="e.g. erik@athletic.com"
+                      placeholder="name@company.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       className="w-full bg-[#FAFCFB] border border-slate-200 focus:border-[#0B3D3B] focus:bg-white rounded-lg px-3.5 py-2 text-xs text-[#1A1A1A] outline-none transition-all"

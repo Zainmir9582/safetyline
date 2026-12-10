@@ -7,17 +7,17 @@ export const defaultCategories: Category[] = [
     id: 'cat-gearwear',
     name: 'Gearwear',
     slug: 'gearwear',
-    description: 'Elite high-performance athletic apparel designed with proprietary aerodynamic and thermoregulating technologies for professional training and active lifestyle.'
+    description: 'Safety protective gloves, tactical, mechanics, golf, fishing, motorsport racing & cycling handwear, road cycling apparel, and weightlifting gear.'
   },
   {
     id: 'cat-hosiery',
     name: 'Accessories',
     slug: 'accessories',
-    description: 'Ultra-luxurious, fine-gauge socks, tights, stockings, and performance activewear accessories crafted with precision textiles.'
+    description: 'Performance gymwear, combed cotton and technical t-shirts, weather-resistant jackets, warm-up hoodies, and dual-season tracksuits.'
   }
 ];
 
-// Helper to interleave products so gearwear and hosiery images appear in parallel
+// Helper to interleave products so gearwear and accessories items appear in parallel
 export function interleaveProducts(a: Product[], b: Product[]): Product[] {
   const result: Product[] = [];
   const max = Math.max(a.length, b.length);
@@ -32,7 +32,7 @@ export const defaultProducts: Product[] = interleaveProducts(gearwearProducts, h
 
 export const defaultSettings: Settings = {
   companyName: 'Safety Line',
-  slogan: 'Precision Sportswear & Exquisite Fine Legwear',
+  slogan: 'Leading International Manufacturers & Exporters of Safety Protective Gloves & Garments',
   aboutText: 'Family-owned business since 2008. Safety Line is a leading international manufacturer and exporter of safety protective gloves in all sorts and garments. Employing 90 experienced craftsmen and 70 stitching machines with state-of-the-art press cutting in Pakistan.',
   ownerName: 'Muhammad Mujassam Maqsood',
   ownerRole: 'Owner & Managing Director',

@@ -8,17 +8,17 @@ export const categories: Category[] = [
     id: 'cat-gearwear',
     name: 'Gearwear Products',
     slug: 'gearwear',
-    description: 'Elite high-performance athletic apparel engineered with proprietary aerodynamic and thermoregulating technologies for professional athletes and active living.'
+    description: 'Safety protective gloves, tactical police, mechanics, golf, fishing, motorsport racing & cycling handwear, road cycling apparel, and weightlifting gear.'
   },
   {
     id: 'cat-hosiery',
     name: 'Accessories Products',
     slug: 'accessories',
-    description: 'Ultra-luxurious, fine-gauge stay-ups, tights, technical socks, and precision accessories crafted with pure mulberry silk, combed Egyptian Giza cotton, and Mongolian cashmere.'
+    description: 'Performance gymwear, combed cotton and technical t-shirts, weather-resistant jackets, warm-up hoodies, and dual-season tracksuits.'
   }
 ];
 
-// Helper to interleave products so gearwear and hosiery images appear in parallel side-by-side
+// Helper to interleave products so gearwear and accessories items appear balanced
 export function interleaveProducts(a: Product[], b: Product[]): Product[] {
   const result: Product[] = [];
   const max = Math.max(a.length, b.length);
@@ -52,57 +52,39 @@ export const settings: Settings = {
   businessHours: 'Mon – Sat: 09:00 – 18:00 PKT (UTC+5)'
 };
 
-export const testimonials = [
-  {
-    id: 't-01',
-    author: 'Elena Rostova',
-    role: 'Head of Purchasing, Le Petit Pavillon Boutique (Geneva)',
-    message: 'The hand-feel of the Aurelia silk stockings is unlike anything in contemporary retail. The French lace finish and dual silicone stay-up band have earned unanimous praise from our private clientele.',
-    rating: 5,
-    createdAt: '2026-02-14T10:00:00.000Z'
-  },
-  {
-    id: 't-02',
-    author: 'Marcus Vance',
-    role: 'Lead Coach, Apex Athletics High Performance Centre',
-    message: 'We tested the Apex Pro Aero and Chronos Thermal series in cold mountain altitude camps. Muscle fatigue markers dropped significantly. The circular knit zero-friction design is a game changer.',
-    rating: 5,
-    createdAt: '2026-02-20T10:00:00.000Z'
-  },
-  {
-    id: 't-03',
-    author: 'Sophie Laurent',
-    role: 'Senior Merchandiser, L’Atelier Legwear Paris',
-    message: 'Safety Line delivers unmatched consistency in denier uniformity and seam linking. Their digital catalog makes seasonal showroom curation seamless and accurate.',
-    rating: 5,
-    createdAt: '2026-03-01T10:00:00.000Z'
-  }
-];
+export const testimonials: Array<{
+  id: string;
+  author: string;
+  role: string;
+  message: string;
+  rating: number;
+  createdAt: string;
+}> = [];
 
 export const certifications = [
   {
-    name: 'ISO 9001:2015 Quality Management',
-    issuer: 'International Quality Assurance Bureau',
-    code: 'ISO-9001-CH-4892',
-    description: 'Certified quality control protocols across clean-room knitting, computerized tensile inspection, and zero-defect packaging.'
+    name: 'State-of-the-Art Press Cutting',
+    issuer: 'Safety Line Sialkot Production Unit',
+    code: 'PRESS-CUT-QA',
+    description: 'Precision die and press cutting across leather and technical fabrics to deliver consistent sizing and ergonomic fit.'
   },
   {
-    name: 'OEKO-TEX® Standard 100 Class I',
-    issuer: 'International Association for Research and Testing in Textile Ecology',
-    code: 'OEKO-TEX-ZUR-8120',
-    description: 'Guarantees every thread, elastic core, silicone band, and dye pigment is completely free of harmful substances and skin allergens.'
+    name: '70 Stitching Machines & 90 Craftsmen',
+    issuer: 'In-House Manufacturing Facility',
+    code: 'IN-HOUSE-PRO',
+    description: 'Experienced full-time leather and garment craftsmen inspecting seam strength, reinforced stress points, and final finishing.'
   },
   {
-    name: 'GOTS Global Organic Textile Standard',
-    issuer: 'Organic Soil & Fiber Association',
-    code: 'GOTS-ORG-9921',
-    description: 'Certifies that all long-staple Egyptian cotton and raw mulberry silk filaments are sourced from verified sustainable, fair-wage farms.'
+    name: 'Custom OEM & Private Labeling',
+    issuer: 'Brand Customization Desk',
+    code: 'OEM-BRANDING',
+    description: 'Custom brand names, logos, embroidery, printing, blister packing, header cards, and hangtags manufactured to buyer specifications.'
   },
   {
-    name: 'Swiss Lab Hydrostatic & Tensile Certified',
-    issuer: 'Zurich Materials & Performance Testing Lab',
-    code: 'SWISS-TEST-2026',
-    description: 'Validates 15,000mm hydrostatic waterproof shells and 5,000+ cycle stretch elasticity memory without fiber deformation.'
+    name: 'Timely International Exports',
+    issuer: 'Global Logistics & Dispatch',
+    code: 'EXPORT-READY',
+    description: 'Competitive pricing, quality workmanship, and dependable international delivery schedules for global buyers since 2008.'
   }
 ];
 

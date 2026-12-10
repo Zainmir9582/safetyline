@@ -18,8 +18,7 @@ import {
   ChevronDown,
   Award,
   BadgeCheck,
-  Briefcase,
-  Quote
+  Briefcase
 } from 'lucide-react';
 import { Settings } from '../types';
 import { navigate } from '../lib/router';
@@ -376,7 +375,7 @@ Thanks for taking your time in reviewing the above content. We hope this letter 
                     onClick={() => scrollToSection('owner-leadership')}
                     className="text-xs font-mono font-bold text-[#FF5A36] hover:text-[#0B3D3B] transition-colors underline cursor-pointer"
                   >
-                    View Owner Profile &amp; Statement &rarr;
+                    View Owner Profile &rarr;
                   </button>
                   <span className="font-mono text-xs text-slate-600 bg-white px-2.5 py-1 rounded-md border border-slate-200 shadow-xs">
                     Sialkot, Punjab, Pakistan
@@ -441,20 +440,6 @@ Thanks for taking your time in reviewing the above content. We hope this letter 
               </div>
               <p className="text-xs sm:text-sm font-mono text-[#D9F0EC]/80 pt-1">
                 Safety Line Industries • Sialkot, Punjab, Pakistan
-              </p>
-            </div>
-
-            {/* Owner's Statement & Personal Commitment (inside the same frame) */}
-            <div className="relative z-10 max-w-2xl px-2 sm:px-6 pt-3 border-t border-white/10 space-y-3">
-              <div className="flex items-center justify-center gap-2 text-[#FF5A36]">
-                <Quote className="w-5 h-5 text-[#FF5A36]/60 rotate-180" />
-                <span className="text-[11px] font-mono uppercase tracking-widest text-[#D9F0EC] font-bold">
-                  Message from the Owner
-                </span>
-                <Quote className="w-5 h-5 text-[#FF5A36]/60" />
-              </div>
-              <p className="text-sm sm:text-base text-slate-200 leading-relaxed font-normal italic">
-                &ldquo;Since 2008, our heritage has been built on an uncompromising dedication to master leathercraft, ethical manufacturing, and direct client trust. From our facility in Sialkot, I personally oversee our 90 experienced craftsmen and every production milestone to ensure world-class quality for buyers across the globe.&rdquo;
               </p>
             </div>
 

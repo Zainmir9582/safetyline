@@ -1,12 +1,10 @@
-import { Zap, ShieldCheck, Cpu, ArrowRight, MessageCircle, Star, PhoneCall, Mail, Clock, Calendar, Sparkles, Activity, Layers, Compass, Instagram, Facebook, MapPin, ExternalLink } from 'lucide-react';
+import { Zap, ShieldCheck, Cpu, ArrowRight, MessageCircle, PhoneCall, Mail, Clock, Calendar, Activity, Layers, Compass, Instagram, Facebook, MapPin, ExternalLink } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { navigate } from '../lib/router';
 import { Product, Settings } from '../types';
-import { testimonials as defaultTestimonials } from '../data';
 import { articles } from '../data/articles';
 import SEO from './SEO';
 import ProductCard from './ProductCard';
-import SmoothImage from './SmoothImage';
 import factoryImg from '../assets/images/factory.jpeg';
 import gearwearHeroImg from '../assets/images/blank_tactical_glove_1792247540904.jpg';
 
@@ -34,35 +32,35 @@ export default function Home({ products, settings }: HomeProps) {
   const features = [
     {
       icon: <Cpu className="w-6 h-6 text-[#FF5A36]" />,
-      title: 'AeroStrand™ Zoned Weave',
-      tag: 'Dynamic Airflow',
-      description: 'Engineered capillary-action knit matrices that maximize convective cooling while stabilizing active muscle groups during high-velocity movement.'
+      title: 'State-of-the-Art Press Cutting',
+      tag: 'Accurate Sizing',
+      description: 'Precision die-cut leather and technical fabric panels ensure consistent ergonomic sizing across every batch.'
     },
     {
       icon: <ShieldCheck className="w-6 h-6 text-[#FF5A36]" />,
-      title: 'Zero-Friction Micro-Seams',
-      tag: 'Flatlock Tech',
-      description: 'Ultra-flat anatomical seams and circular knit tubular geometries prevent chafing, pressure marks, and skin abrasion over marathon distances.'
+      title: '70 Stitching Machines',
+      tag: 'In-House Sewing',
+      description: 'Dedicated stitching lines operated by experienced craftsmen reinforce high-wear seams and palm stress zones.'
     },
     {
       icon: <Activity className="w-6 h-6 text-[#FF5A36]" />,
-      title: 'Graduated Hemodynamic Support',
-      tag: '15-25 mmHg',
-      description: 'Targeted vascular compression profiles enhance venous blood return, reduce muscle micro-oscillations, and dramatically shorten recovery windows.'
+      title: '90 Skilled Craftsmen',
+      tag: 'Sialkot Unit',
+      description: 'Family-owned manufacturing team producing safety gloves, racing gear, gymwear, jackets, hoodies, and tracksuits since 2008.'
     },
     {
       icon: <Layers className="w-6 h-6 text-[#FF5A36]" />,
-      title: 'OEKO-TEX Standard 100',
-      tag: 'Certified Pure',
-      description: 'All raw filaments, dyes, and silicone anchor bands are laboratory tested and certified 100% free of harmful allergens, toxins, and microplastic shed.'
+      title: 'Custom OEM & Packing',
+      tag: 'Private Label',
+      description: 'Full buyer customization with brand names, logos, embroidery, printing, blister packing, header cards, and hangtags.'
     }
   ];
 
   const metrics = [
-    { value: '400', unit: 'Needle', label: 'High-Gauge Italian Looms' },
-    { value: '5,000', unit: 'Cycles', label: 'Continuous Stress Testing' },
-    { value: '98.4%', unit: 'Efficiency', label: 'Zero-Waste Pattern Nesting' },
-    { value: '100%', unit: 'European', label: 'Swiss & Italian QC Audited' }
+    { value: '2008', unit: 'Est.', label: 'Family-Owned Manufacturer' },
+    { value: '90', unit: 'Staff', label: 'Full-Time Skilled Craftsmen' },
+    { value: '70', unit: 'Units', label: 'Industrial Stitching Machines' },
+    { value: '14', unit: 'Lines', label: 'Gearwear & Apparel Categories' }
   ];
 
   const organizationSchema = {
@@ -82,9 +80,9 @@ export default function Home({ products, settings }: HomeProps) {
   return (
     <div id="homepage-container" className="bg-white min-h-screen text-[#1A1A1A] font-sans antialiased">
       <SEO 
-        title="Safety Line | High-Performance Gearwear & Technical Hosiery Catalogue"
-        description="Explore Safety Line's digital product catalogue featuring premium athletic compression gearwear and Swiss-engineered technical hosiery for high performance."
-        keywords="Safety Line, athletic gearwear, sports hosiery, compression socks, activewear catalogue, performance apparel"
+        title="Safety Line | Protective Gloves & Sportswear Manufacturer"
+        description="Explore Safety Line's export product catalogue featuring protective gloves, motorsport handwear, gymwear, jackets, hoodies, and tracksuits from Sialkot."
+        keywords="Safety Line, protective gloves, tactical gloves, racing gloves, golf gloves, gymwear, hoodies, tracksuits"
         schema={organizationSchema}
       />
 
@@ -122,7 +120,7 @@ export default function Home({ products, settings }: HomeProps) {
               className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#D9F0EC]/15 text-[#D9F0EC] text-[11px] font-mono font-bold uppercase tracking-[0.22em] border border-[#D9F0EC]/20"
             >
               <Zap className="w-3.5 h-3.5 text-[#FF5A36]" />
-              <span>Digital Performance Catalogue • 2026 Release</span>
+              <span>Sialkot Manufacturing • Since 2008</span>
             </motion.div>
             
             <motion.h1
@@ -131,8 +129,8 @@ export default function Home({ products, settings }: HomeProps) {
               transition={{ delay: 0.1, duration: 0.6 }}
               className="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.08] tracking-tight"
             >
-              Engineered for Speed.<br/>
-              <span className="text-[#D9F0EC]">Knitted for Endurance.</span>
+              Safety Protective Gloves.<br/>
+              <span className="text-[#D9F0EC]">Sportswear &amp; Apparel.</span>
             </motion.h1>
             
             <motion.p
@@ -141,7 +139,7 @@ export default function Home({ products, settings }: HomeProps) {
               transition={{ delay: 0.25, duration: 0.6 }}
               className="text-base sm:text-lg text-white/80 max-w-lg leading-relaxed font-normal"
             >
-              {settings.slogan}. Discover next-generation athletic compression gearwear and precision European hosiery crafted with zero-compromise textile engineering.
+              {settings.slogan}. Direct export manufacturing from Sialkot with press cutting, 70 stitching machines, and full private-label customization.
             </motion.p>
             
             {/* Dual CTA Buttons */}
@@ -161,10 +159,10 @@ export default function Home({ products, settings }: HomeProps) {
               </button>
               <button
                 id="hero-view-hosiery-btn"
-                onClick={() => navigate('/hosiery')}
+                onClick={() => navigate('/accessories')}
                 className="px-8 py-4 bg-white/10 hover:bg-white/20 active:scale-95 border border-white/20 text-white rounded-xl font-bold text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2 backdrop-blur-xs"
               >
-                <span>View Hosiery</span>
+                <span>View Accessories</span>
                 <Compass className="w-4 h-4 text-[#D9F0EC]" />
               </button>
             </motion.div>
@@ -208,7 +206,7 @@ export default function Home({ products, settings }: HomeProps) {
                       GEARWEAR
                     </h2>
                     <p className="text-[#D9F0EC] text-xs font-light line-clamp-2 leading-relaxed">
-                      Zoned aerodynamic compression tops, stormshells, and thermal track pants.
+                      Tactical, golf, fishing, work, mechanics, motorsport racing, cycling gloves &amp; weightlifting gear.
                     </p>
                     <div className="pt-2">
                       <span className="inline-flex items-center space-x-2 bg-white text-[#0B3D3B] px-4 py-2 rounded-lg text-[10px] font-extrabold tracking-wider uppercase transition-all group-hover:bg-[#FF5A36] group-hover:text-white shadow-sm">
@@ -220,18 +218,18 @@ export default function Home({ products, settings }: HomeProps) {
                 </div>
               </motion.div>
 
-              {/* Hosiery Showcase Card */}
+              {/* Accessories Showcase Card */}
               <motion.div 
                 initial={{ opacity: 0, scale: 0.96, y: 35 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 transition={{ delay: 0.3, duration: 0.6 }}
-                onClick={() => navigate('/hosiery')}
+                onClick={() => navigate('/accessories')}
                 className="group cursor-pointer aspect-[4/5] bg-[#072725] rounded-2xl overflow-hidden relative border-2 border-white/15 shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:border-[#FF5A36] sm:mt-8"
               >
                 <div className="absolute inset-0 z-0">
                   <img 
                     src="https://images.unsplash.com/photo-1582533561751-ef6f6ab93a2e?q=80&w=700"
-                    alt="Technical Hosiery Line"
+                    alt="Accessories & Apparel Line"
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108 opacity-80 group-hover:opacity-95"
                     loading="eager"
                     decoding="async"
@@ -245,20 +243,20 @@ export default function Home({ products, settings }: HomeProps) {
                       Collection 02
                     </span>
                     <span className="text-[10px] text-[#D9F0EC] font-mono tracking-widest font-bold">
-                      HOSIERY
+                      APPAREL
                     </span>
                   </div>
 
                   <div className="space-y-2">
                     <h2 className="font-display font-extrabold text-2xl tracking-tight text-white leading-none">
-                      HOSIERY
+                      ACCESSORIES
                     </h2>
                     <p className="text-[#D9F0EC] text-xs font-light line-clamp-2 leading-relaxed">
-                      Graduated sports compression, pure silk stay-ups, and Mongolian cashmere.
+                      Gymwear, combed cotton t-shirts, weatherproof jackets, hoodies &amp; tracksuits.
                     </p>
                     <div className="pt-2">
                       <span className="inline-flex items-center space-x-2 bg-white text-[#0B3D3B] px-4 py-2 rounded-lg text-[10px] font-extrabold tracking-wider uppercase transition-all group-hover:bg-[#FF5A36] group-hover:text-white shadow-sm">
-                        <span>Explore Hosiery</span>
+                        <span>Explore Accessories</span>
                         <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                       </span>
                     </div>
@@ -300,10 +298,10 @@ export default function Home({ products, settings }: HomeProps) {
               <span>Why Choose Safety Line</span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B3D3B] tracking-tight">
-              Textile Technology Built For High Output
+              In-House Manufacturing Built For Quality
             </h2>
             <p className="text-slate-600 font-normal text-sm sm:text-base">
-              Explore the four core engineering pillars that make Safety Line gearwear and hosiery the preferred choice for athletes and luxury stockists worldwide.
+              Explore the four production capabilities behind Safety Line gloves, sportswear, and private-label garment exports from Sialkot.
             </p>
           </div>
 
@@ -361,10 +359,10 @@ export default function Home({ products, settings }: HomeProps) {
                 Gearwear Line
               </button>
               <button
-                onClick={() => navigate('/hosiery')}
+                onClick={() => navigate('/accessories')}
                 className="bg-[#0B3D3B] hover:bg-[#072725] text-white px-5 py-2.5 rounded-lg text-xs font-bold tracking-wider uppercase transition-colors shadow-sm cursor-pointer"
               >
-                Hosiery Line
+                Accessories Line
               </button>
             </div>
           </div>
@@ -386,52 +384,7 @@ export default function Home({ products, settings }: HomeProps) {
         </div>
       </section>
 
-      {/* ==========================================
-          CLIENT TESTIMONIALS (Modern Minimalist Grid)
-         ========================================== */}
-      <section id="client-testimonials" className="py-24 bg-[#0B3D3B] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
-          
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#D9F0EC]/15 text-[#D9F0EC] text-xs font-mono font-bold uppercase tracking-wider border border-[#D9F0EC]/20">
-              <span>Testimonials & Endorsements</span>
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Trusted by Elite Athletes & Performance Studios
-            </h2>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {defaultTestimonials.map((t) => (
-              <div 
-                key={t.id} 
-                className="bg-[#072725] p-8 rounded-2xl border border-white/10 flex flex-col justify-between space-y-6"
-              >
-                <div className="space-y-4">
-                  <div className="flex text-[#FF5A36] space-x-1">
-                    {[...Array(t.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-current" />
-                    ))}
-                  </div>
-                  <p className="text-white/90 font-normal leading-relaxed text-sm">
-                    "{t.message}"
-                  </p>
-                </div>
-                
-                <div className="pt-4 border-t border-white/10">
-                  <h4 className="font-display font-bold text-white text-sm">
-                    {t.author}
-                  </h4>
-                  <span className="text-[11px] text-[#D9F0EC]/80 font-mono block mt-0.5">
-                    {t.role}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
+      {/* Blog Highlights Section */}
 
       {/* ==========================================
           BLOG HIGHLIGHTS (SEO Growth Engine Preview)
@@ -654,7 +607,7 @@ export default function Home({ products, settings }: HomeProps) {
                       className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#FAFCFB] border border-slate-200 hover:border-[#833AB4] hover:text-[#833AB4] text-slate-700 text-xs font-mono transition-colors"
                     >
                       <Instagram className="w-3.5 h-3.5" />
-                      <span>Fine Hosiery IG</span>
+                      <span>Accessories IG</span>
                     </a>
                   )}
                   {settings.facebookUrl && (

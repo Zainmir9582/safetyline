@@ -37,11 +37,11 @@ export default function PortalLanding() {
   const [isInquiryModalOpen, setIsInquiryModalOpen] = useState(false);
 
   const rotatingHeadlines = [
-    'PRECISION ATHLETIC GEARWEAR & ACTIVE KNITS',
+    'SAFETY PROTECTIVE GLOVES & GARMENTS SINCE 2008',
     'TACTICAL HAND PROTECTION & MOTORSPORT GLOVES',
-    'HIGH-PERFORMANCE GYMWEAR & APPAREL SERIES',
-    'DIRECT FROM SIALKOT INDUSTRIAL MANUFACTURING ATELIER',
-    'CUSTOM OEM & PRIVATE LABEL TECHNICAL SPECIFICATIONS'
+    'PERFORMANCE GYMWEAR, JACKETS & TRACKSUITS',
+    'DIRECT FROM SIALKOT MANUFACTURING COMPLEX',
+    'CUSTOM OEM, PRIVATE LABELING & EMBROIDERY'
   ];
 
 
@@ -117,7 +117,7 @@ export default function PortalLanding() {
           </div>
           <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-slate-200 text-[11px] font-semibold uppercase tracking-wider">
             <ShieldCheck className="w-3.5 h-3.5 text-[#FF5A36]" />
-            <span>ISO 9001:2015 Certified</span>
+            <span>Family-Owned Since 2008</span>
           </div>
         </motion.div>
 
@@ -151,8 +151,8 @@ export default function PortalLanding() {
               <span className="text-slate-300 text-xl sm:text-2xl font-black tracking-[0.16em] drop-shadow-sm">IND</span>
             </h1>
 
-            <p className="text-xs sm:text-sm font-mono tracking-[0.25em] text-[#5EEAD4] uppercase font-bold drop-shadow-[0_0_10px_rgba(94,234,212,0.4)]">
-              Textile Engineering & Technical Handwear Atelier
+            <p className="text-xs sm:text-sm font-mono tracking-[0.22em] text-[#5EEAD4] uppercase font-bold drop-shadow-[0_0_10px_rgba(94,234,212,0.4)]">
+              Protective Gloves, Sportswear &amp; Apparel Manufacturers
             </p>
           </div>
         </motion.div>
@@ -188,7 +188,7 @@ export default function PortalLanding() {
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
             <span className="text-xs text-slate-400 font-sans tracking-wide">
-              Certified technical specifications & live production lines
+              Custom OEM, private labeling &amp; sample inquiries
             </span>
           </div>
         </motion.div>
@@ -419,34 +419,34 @@ export default function PortalLanding() {
 
 
         {/* ========================================================
-            FACILITY TRUST METRICS STRIP: High-Tech Manufacturing Proof
+            FACILITY HIGHLIGHTS STRIP
            ======================================================== */}
         <section className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2">
           <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
             <div className="flex items-center gap-2 text-[#FF5A36] mb-1">
               <Globe2 className="w-4 h-4" />
-              <span className="text-xs font-mono uppercase tracking-widest text-slate-400">Global Reach</span>
+              <span className="text-xs font-mono uppercase tracking-widest text-slate-400">Global Export</span>
             </div>
-            <div className="text-2xl font-display font-black text-white">100% Export</div>
-            <div className="text-[11px] text-slate-400 mt-1">North America & European certified standards</div>
+            <div className="text-2xl font-display font-black text-white">Since 2008</div>
+            <div className="text-[11px] text-slate-400 mt-1">Exporting protective gloves &amp; garments worldwide</div>
           </div>
 
           <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
             <div className="flex items-center gap-2 text-emerald-400 mb-1">
               <Shield className="w-4 h-4" />
-              <span className="text-xs font-mono uppercase tracking-widest text-slate-400">Compliance</span>
+              <span className="text-xs font-mono uppercase tracking-widest text-slate-400">Production Unit</span>
             </div>
-            <div className="text-2xl font-display font-black text-white">ISO 9001:2015</div>
-            <div className="text-[11px] text-slate-400 mt-1">Strict tensile & tolerance laboratory tests</div>
+            <div className="text-2xl font-display font-black text-white">90 Craftsmen</div>
+            <div className="text-[11px] text-slate-400 mt-1">70 stitching machines &amp; press-cutting facility</div>
           </div>
 
           <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
             <div className="flex items-center gap-2 text-[#FF5A36] mb-1">
               <Activity className="w-4 h-4" />
-              <span className="text-xs font-mono uppercase tracking-widest text-slate-400">Production</span>
+              <span className="text-xs font-mono uppercase tracking-widest text-slate-400">Product Lines</span>
             </div>
-            <div className="text-2xl font-display font-black text-white">50+ Windows</div>
-            <div className="text-[11px] text-slate-400 mt-1">From Cabretta golf to Kevlar® police gloves</div>
+            <div className="text-2xl font-display font-black text-white">14 Categories</div>
+            <div className="text-[11px] text-slate-400 mt-1">9 Gearwear lines &amp; 5 Apparel categories</div>
           </div>
 
           <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
@@ -455,7 +455,7 @@ export default function PortalLanding() {
               <span className="text-xs font-mono uppercase tracking-widest text-slate-400">Solutions</span>
             </div>
             <div className="text-2xl font-display font-black text-white">Custom OEM</div>
-            <div className="text-[11px] text-slate-400 mt-1">Private label embroidery, sublimation & tech packs</div>
+            <div className="text-[11px] text-slate-400 mt-1">Private labels, logos, embroidery &amp; custom packing</div>
           </div>
         </section>
 
@@ -583,12 +583,12 @@ export default function PortalLanding() {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 font-mono">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[#FF5A36]" />
-              <span>Safety Line • Sialkot, Pakistan • ISO 9001:2015</span>
+              <span>Safety Line • Sialkot, Pakistan • Est. 2008</span>
             </div>
 
             <div className="flex items-center gap-2 text-[11px] text-[#A7F3D0]">
               <Sparkles className="w-3.5 h-3.5 text-[#FF5A36]" />
-              <span>Direct Manufacturer Digital Showcase & Technical Specs Catalogue</span>
+              <span>Direct Manufacturer Product &amp; OEM Catalogue</span>
             </div>
           </div>
         </div>

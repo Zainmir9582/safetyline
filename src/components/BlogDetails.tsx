@@ -23,8 +23,8 @@ export default function BlogDetails({ slug }: BlogDetailsProps) {
       article.tags.some(t => t.toLowerCase().includes('activewear') || t.toLowerCase().includes('gearwear'));
   }, [article]);
 
-  const categoryHubPath = isGearwear ? '/gearwear' : '/hosiery';
-  const categoryHubLabel = isGearwear ? 'Gearwear' : 'Hosiery';
+  const categoryHubPath = isGearwear ? '/gearwear' : '/accessories';
+  const categoryHubLabel = isGearwear ? 'Gearwear' : 'Accessories';
 
   const relatedArticles = useMemo(() => {
     if (!article) return [];
@@ -90,7 +90,7 @@ export default function BlogDetails({ slug }: BlogDetailsProps) {
             <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-display font-black text-sm ${
               isGearwear ? 'bg-[#FF5A36] text-white' : 'bg-[#D9F0EC] text-[#0B3D3B]'
             }`}>
-              {isGearwear ? 'G' : 'H'}
+              {isGearwear ? 'G' : 'A'}
             </div>
             <div>
               <div className="flex items-baseline space-x-1.5">

@@ -34,7 +34,7 @@ export default function Footer({ settings }: FooterProps) {
                   </span>
                 </div>
                 <span className="text-[8px] font-mono tracking-widest text-[#FF5A36] uppercase font-bold mt-1">
-                  Textile Engineering Atelier
+                  Gloves &amp; Apparel Manufacturers
                 </span>
               </div>
             </div>
@@ -124,7 +124,7 @@ export default function Footer({ settings }: FooterProps) {
                   onClick={() => handleNav('/accessories')} 
                   className="text-slate-600 hover:text-[#0B3D3B] hover:underline font-medium transition-colors text-left cursor-pointer"
                 >
-                  Technical Accessories & Performance Socks
+                  Technical Accessories &amp; Activewear
                 </button>
               </li>
               <li>
@@ -238,11 +238,11 @@ export default function Footer({ settings }: FooterProps) {
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Swiss Testing Active</span>
+              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Sialkot, Pakistan</span>
             </div>
             <div className="h-3 w-px bg-slate-200"></div>
             <span className="border border-slate-200 bg-[#FAFCFB] rounded px-2 py-0.5 text-slate-500 text-[9px] font-mono">
-              Digital Product Catalogue • No Checkout
+              Est. 2008 • Direct OEM Exports
             </span>
           </div>
         </div>

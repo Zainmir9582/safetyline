@@ -1,14 +1,13 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { 
-  Search, ShieldCheck, Cpu, ArrowRight, MessageCircle, Star, PhoneCall, 
-  Mail, Sparkles, Activity, Layers, Award, FileCheck2, 
-  CheckCircle2, Compass, Send, ArrowUpRight, Filter, ChevronRight, Menu, X,
-  Instagram, Facebook, ExternalLink, MapPin, Image as ImageIcon, Shirt, RefreshCw, ArrowLeftRight
+  Cpu, ShieldCheck, Activity, Layers, Award, FileCheck2, 
+  Sparkles, ChevronRight, ArrowUpRight, Menu, X,
+  Instagram, ExternalLink, MapPin, PhoneCall, Mail
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { navigate, useRoute, Link } from '../lib/router';
 import { Product, Settings } from '../types';
-import { certifications, testimonials } from '../data';
+import { certifications } from '../data';
 import SEO from './SEO';
 import ListingModal from './ListingModal';
 import ProductCard from './ProductCard';
@@ -149,65 +148,56 @@ export default function CategoryHub({
       return [
         {
           icon: <Cpu className="w-6 h-6 text-[#FF5A36]" />,
-          title: 'AeroStrand™ Zoned Weave',
-          tag: 'Dynamic Airflow',
-          description: 'Engineered capillary-action knit matrices that maximize convective cooling while stabilizing active muscle groups during high-velocity movement.'
+          title: 'State-of-the-Art Press Cutting',
+          tag: 'Precision Fit',
+          description: 'Die-cut leather and synthetic panels deliver consistent ergonomic sizing across golf, tactical, racing, and cycling gloves.'
         },
         {
           icon: <ShieldCheck className="w-6 h-6 text-[#FF5A36]" />,
-          title: 'Zero-Friction Micro-Seams',
-          tag: 'Flatlock Tech',
-          description: 'Ultra-flat anatomical seams and circular knit tubular geometries prevent chafing, pressure marks, and skin abrasion over marathon distances.'
+          title: 'Reinforced Double Stitching',
+          tag: 'Heavy-Duty Seams',
+          description: '70 stitching machines operated by experienced leathercraft specialists reinforce high-wear palm and knuckle stress points.'
         },
         {
           icon: <Activity className="w-6 h-6 text-[#FF5A36]" />,
-          title: 'Vascular Muscle Stabilization',
-          tag: 'Targeted Elasticity',
-          description: 'Multi-directional memory recoil dampens muscle micro-oscillations, reducing lactic accumulation and accelerating recovery windows.'
+          title: 'Discipline-Specific Materials',
+          tag: 'Purpose Built',
+          description: 'Selected Cabretta leather, cowhide, Kevlar® linings, aramid fabrics, and shock-absorbing palm padding tailored to each application.'
         },
         {
           icon: <Layers className="w-6 h-6 text-[#FF5A36]" />,
-          title: 'OEKO-TEX Standard 100',
-          tag: 'Certified Pure',
-          description: 'All raw polymers, dyes, and elastic anchor trims are laboratory tested and certified 100% free of harmful allergens and toxic substances.'
+          title: 'Custom OEM & Private Label',
+          tag: 'Buyer Specs',
+          description: 'Full customization with buyer brand names, logos, embroidery, printing, blister packing, header cards, and hangtags.'
         }
       ];
     } else {
       return [
         {
           icon: <Layers className="w-6 h-6 text-[#FF5A36]" />,
-          title: '400-Needle Italian Looms',
-          tag: 'High-Gauge Knit',
-          description: 'Operating high-cylinder Italian circular knitting looms that deliver flawless denier uniformity, zero laddering, and a second-skin feel.'
+          title: 'Performance Active Knits',
+          tag: 'GymWear & Tees',
+          description: 'Combed cotton, stretch microfiber, and breathable performance blends cut and stitched for comfortable movement and shape retention.'
         },
         {
           icon: <Award className="w-6 h-6 text-[#FF5A36]" />,
-          title: 'Grade-6A Mulberry Silk',
-          tag: 'Organic Fiber',
-          description: 'Spun from long-fiber organic mulberry silk offering a pearlescent natural sheen, breathability, and weightless thermal comfort.'
+          title: 'Brushed Thermal Fleece',
+          tag: 'Hoodies & Winter Sets',
+          description: 'Pre-shrunk cotton-poly fleece and twin-needle coverseam construction engineered for durable warmth and repeated washing.'
         },
         {
           icon: <Activity className="w-6 h-6 text-[#FF5A36]" />,
-          title: 'Graduated Hemodynamic Rating',
-          tag: '15-25 mmHg Support',
-          description: 'Calibrated millimeter-mercury pressure gradient from ankle to calf to enhance venous return for active individuals and travel.'
+          title: 'Weather-Resistant Shells',
+          tag: 'Jackets & Tracksuits',
+          description: 'Lightweight ripstop windbreakers and dual-season summer/winter tracksuits built with dependable zippers and clean seam finishing.'
         },
         {
           icon: <ShieldCheck className="w-6 h-6 text-[#FF5A36]" />,
-          title: 'Hand-Linked Seamless Toes',
-          tag: 'Artisan Precision',
-          description: 'Every toe closure and waistband anchor is linked under high-power optical magnification to guarantee zero pressure points.'
+          title: 'Private Label Customization',
+          tag: 'OEM Ready',
+          description: 'Custom screen printing, embroidery, woven labels, hangtags, and polybag or retail packaging manufactured to your brand requirements.'
         }
       ];
-    }
-  }, [isGearwear]);
-
-  // Testimonials filtered or customized
-  const categoryTestimonials = useMemo(() => {
-    if (isGearwear) {
-      return testimonials.filter(t => t.id === 't-02' || t.author.includes('Coach') || t.author.includes('Athletics'));
-    } else {
-      return testimonials.filter(t => t.id !== 't-02');
     }
   }, [isGearwear]);
 
@@ -222,18 +212,18 @@ export default function CategoryHub({
   };
 
   const pageTitle = isGearwear 
-    ? "Gearwear Athletic Performance Showcase | Safety Line"
-    : "Technical Accessories & Performance Legwear Showcase | Safety Line";
+    ? "Gearwear Protective Gloves & Athletic Line | Safety Line"
+    : "Accessories & Athletic Apparel Line | Safety Line";
   const pageDescription = isGearwear
-    ? "Explore Safety Line's high-compression athletic gearwear, seamless 3D knit tops, and weather stormshells engineered for professional athletes."
-    : "Explore Safety Line's engineered technical accessories, graduated compression socks, protective sleeves, and high-performance essentials.";
+    ? "Explore Safety Line's tactical, golf, work, mechanics, motorsport racing, cycling gloves, road cycling apparel, and weightlifting gear manufactured in Sialkot."
+    : "Explore Safety Line's performance gymwear, t-shirts, weather-resistant jackets, warm-up hoodies, and dual-season tracksuits.";
 
   return (
     <div id={`${categorySlug}-hub-page`} className="bg-[#FAFCFB] min-h-screen text-[#1A1A1A] font-sans antialiased">
       <SEO 
         title={pageTitle}
         description={pageDescription}
-        keywords={isGearwear ? "Safety Line gearwear, compression wear, athletic activewear, 3D seamless sportswear" : "Safety Line accessories, compression socks, technical sleeves, athletic accessories, cashmere socks"}
+        keywords={isGearwear ? "Safety Line gearwear, tactical gloves, motorsport racing gloves, golf gloves, cycling gloves, weightlifting belts" : "Safety Line accessories, gymwear, athletic t-shirts, jackets, hoodies, tracksuits"}
       />
 
       {/* =========================================================================
@@ -446,8 +436,8 @@ export default function CategoryHub({
               className="text-slate-300 font-normal text-base sm:text-lg leading-relaxed max-w-2xl"
             >
               {isGearwear 
-                ? "Engineered with 3D seamless circular looms, graduated vascular compression, and moisture-wicking capillary matrices for elite endurance athletes and trainers."
-                : "Engineered with high-gauge circular knitting, graduated athletic compression, moisture-wicking capillary matrices, and ergonomic seaming."
+                ? "Manufactured in Sialkot with experienced leathercraft and precision press-cutting across tactical, motorsport, golf, work, cycling, and weightlifting lines."
+                : "Manufactured in Sialkot for international brands and athletic clubs, covering high-stretch gymwear, combed cotton tees, windbreakers, brushed fleece hoodies, and summer/winter tracksuits."
               }
             </motion.p>
 
@@ -483,19 +473,19 @@ export default function CategoryHub({
             <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl">
               <div>
                 <span className="block font-display font-black text-2xl text-white">
-                  {isGearwear ? '100%' : 'Grade 6A'}
+                  Since 2008
                 </span>
                 <span className="text-[10px] font-mono text-[#D9F0EC] uppercase">
-                  {isGearwear ? 'Seamless 3D Knits' : 'Organic Mulberry Silk'}
+                  Family-Owned Export
                 </span>
               </div>
               <div>
-                <span className="block font-display font-black text-2xl text-white">15-25</span>
-                <span className="text-[10px] font-mono text-[#D9F0EC] uppercase">mmHg Graduated</span>
+                <span className="block font-display font-black text-2xl text-white">90+</span>
+                <span className="text-[10px] font-mono text-[#D9F0EC] uppercase">Skilled Craftsmen</span>
               </div>
               <div>
-                <span className="block font-display font-black text-2xl text-white">ISO 9001</span>
-                <span className="text-[10px] font-mono text-[#D9F0EC] uppercase">Audited Facilities</span>
+                <span className="block font-display font-black text-2xl text-white">OEM Ready</span>
+                <span className="text-[10px] font-mono text-[#D9F0EC] uppercase">Custom Private Label</span>
               </div>
             </div>
           </div>
@@ -550,12 +540,12 @@ export default function CategoryHub({
             <span>Technical Pillars</span>
           </div>
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B3D3B] tracking-tight">
-            {isGearwear ? 'Engineered For Athletic Supremacy' : 'Crafted For Weightless Elegance'}
+            {isGearwear ? 'Built For Field, Track & Workshop' : 'Apparel Built For Training & Travel'}
           </h2>
           <p className="text-slate-600 font-normal text-sm">
             {isGearwear 
-              ? "Every stitch count, elastomeric ratio, and moisture-wicking capillary channel is rigorously tested for high-velocity sports."
-              : "Every yarn cone, lace border, and silicone anchor band undergoes dermatological and tensile auditing."
+              ? "Every pattern cut, leather grade, and reinforced stitch line is produced for reliable grip, protection, and long service life."
+              : "Every fabric weight, seam finish, and custom trim is manufactured for comfort, durability, and consistent private-label sizing."
             }
           </p>
         </div>
@@ -581,11 +571,11 @@ export default function CategoryHub({
           ))}
         </div>
 
-        {/* Audited Certifications Banner */}
+        {/* Production Standards Banner */}
         <div className="bg-[#0B3D3B] text-white p-8 sm:p-12 rounded-3xl grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
           <div className="space-y-1 md:col-span-1">
-            <span className="text-[#D9F0EC] font-mono text-xs font-bold uppercase tracking-wider block">Audited Compliance</span>
-            <h3 className="font-display font-extrabold text-2xl text-white">European Quality Benchmarks</h3>
+            <span className="text-[#D9F0EC] font-mono text-xs font-bold uppercase tracking-wider block">Production Standards</span>
+            <h3 className="font-display font-extrabold text-2xl text-white">Sialkot Manufacturing Quality</h3>
           </div>
           <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {certifications.slice(0, 2).map((c, i) => (
@@ -595,41 +585,6 @@ export default function CategoryHub({
                   <span className="text-xs font-mono font-bold uppercase text-white">{c.name}</span>
                 </div>
                 <p className="text-[11px] text-slate-200 font-normal">{c.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-
-
-      {/* =========================================================================
-          TESTIMONIALS SECTION
-         ========================================================================= */}
-      <section className="py-16 bg-white border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="text-center space-y-2">
-            <span className="text-xs font-mono uppercase font-bold text-[#FF5A36]">Industry Endorsements</span>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0B3D3B]">
-              {isGearwear ? 'What Athletic Coaches & Teams Say' : 'What Boutique Buyers & Stockists Say'}
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {categoryTestimonials.map((t) => (
-              <div key={t.id} className="bg-[#FAFCFB] p-7 rounded-2xl border border-slate-200 space-y-4 shadow-xs">
-                <div className="flex items-center space-x-1 text-amber-500">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-current" />
-                  ))}
-                </div>
-                <p className="text-slate-700 text-xs sm:text-sm italic leading-relaxed">
-                  "{t.message}"
-                </p>
-                <div className="border-t border-slate-200 pt-3">
-                  <span className="block font-bold text-xs text-[#0B3D3B]">{t.author}</span>
-                  <span className="block text-[11px] text-slate-500 font-mono">{t.role}</span>
-                </div>
               </div>
             ))}
           </div>
@@ -657,8 +612,8 @@ export default function CategoryHub({
               </div>
               <p className="text-[11px] text-slate-500 leading-relaxed font-normal">
                 {isGearwear 
-                  ? "High-compression aerodynamic sportswear and seamless active knits engineered for elite athletes."
-                  : "Technical accessories, luxury legwear, pure mulberry silk stockings, and graduated compression gear."
+                  ? "Safety protective gloves, tactical, motorsport, golf, cycling handwear, and weightlifting gear manufactured in Sialkot."
+                  : "Performance gymwear, combed cotton t-shirts, weatherproof jackets, warm-up hoodies, and dual-season tracksuits."
                 }
               </p>
 
@@ -770,7 +725,7 @@ export default function CategoryHub({
                 Main Portal Home
               </button>
               <span>•</span>
-              <span>Digital Showcase (No Checkout)</span>
+              <span>Sialkot, Pakistan</span>
             </div>
           </div>
         </div>

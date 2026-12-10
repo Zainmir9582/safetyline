@@ -56,8 +56,8 @@ export default function Navbar() {
                 <span className="text-[#EA2227] drop-shadow-sm">SAFETY</span>{' '}
                 <span className="text-white font-black tracking-widest drop-shadow-[0_0_12px_rgba(255,255,255,0.9)] inline-block">LINE</span>
               </span>
-              <span className="block text-[9px] text-[#D9F0EC]/90 font-mono tracking-[0.22em] uppercase font-bold mt-1">
-                Textile & Hosiery Atelier
+              <span className="block text-[9px] text-[#D9F0EC]/90 font-mono tracking-[0.18em] uppercase font-bold mt-1">
+                Gloves &amp; Apparel Manufacturing
               </span>
             </div>
           </Link>

@@ -22,10 +22,10 @@ export default function SEO({
   const currentUrl = url || window.location.href;
   const fullTitle = title 
     ? `${title} | Safety Line` 
-    : 'Safety Line | Premium Athletic Gearwear & Luxury Fine Hosiery';
-  const defaultDescription = 'Safety Line is a master-engineered B2B digital catalogue and custom manufacturing house specializing in high-compression athletic Gearwear and luxury French/Italian-spun Hosiery.';
+    : 'Safety Line | Safety Protective Gloves, Gearwear & Apparel';
+  const defaultDescription = 'Safety Line is an international manufacturer and exporter of safety protective gloves, tactical and motorsport handwear, gymwear, t-shirts, jackets, hoodies, and tracksuits from Sialkot, Pakistan.';
   const fullDescription = description || defaultDescription;
-  const defaultKeywords = 'Safety Line, Gearwear, fine hosiery, elite athletic clothing, compression leggings, cashmere socks, silk lace stockings, premium garments, custom apparel manufacturer, B2B digital catalogue';
+  const defaultKeywords = 'Safety Line, Gearwear, safety protective gloves, tactical gloves, golf gloves, mechanics gloves, racing gloves, cycling gloves, gymwear, jackets, hoodies, tracksuits, Sialkot manufacturer';
   const fullKeywords = keywords || defaultKeywords;
 
   useEffect(() => {

@@ -93,19 +93,19 @@ export default function ContactUs({ settings }: ContactUsProps) {
             Direct channels for wholesale stockists, team kit specifications, custom OEM/ODM manufacturing, and product sample requests.
           </p>
 
-          {/* Interactive Animated Spec & OEM Loading Form Trigger Card */}
+          {/* OEM & Sample Inquiry Card */}
           <div className="pt-2">
             <div className="p-5 rounded-2xl bg-gradient-to-r from-[#0B3D3B] via-[#0E4D48] to-[#0B3D3B] text-white border border-[#5EEAD4]/30 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
               <div className="space-y-1">
                 <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#5EEAD4] uppercase tracking-wider">
-                  <Sparkles className="w-4 h-4 text-[#FF5A36] animate-spin" style={{ animationDuration: '6s' }} />
-                  <span>Instant Technical Dispatch System</span>
+                  <Sparkles className="w-4 h-4 text-[#FF5A36]" />
+                  <span>OEM &amp; Sample Inquiry Desk</span>
                 </div>
                 <h3 className="font-display font-extrabold text-base sm:text-lg text-white">
-                  Official OEM & Sample Specification Request Desk
+                  Request Specifications, Samples &amp; Custom Quotes
                 </h3>
                 <p className="text-xs text-white/80 max-w-xl">
-                  Launch our digital spec configurator to generate certified laboratory tolerances, CAD patterns, and sample swatch dispatch records in real time.
+                  Submit your product requirements, custom branding details, or sample swatch request directly to our team.
                 </p>
               </div>
 
@@ -113,7 +113,7 @@ export default function ContactUs({ settings }: ContactUsProps) {
                 onClick={() => setIsInquiryModalOpen(true)}
                 className="btn-glow-shine shrink-0 bg-gradient-to-r from-[#FF5A36] to-[#FF7A59] hover:from-[#e44e2b] hover:to-[#FF5A36] text-white font-bold text-xs uppercase tracking-widest py-3.5 px-6 rounded-xl inline-flex items-center gap-2 shadow-lg shadow-[#FF5A36]/30 active:scale-95 transition-all cursor-pointer border border-[#FF7A59]/40"
               >
-                <span>Launch Interactive Spec Desk</span>
+                <span>Open Inquiry Form</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -132,15 +132,15 @@ export default function ContactUs({ settings }: ContactUsProps) {
                     Executive Headquarters & Plant
                   </span>
                   <span className="text-[10px] font-mono text-emerald-300 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded-full flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                    Live Advisory
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    Direct Factory Desk
                   </span>
                 </div>
                 <h2 className="font-display text-2xl font-extrabold tracking-tight text-white">
                   Safety Line Industries
                 </h2>
                 <p className="text-white/80 font-normal text-xs leading-relaxed">
-                  Our materials laboratory, manufacturing plant, and executive showroom welcome sports organizations, international stockists, and corporate partners.
+                  Our manufacturing plant and showroom in Sialkot welcome sports organizations, international buyers, and wholesale partners.
                 </p>
               </div>
 
@@ -283,28 +283,28 @@ export default function ContactUs({ settings }: ContactUsProps) {
               </div>
             </div>
 
-            {/* Advisory Commitments */}
+            {/* Service Commitments */}
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
               <h3 className="font-display text-sm font-bold text-[#0B3D3B] uppercase tracking-wider flex items-center gap-2">
                 <FileCheck className="w-4 h-4 text-[#FF5A36]" />
-                <span>Advisory & Production Commitments</span>
+                <span>Manufacturing &amp; Export Support</span>
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
                 <div className="flex items-start space-x-2.5 bg-slate-50 p-3 rounded-xl border border-slate-100">
                   <CheckCircle2 className="w-4 h-4 text-[#0B3D3B] shrink-0 mt-0.5" />
-                  <span><strong>12-Hour SLA:</strong> All sample orders and catalogue pricing sheets dispatched within one business day.</span>
+                  <span><strong>Direct Inquiries:</strong> Prompt responses on quotes, MOQs, and production lead times.</span>
                 </div>
                 <div className="flex items-start space-x-2.5 bg-slate-50 p-3 rounded-xl border border-slate-100">
                   <CheckCircle2 className="w-4 h-4 text-[#0B3D3B] shrink-0 mt-0.5" />
-                  <span><strong>Lab Certificates:</strong> OEKO-TEX Standard 100 & tensile stress test sheets provided with fabric swatches.</span>
+                  <span><strong>Sample Evaluation:</strong> Product samples and material options prepared for buyer review before bulk orders.</span>
                 </div>
                 <div className="flex items-start space-x-2.5 bg-slate-50 p-3 rounded-xl border border-slate-100">
                   <CheckCircle2 className="w-4 h-4 text-[#0B3D3B] shrink-0 mt-0.5" />
-                  <span><strong>Bespoke Customization:</strong> Sublimation printing, jacquard weaving, and silicone band branding available.</span>
+                  <span><strong>Private Labeling:</strong> Custom logos, embroidery, printing, blister packing, header cards, and hangtags.</span>
                 </div>
                 <div className="flex items-start space-x-2.5 bg-slate-50 p-3 rounded-xl border border-slate-100">
                   <CheckCircle2 className="w-4 h-4 text-[#0B3D3B] shrink-0 mt-0.5" />
-                  <span><strong>Global Freight:</strong> DDP/FOB export shipping arrangements to Europe, North America, Middle East, and Asia.</span>
+                  <span><strong>Worldwide Exports:</strong> Reliable international shipping and packaging tailored to buyer requirements.</span>
                 </div>
               </div>
             </div>
@@ -340,10 +340,10 @@ export default function ContactUs({ settings }: ContactUsProps) {
 
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-[#0B3D3B]/30 transition-all space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-xs text-[#0B3D3B]">Custom OEM/ODM & Team Kits</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold">Design Lab</span>
+                    <span className="font-bold text-xs text-[#0B3D3B]">Custom OEM/ODM &amp; Private Label</span>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold">OEM Desk</span>
                   </div>
-                  <p className="text-xs text-slate-600">Technical CAD files, team colorway matching, custom siliconized grips, and bespoke athletic sizing.</p>
+                  <p className="text-xs text-slate-600">Custom brand logos, embroidery, printing, blister packing, header cards, and hangtags to your specifications.</p>
                   <div className="flex items-center gap-4 text-xs font-mono pt-1">
                     <a href={`mailto:${settings.contactEmail}`} className="text-[#0B3D3B] hover:text-[#FF5A36] font-semibold transition-colors flex items-center gap-1">
                       <Mail className="w-3.5 h-3.5" />
@@ -354,10 +354,10 @@ export default function ContactUs({ settings }: ContactUsProps) {
 
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-[#0B3D3B]/30 transition-all space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-xs text-[#0B3D3B]">Material Swatches & Physical Samples</span>
+                    <span className="font-bold text-xs text-[#0B3D3B]">Material Swatches &amp; Physical Samples</span>
                     <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">Sample Desk</span>
                   </div>
-                  <p className="text-xs text-slate-600">Physical fabric swatches, compression test certificates, and sample garment dispatches.</p>
+                  <p className="text-xs text-slate-600">Material samples and prototype products dispatched for buyer evaluation and sizing approval.</p>
                   <div className="flex items-center gap-4 text-xs font-mono pt-1">
                     <a href={`tel:${settings.contactPhone.replace(/\s+/g, '')}`} className="text-[#0B3D3B] hover:text-[#FF5A36] font-semibold transition-colors flex items-center gap-1">
                       <Phone className="w-3.5 h-3.5" />
@@ -432,7 +432,7 @@ export default function ContactUs({ settings }: ContactUsProps) {
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-slate-500">
           <div className="flex items-center space-x-2">
             <ShieldCheck className="w-4 h-4 text-[#FF5A36]" />
-            <span>Safety Line Textile Engineering & Advisory Desk</span>
+            <span>Safety Line • Sialkot, Pakistan</span>
           </div>
           <div className="flex items-center space-x-4 uppercase font-bold">
             <button onClick={() => navigate('/')} className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Portal</button>

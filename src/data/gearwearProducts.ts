@@ -559,7 +559,7 @@ export const gearwearProducts: Product[] = [
       'Select Grade-AAA Cabretta leather for the ultimate velvet-soft grip feel',
       'Gold-embossed Safety Line insignia on the ergonomic tab closure',
       'Precision hand-tailored finger seams for zero bunching during swing',
-      'PGA & European Tour compliant specifications'
+      'Tournament-grade Cabretta leather construction'
     ],
     productCode: 'GW-GG-08',
     status: 'Active',

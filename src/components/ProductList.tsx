@@ -81,9 +81,9 @@ export default function ProductList({ categorySlug, products, categories }: Prod
   return (
     <div id="product-list-container" className="bg-[#FAFCFB] min-h-screen pt-28 pb-24 font-sans text-[#1A1A1A]">
       <SEO 
-        title={`${currentCategory?.name || (categorySlug === 'gearwear' ? 'Gearwear' : 'Hosiery')} Collection | Safety Line`}
-        description={currentCategory?.description || 'Browse our performance line of high-compression athletic gearwear and precision European hosiery.'}
-        keywords={`Safety Line ${currentCategory?.name || categorySlug}, performance ${currentCategory?.name || categorySlug}, athletic sportswear, high-gauge knitting`}
+        title={`${currentCategory?.name || (categorySlug === 'gearwear' ? 'Gearwear' : 'Accessories')} Collection | Safety Line`}
+        description={currentCategory?.description || 'Browse Safety Line protective gloves, motorsport handwear, and performance athletic apparel.'}
+        keywords={`Safety Line ${currentCategory?.name || categorySlug}, protective gloves, athletic sportswear, Sialkot manufacturing`}
         schema={itemListSchema}
       />
       
@@ -100,13 +100,13 @@ export default function ProductList({ categorySlug, products, categories }: Prod
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-[#D9F0EC] text-[#0B3D3B] text-xs font-mono font-bold tracking-wider uppercase">
             <Sparkles className="w-3.5 h-3.5 text-[#FF5A36]" />
-            <span>Safety Line Digital Catalogue</span>
+            <span>Safety Line Product Catalogue</span>
           </div>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-[#0B3D3B] tracking-tight">
-            {currentCategory?.name || (categorySlug === 'gearwear' ? 'Gearwear' : 'Hosiery')}
+            {currentCategory?.name || (categorySlug === 'gearwear' ? 'Gearwear' : 'Accessories')}
           </h1>
           <p className="text-slate-600 font-normal text-base sm:text-lg leading-relaxed">
-            {currentCategory?.description || 'Browse our performance line of high-compression athletic gearwear and precision European hosiery.'}
+            {currentCategory?.description || 'Browse Safety Line protective gloves, motorsport handwear, and performance athletic apparel.'}
           </p>
         </div>
 

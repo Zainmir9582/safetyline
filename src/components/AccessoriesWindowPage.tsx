@@ -212,7 +212,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                   className="btn-glow-shine inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#0E4D48] to-[#146B64] text-emerald-100 text-xs font-mono font-bold uppercase tracking-wider shadow-md shadow-black/40 active:scale-95 transition-all cursor-pointer border border-[#2DD4BF]/40"
                 >
                   <Sparkles className="w-3.5 h-3.5 text-[#5EEAD4]" />
-                  <span>Request Window OEM Spec Pack</span>
+                  <span>Request OEM Quote &amp; Samples</span>
                 </button>
               </div>
             </div>

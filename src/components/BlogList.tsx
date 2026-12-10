@@ -50,9 +50,9 @@ export default function BlogList() {
   return (
     <div id="blog-list-page" className="bg-[#FAFCFB] min-h-screen pt-28 pb-24 font-sans text-[#1A1A1A]">
       <SEO
-        title="Apparel Insights & Textile Science Articles | Safety Line"
-        description="Read technical guides on compression science, silk & cashmere care routines, and ISO 9001 European manufacturing standards from Safety Line experts."
-        keywords="textile science, compression garment recovery, how to care for silk stockings, cashmere washing guide, European textile manufacturing, Safety Line blog"
+        title="Product Guides & Manufacturing Insights | Safety Line"
+        description="Read buying guides and care notes on protective gloves, motorsport handwear, activewear fabrics, and Safety Line Sialkot manufacturing."
+        keywords="protective gloves guide, leather glove care, activewear fabric guide, Safety Line Sialkot"
         schema={breadcrumbsSchema}
       />
 
@@ -62,13 +62,13 @@ export default function BlogList() {
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-[#D9F0EC] text-[#0B3D3B] text-xs font-mono font-bold tracking-wider uppercase">
             <Sparkles className="w-3.5 h-3.5 text-[#FF5A36]" />
-            <span>Knowledge Base & Technical Guides</span>
+            <span>Knowledge Base &amp; Buyer Guides</span>
           </div>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-[#0B3D3B] tracking-tight">
-            Textile Science & Care Guides
+            Material Guides &amp; Product Care
           </h1>
           <p className="text-slate-600 font-normal text-base sm:text-lg leading-relaxed">
-            Discover in-depth engineering breakdowns, garment preservation protocols, and behind-the-scenes glimpses into our Swiss and Italian manufacturing facilities.
+            Practical material comparisons, leather and garment care tips, and an inside look at our Sialkot manufacturing facility.
           </p>
         </div>
 

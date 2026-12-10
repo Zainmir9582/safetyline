@@ -42,8 +42,8 @@ export default function ListingModal({
   const [sizes, setSizes] = useState<string[]>(['XS', 'S', 'M', 'L', 'XL']);
   const [newSizeInput, setNewSizeInput] = useState('');
   const [features, setFeatures] = useState<string[]>([
-    'High-gauge ergonomic performance knit',
-    'OEKO-TEX Standard 100 Class I Certified'
+    'Precision press-cut ergonomic pattern',
+    'Reinforced double stitching for lasting durability'
   ]);
   const [newFeatureInput, setNewFeatureInput] = useState('');
   const [status, setStatus] = useState<'Active' | 'Draft'>('Active');
@@ -99,9 +99,9 @@ export default function ListingModal({
       setLongDescription('');
       setSizes(['XS', 'S', 'M', 'L', 'XL']);
       setFeatures([
-        'Breathable circular knit with anti-friction Flatlock seams',
-        'Hydrophobic moisture-wicking and thermal regulation',
-        'OEKO-TEX Standard 100 Certified skin-safe fibers'
+        'Precision press-cut construction with reinforced stress seams',
+        'Available for custom OEM branding, embroidery, and printing',
+        'Custom private-label packaging and hangtag options'
       ]);
       setStatus('Active');
       setCoverImage('');
@@ -193,9 +193,9 @@ export default function ListingModal({
       categoryId,
       categoryName,
       subcategory: isGw ? (subcategory || 'tactical-gloves') : undefined,
-      shortDescription: shortDescription.trim() || `${name.trim()} by Safety Line technical atelier.`,
+      shortDescription: shortDescription.trim() || `${name.trim()} manufactured by Safety Line.`,
       longDescription: longDescription.trim() || shortDescription.trim(),
-      material: material.trim() || 'Technical Knit Composite',
+      material: material.trim() || 'Leather & Technical Textile Composite',
       sizes: sizes.length > 0 ? sizes : ['One Size'],
       colors: [],
       features: features.length > 0 ? features : ['Precision engineered athletic construction'],
@@ -294,7 +294,7 @@ export default function ListingModal({
                   className="w-full bg-[#FAFCFB] border border-slate-200 focus:border-[#0B3D3B] rounded-lg px-3 py-2 text-xs text-[#1A1A1A] outline-none"
                 >
                   <option value="cat-gearwear">Gearwear Products</option>
-                  <option value="cat-hosiery">Accessories / Hosiery</option>
+                  <option value="cat-hosiery">Accessories Products</option>
                 </select>
               </div>
 
@@ -392,7 +392,7 @@ export default function ListingModal({
               <label className="text-xs font-semibold text-slate-700">Detailed Technical Description</label>
               <textarea
                 rows={3}
-                placeholder="Full yarn properties, knitting stitch patterns, recommended sport applications..."
+                placeholder="Material composition, stitching details, sizing, and recommended applications..."
                 value={longDescription}
                 onChange={(e) => setLongDescription(e.target.value)}
                 className="w-full bg-[#FAFCFB] border border-slate-200 focus:border-[#0B3D3B] rounded-lg px-3 py-2 text-xs text-[#1A1A1A] outline-none resize-none"
@@ -563,7 +563,7 @@ export default function ListingModal({
               <div className="flex gap-2 pt-1">
                 <input
                   type="text"
-                  placeholder="e.g. Targeted arch compression for plantar stabilization"
+                  placeholder="e.g. Reinforced palm padding and double-stitched thumb saddle"
                   value={newFeatureInput}
                   onChange={(e) => setNewFeatureInput(e.target.value)}
                   className="flex-grow bg-[#FAFCFB] border border-slate-200 focus:border-[#0B3D3B] rounded-lg px-3 py-1.5 text-xs outline-none"
