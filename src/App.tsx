@@ -1,19 +1,22 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { Analytics } from '@vercel/analytics/react';
 import PortalLanding from './components/PortalLanding';
-import CategoryHub from './components/CategoryHub';
-import GearwearWindowPage from './components/GearwearWindowPage';
-import AccessoriesWindowPage from './components/AccessoriesWindowPage';
-import ProductDetails from './components/ProductDetails';
-import BlogDetails from './components/BlogDetails';
-import AboutUs from './components/AboutUs';
-import ContactUs from './components/ContactUs';
-import { usePath, navigate } from './lib/router';
+import SEO from './components/SEO';
+import { usePath, Link } from './lib/router';
 import { Product, Settings } from './types';
 import { products as defaultProducts, settings as defaultSettings } from './data';
 import { getGearwearWindowBySlug } from './data/gearwearWindows';
 import { getAccessoriesWindowBySlug } from './data/accessoriesWindows';
 import { Award, ArrowRight } from 'lucide-react';
+
+const CategoryHub = lazy(() => import('./components/CategoryHub'));
+const GearwearWindowPage = lazy(() => import('./components/GearwearWindowPage'));
+const AccessoriesWindowPage = lazy(() => import('./components/AccessoriesWindowPage'));
+const ProductDetails = lazy(() => import('./components/ProductDetails'));
+const BlogList = lazy(() => import('./components/BlogList'));
+const BlogDetails = lazy(() => import('./components/BlogDetails'));
+const AboutUs = lazy(() => import('./components/AboutUs'));
+const ContactUs = lazy(() => import('./components/ContactUs'));
 
 const LOCAL_STORAGE_PRODUCTS_KEY = 'safetyline_catalogue_v31';
 
@@ -125,10 +128,17 @@ export default function App() {
         if (prodRes && prodRes.ok) {
           const p = await prodRes.json();
           if (Array.isArray(p) && p.length > 0) {
-            setProducts(p);
-            try {
-              localStorage.setItem(LOCAL_STORAGE_PRODUCTS_KEY, JSON.stringify(p));
-            } catch (e) {}
+            const validRemote = p.filter((item: Product) =>
+              !item.isListingSlot &&
+              !item.coverImage?.includes('unsplash') &&
+              !['prod-apx-01', 'prod-znt-02', 'prod-chr-03', 'prod-str-04', 'prod-vng-05', 'prod-ttn-06', 'prod-end-07', 'prod-hys-08', 'prod-vel-05', 'prod-mer-06'].includes(item.id)
+            );
+            if (validRemote.length > 0) {
+              setProducts(validRemote);
+              try {
+                localStorage.setItem(LOCAL_STORAGE_PRODUCTS_KEY, JSON.stringify(validRemote));
+              } catch (e) {}
+            }
           }
         }
         if (setRes && setRes.ok) {
@@ -308,28 +318,33 @@ export default function App() {
       return <ContactUs settings={settings} />;
     }
 
-    // 8. Convenience redirect for blog root
-    if (cleanPath === '/blog') {
-      return <PortalLanding />;
+    // 8. Knowledge Base & Blog Hub
+    if (cleanPath === '/blog' || cleanPath === '/guides') {
+      return <BlogList />;
     }
 
     // 404 Fallback
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-[#FAFCFB] text-center px-4 pt-32 text-[#1A1A1A]">
+        <SEO
+          title="Page Not Found | Safety Line"
+          description="The requested page could not be located on Safety Line."
+          noindex={true}
+        />
         <div className="w-16 h-16 bg-[#0B3D3B] rounded-2xl flex items-center justify-center shadow-xl mb-6">
           <Award className="w-8 h-8 text-[#FF5A36]" />
         </div>
-        <h2 className="font-display text-2xl font-extrabold text-[#0B3D3B] tracking-tight">404 - Coordinate Not Found</h2>
+        <h1 className="font-display text-2xl font-extrabold text-[#0B3D3B] tracking-tight">404 - Coordinate Not Found</h1>
         <p className="text-slate-500 font-normal text-sm max-w-sm mt-2">
           The requested coordinate lies outside Safety Line's digital catalogue routes.
         </p>
-        <button
-          onClick={() => navigate('/')}
+        <Link
+          to="/"
           className="mt-6 bg-[#0B3D3B] hover:bg-[#072725] text-white px-8 py-3.5 rounded-xl text-xs font-bold tracking-widest uppercase transition-all shadow-md shadow-[#0B3D3B]/20 inline-flex items-center gap-2 cursor-pointer"
         >
           <span>Return to Division Selector</span>
           <ArrowRight className="w-4 h-4" />
-        </button>
+        </Link>
       </div>
     );
   };
@@ -337,7 +352,15 @@ export default function App() {
   return (
     <div id="application-container" className="flex flex-col min-h-screen bg-[#FAFCFB] text-[#1A1A1A] font-sans relative">
       <main className="flex-grow">
-        {renderView()}
+        <Suspense
+          fallback={
+            <div className="min-h-screen bg-[#FAFCFB] flex items-center justify-center">
+              <div className="w-8 h-8 rounded-full border-2 border-[#0B3D3B]/20 border-t-[#FF5A36] animate-spin" />
+            </div>
+          }
+        >
+          {renderView()}
+        </Suspense>
       </main>
       <Analytics />
     </div>

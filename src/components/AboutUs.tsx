@@ -21,7 +21,8 @@ import {
   Briefcase
 } from 'lucide-react';
 import { Settings } from '../types';
-import { navigate } from '../lib/router';
+import { Link } from '../lib/router';
+import { CANONICAL_ORIGIN, getBreadcrumbSchema, getOrganizationSchema } from '../lib/seoSchemas';
 import SEO from './SEO';
 import ownerImg from '../assets/images/mujassam_face.png';
 import factoryImg from '../assets/images/factory.jpeg';
@@ -111,8 +112,8 @@ Thanks for taking your time in reviewing the above content. We hope this letter 
       {/* Top Navigation Bar */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B3D3B] text-white py-3.5 px-4 sm:px-8 border-b border-white/10 shadow-lg shadow-[#0B3D3B]/20 print:hidden">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div 
-            onClick={() => navigate('/')}
+          <Link
+            to="/"
             className="flex items-center space-x-2.5 cursor-pointer group"
           >
             <div className="flex items-baseline space-x-1.5">
@@ -123,27 +124,27 @@ Thanks for taking your time in reviewing the above content. We hope this letter 
                 Company Profile
               </span>
             </div>
-          </div>
+          </Link>
 
           <div className="flex items-center space-x-2 sm:space-x-4 text-xs font-mono uppercase tracking-wider">
-            <button
-              onClick={() => navigate('/')}
+            <Link
+              to="/"
               className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
             >
               Portal
-            </button>
-            <button
-              onClick={() => navigate('/gearwear')}
+            </Link>
+            <Link
+              to="/gearwear"
               className="hover:text-[#FF5A36] text-white/90 px-2 py-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer hidden sm:inline"
             >
               Gearwear
-            </button>
-            <button
-              onClick={() => navigate('/accessories')}
+            </Link>
+            <Link
+              to="/accessories"
               className="hover:text-[#D9F0EC] text-white/90 px-2 py-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer hidden sm:inline"
             >
               Accessories
-            </button>
+            </Link>
             <button
               onClick={() => scrollToSection('company-profile-main')}
               className="bg-[#D9F0EC] hover:bg-white text-[#0B3D3B] px-3 py-1.5 rounded-lg font-bold transition-colors cursor-pointer hidden md:inline-flex items-center gap-1 shadow-xs"
@@ -156,21 +157,35 @@ Thanks for taking your time in reviewing the above content. We hope this letter 
             >
               Owner &amp; Leadership
             </button>
-            <button
-              onClick={() => navigate('/contact')}
+            <Link
+              to="/contact"
               className="bg-[#FF5A36] hover:bg-[#e44e2b] text-white px-3 py-1.5 rounded-lg font-bold transition-colors cursor-pointer inline-flex items-center gap-1 shadow-md shadow-[#FF5A36]/30"
             >
               <PhoneCall className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Contact Desk</span>
-            </button>
+            </Link>
           </div>
         </div>
       </header>
 
-      <SEO 
-        title="Company Profile & About Us | Safety Line"
-        description="Official Company Profile of Safety Line. Leading international manufacturer and exporter of safety protective gloves and garments since 2008."
-        keywords="Safety Line company profile, safety protective gloves manufacturer, garments exporter, OEM private labeling Sialkot, leathercraft craftsman Pakistan"
+      <SEO
+        title="About Safety Line | Workwear & Sports Gloves Manufacturer"
+        description="Family-owned since 2008 in Sialkot, Safety Line employs 90 craftsmen and 70 stitching machines manufacturing industrial workwear, protective gloves, and sportswear for USA, UK, and Europe."
+        keywords="industrial workwear manufacturer, protective work gloves, sports gloves manufacturer, Sialkot leathercraft OEM, Safety Line company profile"
+        schema={[
+          getOrganizationSchema(),
+          getBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'About Us', path: '/about' },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'AboutPage',
+            name: 'About Safety Line',
+            url: `${CANONICAL_ORIGIN}/about`,
+            inLanguage: 'en',
+          },
+        ]}
       />
       
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 pt-6">
@@ -178,7 +193,7 @@ Thanks for taking your time in reviewing the above content. We hope this letter 
         {/* Breadcrumbs & Quick Anchor */}
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-slate-500 print:hidden">
           <div className="flex items-center space-x-2">
-            <button onClick={() => navigate('/')} className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Portal</button>
+            <Link to="/" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Portal</Link>
             <span>/</span>
             <span className="text-slate-400">About</span>
             <span>/</span>
@@ -263,13 +278,13 @@ Thanks for taking your time in reviewing the above content. We hope this letter 
                 <span>{copied ? 'Copied to Clipboard' : 'Copy Profile'}</span>
               </button>
 
-              <button
-                onClick={() => navigate('/contact')}
+              <Link
+                to="/contact"
                 className="bg-[#FF5A36] hover:bg-[#e44e2b] text-white text-xs font-mono font-bold px-4 py-2.5 rounded-xl transition-all cursor-pointer inline-flex items-center gap-1.5 shadow-md shadow-[#FF5A36]/30"
               >
                 <span>Direct Inquiry</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </Link>
             </div>
           </div>
 
@@ -454,13 +469,13 @@ Thanks for taking your time in reviewing the above content. We hope this letter 
                 <PhoneCall className="w-3.5 h-3.5" />
                 <span>WhatsApp Owner Direct (+92 3040000445)</span>
               </a>
-              <button
-                onClick={() => navigate('/contact')}
+              <Link
+                to="/contact"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-mono font-bold transition-all border border-white/20 cursor-pointer shadow-md active:scale-95"
               >
                 <Mail className="w-3.5 h-3.5 text-[#D9F0EC]" />
                 <span>Executive Inquiry Form</span>
-              </button>
+              </Link>
             </div>
 
           </div>
@@ -544,13 +559,13 @@ Thanks for taking your time in reviewing the above content. We hope this letter 
               <PhoneCall className="w-4 h-4" />
               <span>WhatsApp Us (+92 3040000445)</span>
             </a>
-            <button
-              onClick={() => navigate('/contact')}
+            <Link
+              to="/contact"
               className="bg-[#FF5A36] hover:bg-[#e44e2b] text-white font-mono font-bold text-xs px-5 py-3.5 rounded-xl transition-all inline-flex items-center gap-2 shadow-md shadow-[#FF5A36]/30 cursor-pointer"
             >
               <Mail className="w-4 h-4" />
               <span>Contact Form &amp; RFQ</span>
-            </button>
+            </Link>
           </div>
         </div>
 
@@ -563,13 +578,14 @@ Thanks for taking your time in reviewing the above content. We hope this letter 
             <ShieldCheck className="w-4 h-4 text-[#FF5A36]" />
             <span>Safety Line • Safety Protective Gloves &amp; Garments Manufacturers • Sialkot, Pakistan</span>
           </div>
-          <div className="flex items-center space-x-4 uppercase font-bold">
-            <button onClick={() => navigate('/')} className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Portal</button>
-            <button onClick={() => navigate('/gearwear')} className="hover:text-[#FF5A36] transition-colors cursor-pointer">Gearwear</button>
-            <button onClick={() => navigate('/accessories')} className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Accessories</button>
+          <div className="flex flex-wrap items-center space-x-4 uppercase font-bold">
+            <Link to="/" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Portal</Link>
+            <Link to="/gearwear" className="hover:text-[#FF5A36] transition-colors cursor-pointer">Gearwear</Link>
+            <Link to="/accessories" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Accessories</Link>
+            <Link to="/blog" className="hover:text-[#FF5A36] transition-colors cursor-pointer">Guides</Link>
             <button onClick={() => scrollToSection('company-profile-main')} className="hover:text-[#FF5A36] transition-colors cursor-pointer">Company Profile</button>
             <button onClick={() => scrollToSection('owner-leadership')} className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Owner &amp; Leadership</button>
-            <button onClick={() => navigate('/contact')} className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Contact Us</button>
+            <Link to="/contact" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Contact Us</Link>
           </div>
         </div>
       </footer>

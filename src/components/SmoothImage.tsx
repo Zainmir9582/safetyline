@@ -100,6 +100,7 @@ export const SmoothImage: React.FC<SmoothImageProps> = ({
           referrerPolicy="no-referrer"
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
+          fetchPriority={priority ? 'high' : undefined}
           onLoad={() => {
             loadedImageCache.add(src);
             setIsLoaded(true);

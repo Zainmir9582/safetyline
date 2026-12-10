@@ -126,6 +126,12 @@
 
   <!-- Guides & Articles -->
   <url>
+    <loc>https://safetyline-ind.com/blog</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://safetyline-ind.com/blog/choosing-material-tactical-work-motorsport-gloves</loc>
     <lastmod>2026-03-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -146,6 +152,36 @@
   <url>
     <loc>https://safetyline-ind.com/blog/inside-safety-line-sialkot-oem-production</loc>
     <lastmod>2026-01-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/blog/industrial-workwear-manufacturing-guide-global-distributors</loc>
+    <lastmod>2026-04-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/blog/protective-work-gloves-cowhide-mechanics-tpr-guide</loc>
+    <lastmod>2026-04-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/blog/cycling-gloves-buyer-guide-gel-padding-road-ergonomics</loc>
+    <lastmod>2026-04-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/blog/golf-gloves-sourcing-guide-cabretta-leather-microfiber</loc>
+    <lastmod>2026-04-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/blog/gymwear-fitness-clothing-manufacturing-private-label-guide</loc>
+    <lastmod>2026-05-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

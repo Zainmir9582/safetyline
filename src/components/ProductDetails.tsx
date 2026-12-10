@@ -5,9 +5,10 @@ import {
   X, Star, Loader2, MessageCircle, ArrowRight, CheckCircle2, Sparkles, Scan, Mail
 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { navigate } from '../lib/router';
+import { Link } from '../lib/router';
 import { Product, ProductFeedback } from '../types';
 import { settings } from '../data';
+import { CANONICAL_ORIGIN, getBreadcrumbSchema, getOrganizationSchema, toAbsoluteUrl } from '../lib/seoSchemas';
 import SEO from './SEO';
 import SmoothImage from './SmoothImage';
 import InquiryLoadingModal from './InquiryLoadingModal';
@@ -187,50 +188,71 @@ export default function ProductDetails({ slug, products, onUpdateProduct }: Prod
     }, 600);
   };
 
-  const productSchema = useMemo(() => {
-    if (!product) return null;
-    return {
+  const productSchemas = useMemo(() => {
+    if (!product) return undefined;
+    const isGearwearProduct = product.categoryId === 'cat-gearwear';
+    const parentSlug = isGearwearProduct ? 'gearwear' : 'accessories';
+    const parentLabel = isGearwearProduct ? 'Gearwear' : 'Accessories';
+    const productUrl = `${CANONICAL_ORIGIN}/product/${product.slug}`;
+
+    const breadcrumbs = [
+      { name: 'Home', path: '/' },
+      { name: parentLabel, path: `/${parentSlug}` },
+      ...(product.subcategory
+        ? [
+            {
+              name: product.subcategory
+                .replace(/-/g, ' ')
+                .replace(/\b\w/g, (c) => c.toUpperCase()),
+              path: `/${parentSlug}/${product.subcategory}`,
+            },
+          ]
+        : []),
+      { name: product.name, path: `/product/${product.slug}` },
+    ];
+
+    const productSchema: Record<string, unknown> = {
       '@context': 'https://schema.org',
       '@type': 'Product',
-      'name': product.name,
-      'image': images,
-      'description': product.longDescription || product.shortDescription,
-      'sku': product.productCode,
-      'mpn': product.productCode,
-      'material': product.material,
-      'brand': {
+      name: product.name,
+      image: images.map((img) => toAbsoluteUrl(img)),
+      description: product.longDescription || product.shortDescription,
+      sku: product.productCode,
+      mpn: product.productCode,
+      material: product.material,
+      category: product.categoryName,
+      url: productUrl,
+      brand: {
         '@type': 'Brand',
-        'name': 'Safety Line'
+        name: 'Safety Line',
       },
-      'offers': {
-        '@type': 'Offer',
-        'url': window.location.href,
-        'priceCurrency': 'USD',
-        'price': '0.00',
-        'itemCondition': 'https://schema.org/NewCondition',
-        'availability': 'https://schema.org/InStock',
-        'seller': {
-          '@type': 'Organization',
-          'name': 'Safety Line'
-        }
-      }
+      manufacturer: {
+        '@id': `${CANONICAL_ORIGIN}/#organization`,
+      },
     };
+
+    return [getOrganizationSchema(), getBreadcrumbSchema(breadcrumbs), productSchema];
   }, [product, images]);
 
   if (!product) {
     return (
       <div id="product-not-found" className="min-h-screen flex flex-col items-center justify-center bg-[#FAFCFB] text-center px-4 pt-32">
+        <SEO
+          title="Product Not Found"
+          description="The requested Safety Line product page could not be located in our manufacturing catalogue."
+          noindex={true}
+        />
         <AlertTriangle className="w-16 h-16 text-[#FF5A36] mb-6" />
-        <h2 className="font-display text-2xl font-bold text-[#0B3D3B]">Product Not Found</h2>
+        <h1 className="font-display text-2xl font-bold text-[#0B3D3B]">Product Not Found</h1>
         <p className="text-slate-500 font-normal text-sm max-w-sm mt-2">
           The requested product could not be located in our digital catalogue.
         </p>
-        <button
-          onClick={() => navigate('/')}
+        <Link
+          to="/"
           className="mt-6 bg-[#0B3D3B] hover:bg-[#072725] text-white px-6 py-2.5 rounded-lg text-xs font-bold tracking-wider uppercase transition-colors cursor-pointer"
         >
           Return to Catalogue Home
-        </button>
+        </Link>
       </div>
     );
   }
@@ -248,8 +270,8 @@ export default function ProductDetails({ slug, products, onUpdateProduct }: Prod
       {/* Category-Specific Top Navigation Bar */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B3D3B] text-white py-3.5 px-4 sm:px-8 border-b border-white/10 shadow-lg shadow-[#0B3D3B]/20">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div 
-            onClick={() => navigate(`/${parentCategorySlug}`)}
+          <Link 
+            to={`/${parentCategorySlug}`}
             className="flex items-center cursor-pointer group"
           >
             <div>
@@ -262,85 +284,85 @@ export default function ProductDetails({ slug, products, onUpdateProduct }: Prod
                 </span>
               </div>
             </div>
-          </div>
+          </Link>
 
-          <div className="flex items-center space-x-2 sm:space-x-3">
-            <button
-              onClick={() => navigate('/')}
+          <nav aria-label="Product navigation" className="flex items-center space-x-2 sm:space-x-3">
+            <Link
+              to="/"
               className="px-2.5 sm:px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer"
             >
               Portal
-            </button>
-            <button
-              onClick={() => navigate('/about')}
+            </Link>
+            <Link
+              to="/about"
               className="hidden sm:inline-block px-2.5 py-1.5 rounded-lg hover:bg-white/10 text-white/90 hover:text-white text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer"
             >
               About
-            </button>
-            <button
-              onClick={() => navigate('/contact')}
+            </Link>
+            <Link
+              to="/contact"
               className="hidden sm:inline-block px-2.5 py-1.5 rounded-lg hover:bg-white/10 text-white/90 hover:text-white text-xs font-mono uppercase tracking-wider transition-colors cursor-pointer"
             >
               Contact
-            </button>
-            <button
-              onClick={() => navigate(`/${parentCategorySlug}`)}
+            </Link>
+            <Link
+              to={`/${parentCategorySlug}`}
               className={`px-3 sm:px-3.5 py-1.5 rounded-lg font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
                 isGearwear ? 'bg-[#FF5A36] text-white hover:bg-[#e44e2b]' : 'bg-[#D9F0EC] text-[#0B3D3B] hover:bg-white'
               }`}
             >
               <CornerDownLeft className="w-3.5 h-3.5" />
               <span>Back to {parentCategoryLabel}</span>
-            </button>
-          </div>
+            </Link>
+          </nav>
         </div>
       </header>
 
       <SEO 
-        title={`${product.seoTitle || product.name} | Safety Line`}
+        title={product.seoTitle || product.name}
         description={product.seoDescription || product.shortDescription}
-        keywords={`${product.name}, ${product.productCode}, Safety Line, athletic ${product.categoryName}, ${product.material}`}
+        keywords={`${product.name}, ${product.productCode}, Safety Line, ${product.categoryName}, ${product.material}`}
         image={product.coverImage}
         type="product"
-        schema={productSchema}
+        schema={productSchemas}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pt-8">
         
         {/* Navigation Breadcrumb & Back button */}
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center space-x-2 text-xs font-mono text-slate-500">
-            <button onClick={() => navigate('/')} className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Portal</button>
+          <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-xs font-mono text-slate-500">
+            <Link to="/" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Portal</Link>
             <span>/</span>
-            <button 
-              onClick={() => navigate(`/${parentCategorySlug}`)}
+            <Link 
+              to={`/${parentCategorySlug}`}
               className="hover:text-[#0B3D3B] transition-colors cursor-pointer font-bold"
             >
               {parentCategoryLabel}
-            </button>
+            </Link>
             {product.subcategory && (
               <>
                 <span>/</span>
-                <button
-                  onClick={() => navigate(`/${parentCategorySlug}/${product.subcategory}`)}
+                <Link
+                  to={`/${parentCategorySlug}/${product.subcategory}`}
                   className="hover:text-[#0B3D3B] transition-colors cursor-pointer font-bold capitalize"
                 >
                   {product.subcategory.replace(/-/g, ' ')}
-                </button>
+                </Link>
               </>
             )}
             <span>/</span>
             <span className="text-[#0B3D3B] font-bold truncate max-w-xs">{product.name}</span>
-          </div>
+          </nav>
 
-            <button
+            <Link
               id="back-to-products-btn"
-              onClick={() => navigate(product.subcategory ? `/${parentCategorySlug}/${product.subcategory}` : `/${parentCategorySlug}`)}
+              to={product.subcategory ? `/${parentCategorySlug}/${product.subcategory}` : `/${parentCategorySlug}`}
               className="inline-flex items-center space-x-2 text-xs font-bold uppercase tracking-wider text-slate-600 hover:text-[#0B3D3B] transition-colors cursor-pointer"
             >
               <CornerDownLeft className="w-4 h-4 text-[#FF5A36]" />
               <span>Back to {product.subcategory ? product.subcategory.replace(/-/g, ' ') : parentCategoryLabel}</span>
-            </button>
+            </Link>
         </div>
 
         {/* 2-Column Athletic Details Layout */}
@@ -571,9 +593,9 @@ export default function ProductDetails({ slug, products, onUpdateProduct }: Prod
 
               {/* Description */}
               <div className="space-y-2">
-                <h3 className="font-display font-bold text-[#0B3D3B] text-xs uppercase tracking-wider">
+                <h2 className="font-display font-bold text-[#0B3D3B] text-xs uppercase tracking-wider">
                   Product Overview & Function
-                </h3>
+                </h2>
                 <p className="text-slate-600 font-normal leading-relaxed text-sm">
                   {product.longDescription || product.shortDescription}
                 </p>
@@ -597,9 +619,9 @@ export default function ProductDetails({ slug, products, onUpdateProduct }: Prod
               {!isGearwear && product.sizes && product.sizes.length > 0 && (
                 <div className="space-y-2">
                   <div className="flex justify-between items-center">
-                    <h3 className="font-display font-bold text-[#0B3D3B] text-xs uppercase tracking-wider">
+                    <h2 className="font-display font-bold text-[#0B3D3B] text-xs uppercase tracking-wider">
                       Available Sizes
-                    </h3>
+                    </h2>
                     <span className="text-[10px] text-slate-400 font-mono">Selected: {selectedSize}</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -623,9 +645,9 @@ export default function ProductDetails({ slug, products, onUpdateProduct }: Prod
               {/* Key Features list */}
               {product.features && product.features.length > 0 && (
                 <div className="space-y-2">
-                  <h3 className="font-display font-bold text-[#0B3D3B] text-xs uppercase tracking-wider">
+                  <h2 className="font-display font-bold text-[#0B3D3B] text-xs uppercase tracking-wider">
                     Performance Features
-                  </h3>
+                  </h2>
                   <ul className="space-y-1.5">
                     {product.features.map((f, i) => (
                       <li key={i} className="flex items-start text-xs text-slate-600 font-normal">
@@ -705,12 +727,12 @@ export default function ProductDetails({ slug, products, onUpdateProduct }: Prod
                 <span>Email Specs</span>
               </a>
 
-              <button
-                onClick={() => navigate(`/${parentCategorySlug}`)}
+              <Link
+                to={`/${parentCategorySlug}`}
                 className="btn-glow-shine bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs tracking-wider uppercase py-4 px-4 rounded-xl inline-flex items-center justify-center space-x-2 transition-all active:scale-95 cursor-pointer"
               >
                 <span>{parentCategoryLabel}</span>
-              </button>
+              </Link>
             </div>
           </div>
 
@@ -726,24 +748,24 @@ export default function ProductDetails({ slug, products, onUpdateProduct }: Prod
                 <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-[#D9F0EC] text-[#0B3D3B] text-[10px] font-mono font-bold uppercase tracking-wider mb-1">
                   <span>Related Products</span>
                 </div>
-                <h3 className="font-display text-2xl font-extrabold text-[#0B3D3B] tracking-tight">
+                <h2 className="font-display text-2xl font-extrabold text-[#0B3D3B] tracking-tight">
                   Complementary Designs
-                </h3>
+                </h2>
               </div>
-              <button
-                onClick={() => navigate(`/${parentCategorySlug}`)}
+              <Link
+                to={`/${parentCategorySlug}`}
                 className="text-xs font-bold text-[#0B3D3B] hover:text-[#FF5A36] uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <span>View Full Line</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+              </Link>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {relatedProducts.map((rel) => (
-                <div
+                <Link
                   key={rel.id}
-                  onClick={() => navigate(`/product/${rel.slug}`)}
+                  to={`/product/${rel.slug}`}
                   className="group cursor-pointer bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-[#FF5A36] shadow-xs hover:shadow-md transition-all duration-200 flex flex-col"
                 >
                   <div className="aspect-[4/5] bg-slate-100 overflow-hidden relative">
@@ -761,15 +783,15 @@ export default function ProductDetails({ slug, products, onUpdateProduct }: Prod
                     <p className="text-[10px] text-slate-400 font-mono uppercase font-semibold">
                       {rel.material.split(',')[0]}
                     </p>
-                    <h4 className="font-display font-bold text-[#0B3D3B] text-sm group-hover:text-[#FF5A36] transition-colors line-clamp-1">
+                    <h3 className="font-display font-bold text-[#0B3D3B] text-sm group-hover:text-[#FF5A36] transition-colors line-clamp-1">
                       {rel.name}
-                    </h4>
+                    </h3>
                     <span className="text-[10px] font-bold text-[#FF5A36] uppercase tracking-wider inline-flex items-center gap-1 pt-1">
                       <span>View Specifications</span>
                       <ArrowRight className="w-3 h-3" />
                     </span>
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
@@ -954,11 +976,12 @@ export default function ProductDetails({ slug, products, onUpdateProduct }: Prod
             <ShieldCheck className="w-4 h-4 text-[#FF5A36]" />
             <span>Safety Line {parentCategoryLabel} Technical Catalogue</span>
           </div>
-          <div className="flex items-center space-x-4 uppercase font-bold">
-            <button onClick={() => navigate('/')} className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Portal</button>
-            <button onClick={() => navigate(`/${parentCategorySlug}`)} className="hover:text-[#FF5A36] transition-colors cursor-pointer">{parentCategoryLabel}</button>
-            <button onClick={() => navigate('/about')} className="hover:text-[#0B3D3B] transition-colors cursor-pointer">About Us</button>
-            <button onClick={() => navigate('/contact')} className="hover:text-[#FF5A36] transition-colors cursor-pointer">Contact Us</button>
+          <div className="flex flex-wrap items-center gap-4 uppercase font-bold">
+            <Link to="/" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Portal</Link>
+            <Link to={`/${parentCategorySlug}`} className="hover:text-[#FF5A36] transition-colors cursor-pointer">{parentCategoryLabel}</Link>
+            <Link to="/blog" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Guides</Link>
+            <Link to="/about" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">About Us</Link>
+            <Link to="/contact" className="hover:text-[#FF5A36] transition-colors cursor-pointer">Contact Us</Link>
           </div>
         </div>
       </footer>

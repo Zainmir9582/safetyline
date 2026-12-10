@@ -34,8 +34,8 @@ export const hosieryProducts: Product[] = [
     displayOrder: 1,
     coverImage: womenSportsSetImg,
     galleryImages: [womenSportsSetImg],
-    seoTitle: 'Pro-Fit Seamless GymWear Training Set | Safety Line',
-    seoDescription: 'High-stretch performance gymwear set with seamless compression knits and moisture-wicking technology.',
+    seoTitle: 'Pro-Fit Seamless Gymwear Set | Safety Line',
+    seoDescription: 'High-stretch seamless gymwear set manufactured by Safety Line in 85% polyamide and 15% spandex knit for private-label fitness clothing wholesale.',
     createdAt: '2026-03-15T08:00:00.000Z'
   },
   {
@@ -60,8 +60,8 @@ export const hosieryProducts: Product[] = [
     displayOrder: 2,
     coverImage: blueMuscleTankImg,
     galleryImages: [blueMuscleTankImg],
-    seoTitle: 'FlexCore Athletic Gym Performance Top | Safety Line',
-    seoDescription: 'Breathable lightweight gym training top with flatlock seaming and active moisture management.',
+    seoTitle: 'FlexCore Gym Performance Top | Safety Line',
+    seoDescription: 'Breathable 180 GSM poly-microfiber and Lycra gym top with flatlock seams from Safety Line, a direct gymwear manufacturer in Sialkot.',
     createdAt: '2026-03-16T08:00:00.000Z'
   },
 
@@ -88,8 +88,8 @@ export const hosieryProducts: Product[] = [
     displayOrder: 1,
     coverImage: whiteLongSleeveImg,
     galleryImages: [whiteLongSleeveImg],
-    seoTitle: 'Apex Classic Combed Cotton Performance T-Shirt | Safety Line',
-    seoDescription: 'Ultra-soft combed cotton athletic performance crewneck t-shirt with reinforced shape retention.',
+    seoTitle: 'Apex Combed Cotton Athletic T-Shirt | Safety Line',
+    seoDescription: '175 GSM combed cotton and polyester crewneck athletic tee from Safety Line, a wholesale athletic T-shirt manufacturer exporting worldwide.',
     createdAt: '2026-03-17T08:00:00.000Z'
   },
   {
@@ -114,8 +114,8 @@ export const hosieryProducts: Product[] = [
     displayOrder: 2,
     coverImage: whiteGraphicTankImg,
     galleryImages: [whiteGraphicTankImg],
-    seoTitle: 'VaporDry High-Cadence Athletic T-Shirt | Safety Line',
-    seoDescription: 'Quick-drying active technical t-shirt with micro-waffle vapor evaporation fabric.',
+    seoTitle: 'VaporDry Athletic Training T-Shirt | Safety Line',
+    seoDescription: 'Quick-drying micro-waffle polyester performance tee engineered for active training and custom OEM fitness clothing runs by Safety Line.',
     createdAt: '2026-03-18T08:00:00.000Z'
   },
 
@@ -142,8 +142,8 @@ export const hosieryProducts: Product[] = [
     displayOrder: 1,
     coverImage: greenPufferJacketImg,
     galleryImages: [greenPufferJacketImg],
-    seoTitle: 'ShieldPro Technical Athletic Windbreaker Jacket | Safety Line',
-    seoDescription: 'Lightweight water-repellent athletic windbreaker jacket with breathable mesh lining and YKK zippers.',
+    seoTitle: 'ShieldPro Athletic Windbreaker Jacket | Safety Line',
+    seoDescription: 'Lightweight DWR ripstop nylon windbreaker jacket with breathable mesh lining and YKK zippers, produced for teamwear and wholesale buyers.',
     createdAt: '2026-03-19T08:00:00.000Z'
   },
   {
@@ -168,8 +168,8 @@ export const hosieryProducts: Product[] = [
     displayOrder: 2,
     coverImage: alpineSkiJacketImg,
     galleryImages: [alpineSkiJacketImg],
-    seoTitle: 'ThermalStorm Hybrid Athletic Zip Jacket | Safety Line',
-    seoDescription: 'Cold-weather athletic softshell zip jacket with bonded thermal fleece interior.',
+    seoTitle: 'ThermalStorm Softshell Zip Jacket | Safety Line',
+    seoDescription: 'Bonded 3-layer softshell jacket with brushed micro-fleece backing for cold-weather athletic training and workwear outerwear export.',
     createdAt: '2026-03-20T08:00:00.000Z'
   },
 
@@ -196,8 +196,8 @@ export const hosieryProducts: Product[] = [
     displayOrder: 1,
     coverImage: mauveZipJacketImg,
     galleryImages: [mauveZipJacketImg],
-    seoTitle: 'Heavyweight Pro Athletic Pullover Hoodie | Safety Line',
-    seoDescription: '320 GSM brushed fleece athletic pullover hoodie with double-ply hood and kangaroo pocket.',
+    seoTitle: 'Heavyweight 320 GSM Pullover Hoodie | Safety Line',
+    seoDescription: 'Heavyweight 320 GSM cotton-poly brushed fleece pullover hoodie from Safety Line, a wholesale hoodie manufacturer for USA, UK, and Europe.',
     createdAt: '2026-03-21T08:00:00.000Z'
   },
   {
@@ -222,8 +222,8 @@ export const hosieryProducts: Product[] = [
     displayOrder: 2,
     coverImage: greyHalfzipShirtImg,
     galleryImages: [greyHalfzipShirtImg],
-    seoTitle: 'FlexWarm Technical Full-Zip Training Hoodie | Safety Line',
-    seoDescription: 'Full-zip athletic training hoodie with flex-fleece construction and zippered pockets.',
+    seoTitle: 'FlexWarm Full-Zip Training Hoodie | Safety Line',
+    seoDescription: '290 GSM cotton-poly-elastane full-zip training hoodie with raglan sleeves and YKK zipper, made to order for private-label fitness lines.',
     createdAt: '2026-03-22T08:00:00.000Z'
   },
 
@@ -250,8 +250,8 @@ export const hosieryProducts: Product[] = [
     displayOrder: 1,
     coverImage: terracottaRunTankImg,
     galleryImages: [terracottaRunTankImg],
-    seoTitle: 'DualSeason Summer Performance Tracksuit | Safety Line',
-    seoDescription: 'Lightweight summer athletic tracksuit set with breathable poly tricot and ankle zippers.',
+    seoTitle: 'DualSeason Summer Poly Tracksuit | Safety Line',
+    seoDescription: '180 GSM breathable poly-tricot summer tracksuit with tapered pants and ankle zippers from Safety Line, a wholesale tracksuit manufacturer.',
     createdAt: '2026-03-23T08:00:00.000Z'
   },
   {
@@ -276,8 +276,8 @@ export const hosieryProducts: Product[] = [
     displayOrder: 2,
     coverImage: blackGymStringerImg,
     galleryImages: [blackGymStringerImg],
-    seoTitle: 'DualSeason Winter Insulated Tracksuit | Safety Line',
-    seoDescription: 'Heavyweight winter thermal fleece athletic tracksuit set with zippered pockets and wind-blocking ribbing.',
+    seoTitle: 'DualSeason Winter Fleece Tracksuit | Safety Line',
+    seoDescription: '310 GSM brushed winter cotton-poly fleece tracksuit with ribbed wind cuffs and zippered pockets for cold-weather athletic teams.',
     createdAt: '2026-03-24T08:00:00.000Z'
   }
 ];

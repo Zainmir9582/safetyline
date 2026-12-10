@@ -1,5 +1,5 @@
 import { Award, Mail, Phone, MapPin, Sparkles, MessageCircle, Instagram, Facebook, ExternalLink } from 'lucide-react';
-import { navigate } from '../lib/router';
+import { Link } from '../lib/router';
 import { Settings } from '../types';
 
 interface FooterProps {
@@ -9,9 +9,8 @@ interface FooterProps {
 export default function Footer({ settings }: FooterProps) {
   const currentYear = new Date().getFullYear();
 
-  const handleNav = (path: string) => {
+  const scrollTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    navigate(path);
   };
 
   const whatsappUrl = `https://wa.me/${settings.whatsappNumber.replace(/[^0-9]/g, '')}`;
@@ -23,8 +22,9 @@ export default function Footer({ settings }: FooterProps) {
           
           {/* Column 1: Brand details */}
           <div className="space-y-4">
-            <div 
-              onClick={() => handleNav('/')}
+            <Link
+              to="/"
+              onClick={scrollTop}
               className="flex items-center cursor-pointer group"
             >
               <div className="flex flex-col">
@@ -37,7 +37,7 @@ export default function Footer({ settings }: FooterProps) {
                   Gloves &amp; Apparel Manufacturers
                 </span>
               </div>
-            </div>
+            </Link>
             <p className="text-xs text-slate-600 leading-relaxed font-normal">
               {settings.slogan}
             </p>
@@ -112,28 +112,31 @@ export default function Footer({ settings }: FooterProps) {
             </h3>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <button 
-                  onClick={() => handleNav('/gearwear')} 
+                <Link
+                  to="/gearwear"
+                  onClick={scrollTop}
                   className="text-slate-600 hover:text-[#0B3D3B] hover:underline font-medium transition-colors text-left cursor-pointer"
                 >
                   Gearwear Athletic Performance
-                </button>
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => handleNav('/accessories')} 
+                <Link
+                  to="/accessories"
+                  onClick={scrollTop}
                   className="text-slate-600 hover:text-[#0B3D3B] hover:underline font-medium transition-colors text-left cursor-pointer"
                 >
                   Technical Accessories &amp; Activewear
-                </button>
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => handleNav('/blog')} 
+                <Link
+                  to="/blog"
+                  onClick={scrollTop}
                   className="text-slate-600 hover:text-[#0B3D3B] hover:underline font-medium transition-colors text-left cursor-pointer flex items-center gap-1.5"
                 >
-                  <span>Textile Science & Guides</span>
-                </button>
+                  <span>Textile Science &amp; Guides</span>
+                </Link>
               </li>
             </ul>
           </div>
@@ -141,32 +144,35 @@ export default function Footer({ settings }: FooterProps) {
           {/* Column 3: Corporate & Heritage */}
           <div>
             <h3 className="font-display text-[#0B3D3B] font-bold text-xs tracking-wider uppercase mb-4">
-              Company & Standards
+              Company &amp; Standards
             </h3>
             <ul className="space-y-2.5 text-xs">
               <li>
-                <button 
-                  onClick={() => handleNav('/about')} 
+                <Link
+                  to="/about"
+                  onClick={scrollTop}
                   className="text-slate-600 hover:text-[#0B3D3B] hover:underline font-medium transition-colors text-left cursor-pointer"
                 >
-                  About Our Heritage & ISO Certs
-                </button>
+                  About Our Heritage &amp; Standards
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => handleNav('/contact')} 
+                <Link
+                  to="/contact"
+                  onClick={scrollTop}
                   className="text-slate-600 hover:text-[#0B3D3B] hover:underline font-medium transition-colors text-left cursor-pointer"
                 >
-                  Showroom & Wholesale Desk
-                </button>
+                  Showroom &amp; Wholesale Desk
+                </Link>
               </li>
               <li>
-                <button 
-                  onClick={() => handleNav('/contact')} 
+                <Link
+                  to="/contact"
+                  onClick={scrollTop}
                   className="text-slate-600 hover:text-[#0B3D3B] hover:underline font-medium transition-colors text-left cursor-pointer"
                 >
-                  Wholesale & Sample Packs
-                </button>
+                  Wholesale &amp; Sample Packs
+                </Link>
               </li>
             </ul>
           </div>

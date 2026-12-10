@@ -78,8 +78,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 1,
     coverImage: tacticalGlovesImg,
     galleryImages: [tacticalGlovesImg],
-    seoTitle: 'Operator Tactical Hard-Knuckle Gloves | Safety Line',
-    seoDescription: 'Combat-ready tactical gloves with molded knuckle guards and Kevlar palm reinforcement.',
+    seoTitle: 'Operator Tactical Knuckle Gloves | Safety Line',
+    seoDescription: 'Protective tactical gloves with molded TPR knuckle guards, goat leather palm, and Kevlar lining built for wholesale and OEM supply by Safety Line.',
     createdAt: '2026-03-01T08:00:00.000Z'
   },
   {
@@ -104,8 +104,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 2,
     coverImage: tacticalPoliceGlovesImg,
     galleryImages: [tacticalPoliceGlovesImg],
-    seoTitle: 'Combat Recon High-Dexterity Tactical Gloves | Safety Line',
-    seoDescription: 'High-dexterity patrol and combat gloves with micro-suede palm and Cordura back.',
+    seoTitle: 'Combat Recon High-Dexterity Gloves | Safety Line',
+    seoDescription: 'High-dexterity protective gloves with 0.5mm synthetic micro-suede palm and 4-way stretch Cordura backing for OEM distribution by Safety Line.',
     createdAt: '2026-03-02T08:00:00.000Z'
   },
   {
@@ -130,8 +130,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 3,
     coverImage: workGlovesImg,
     galleryImages: [workGlovesImg],
-    seoTitle: 'Desert Storm Heavy Duty Combat Gloves | Safety Line',
-    seoDescription: 'Rugged combat operational handwear with double-layer leather palms and Kevlar stitching.',
+    seoTitle: 'Desert Storm Heavy Combat Gloves | Safety Line',
+    seoDescription: 'Heavy-duty goat leather protective work and duty gloves with double palm overlays and Kevlar thread stitching crafted by Safety Line Sialkot.',
     createdAt: '2026-03-03T08:00:00.000Z'
   },
 
@@ -159,8 +159,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 1,
     coverImage: roadCyclingImg,
     galleryImages: [roadCyclingImg],
-    seoTitle: 'AeroSpeed Pro Road Cycling Jersey | Safety Line Cycling',
-    seoDescription: 'Aerodynamic road cycling jersey with textured sleeves, YKK zipper, and UV 50+ protection.',
+    seoTitle: 'AeroSpeed Pro Road Cycling Jersey | Safety Line',
+    seoDescription: 'Aerodynamic road cycling jersey with textured sleeve panels, YKK front zipper, and triple rear cargo pockets made for global teamwear OEM.',
     createdAt: '2026-03-04T08:00:00.000Z'
   },
   {
@@ -185,8 +185,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 2,
     coverImage: cyclingGlovesImg,
     galleryImages: [cyclingGlovesImg],
-    seoTitle: 'Velocity Carbon 3D Gel Chamois Bib Shorts | Safety Line Cycling',
-    seoDescription: 'Endurance cycling bib shorts with multi-density 3D gel chamois and Italian compression Lycra.',
+    seoTitle: 'Velocity 3D Gel Cycling Bib Shorts | Safety Line',
+    seoDescription: 'Endurance road cycling bib shorts crafted from 220 GSM Italian compression Lycra with multi-density 3D gel chamois and mesh braces.',
     createdAt: '2026-03-05T08:00:00.000Z'
   },
   {
@@ -211,8 +211,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 3,
     coverImage: roadCyclingImg,
     galleryImages: [roadCyclingImg],
-    seoTitle: 'WindBarrier Packable Cycling Gilet | Safety Line Cycling',
-    seoDescription: 'Featherlight 85g windproof packable cycling vest for road racing and descents.',
+    seoTitle: 'WindBarrier Packable Cycling Gilet | Safety Line',
+    seoDescription: 'Ultralight packable ripstop polyamide cycling vest with windproof chest barrier, mesh back panel, and two-way YKK zipper by Safety Line.',
     createdAt: '2026-03-06T08:00:00.000Z'
   },
 
@@ -240,8 +240,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 2,
     coverImage: cy2Img,
     galleryImages: [cy2Img],
-    seoTitle: 'Safety Line Veloce Signal Aero Cycling Gloves | Neon Yellow',
-    seoDescription: 'High-visibility aerodynamic cycling gloves with gel palm pads and air-mesh backing.',
+    seoTitle: 'Safety Line Veloce Signal Road Cycling Gloves',
+    seoDescription: 'High-visibility road cycling gloves from cycling gloves manufacturer Safety Line with microfiber suede palm, gel cushioning, and airflow mesh.',
     createdAt: '2026-03-14T10:00:00.000Z'
   },
   {
@@ -267,8 +267,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 3,
     coverImage: cy10Img,
     galleryImages: [cy10Img, cy11Img],
-    seoTitle: 'Safety Line Stealth Knuckle-Guard Fingerless Cycling Gloves | Black',
-    seoDescription: 'Stealth black half-finger cycling gloves with padded knuckle guard, ribbed mesh, and Safety Line wrist closure.',
+    seoTitle: 'Safety Line Stealth Knuckle-Guard Cycling Gloves',
+    seoDescription: 'Half-finger road cycling gloves featuring segmented padded knuckles, ribbed stretch mesh backhand, and adjustable wrist strap by Safety Line.',
     createdAt: '2026-03-14T12:00:00.000Z'
   },
   {
@@ -294,8 +294,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 4,
     coverImage: cy4Img,
     galleryImages: [cy4Img],
-    seoTitle: 'Safety Line Endurance Gel Road Cycling Gloves | White',
-    seoDescription: 'Endurance road cycling gloves with vibration isolation and gel padding.',
+    seoTitle: 'Safety Line Endurance Gel Road Cycling Gloves',
+    seoDescription: 'Endurance road cycling gloves with hydrophobic microfiber palm, shock-absorbing gel pads, and stretch vent backing for export brands.',
     createdAt: '2026-03-15T08:00:00.000Z'
   },
   {
@@ -321,8 +321,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 3,
     coverImage: cy6Img,
     galleryImages: [cy6Img],
-    seoTitle: 'Safety Line Chrono Speed Track Cycling Gloves | Red',
-    seoDescription: 'Ultra-lightweight track cycling gloves with tacky synthetic leather palm.',
+    seoTitle: 'Safety Line Chrono Speed Track Cycling Gloves',
+    seoDescription: 'Lightweight road and track cycling gloves with tacky synthetic leather palm and low-profile aero seams from sports gloves maker Safety Line.',
     createdAt: '2026-03-16T08:00:00.000Z'
   },
   {
@@ -348,8 +348,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 4,
     coverImage: cy9Img,
     galleryImages: [cy9Img],
-    seoTitle: 'Safety Line All-Weather Gravel & MTB Cycling Gloves | Slate',
-    seoDescription: 'Rugged all-weather gravel and mountain biking gloves with TPR impact guards.',
+    seoTitle: 'Safety Line All-Weather Gravel & MTB Gloves',
+    seoDescription: 'All-weather cycling gloves with abrasion-resistant synthetic leather palm, TPR impact guards, and touchscreen fingertips for private label.',
     createdAt: '2026-03-17T08:00:00.000Z'
   },
 
@@ -377,8 +377,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 1,
     coverImage: gg1Img,
     galleryImages: [gg1Img],
-    seoTitle: 'Safety Line Tour Precision Cabretta Golf Gloves | Tour Grade',
-    seoDescription: 'Tour-grade AAA Cabretta leather golf gloves with micro-perforated airflow design and Velcro tab.',
+    seoTitle: 'Safety Line Tour Precision Cabretta Golf Gloves',
+    seoDescription: 'Grade-AAA Cabretta leather golf gloves with micro-perforated ventilation and custom Velcro tab from golf gloves manufacturer Safety Line.',
     createdAt: '2026-03-18T08:00:00.000Z'
   },
   {
@@ -404,8 +404,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 2,
     coverImage: gg2Img,
     galleryImages: [gg2Img],
-    seoTitle: 'Safety Line Pure Grip All-Weather Golf Gloves | Hydrophobic',
-    seoDescription: 'All-weather golf gloves with tacky synthetic palm and 4-way stretch mesh.',
+    seoTitle: 'Safety Line Pure Grip All-Weather Golf Gloves',
+    seoDescription: 'All-weather golf gloves engineered with hydrophobic microfiber suede palm and 4-way stretch PowerMesh for humid golf rounds and OEM supply.',
     createdAt: '2026-03-18T10:00:00.000Z'
   },
   {
@@ -431,8 +431,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 3,
     coverImage: gg3Img,
     galleryImages: [gg3Img],
-    seoTitle: 'Safety Line Master Tour Soft Cabretta Golf Gloves | PGA Tour',
-    seoDescription: 'Ultra-thin 0.40mm AAA Cabretta leather golf gloves for PGA tournament precision.',
+    seoTitle: 'Safety Line Master Tour Soft Cabretta Golf Gloves',
+    seoDescription: '0.40mm ultra-thin Ethiopian Cabretta leather golf gloves with seamless palm construction and perforated fingers from Safety Line Sialkot.',
     createdAt: '2026-03-18T12:00:00.000Z'
   },
   {
@@ -458,8 +458,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 4,
     coverImage: gg4Img,
     galleryImages: [gg4Img],
-    seoTitle: 'Safety Line Pro-Feel Perforated Tour Golf Gloves | Perforated',
-    seoDescription: 'High-ventilation tour golf gloves with laser micro-perforations and soft wrist lining.',
+    seoTitle: 'Safety Line Pro-Feel Perforated Golf Gloves',
+    seoDescription: 'Breathable perforated AAA Cabretta leather golf gloves with anatomical palm patch and terry sweat-absorbent wrist lining by Safety Line.',
     createdAt: '2026-03-19T08:00:00.000Z'
   },
   {
@@ -485,8 +485,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 5,
     coverImage: gg5Img,
     galleryImages: [gg5Img],
-    seoTitle: 'Safety Line Elite Comfort Stretch Hybrid Golf Gloves | Hybrid',
-    seoDescription: 'Hybrid golf gloves combining Cabretta leather palm with 3D stretch Lycra back.',
+    seoTitle: 'Safety Line Elite Stretch Hybrid Golf Gloves',
+    seoDescription: 'Hybrid Cabretta leather and 3D stretch Lycra golf gloves combining club grip tackiness with flexible knuckle fit for wholesale buyers.',
     createdAt: '2026-03-19T10:00:00.000Z'
   },
   {
@@ -512,8 +512,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 6,
     coverImage: gg6Img,
     galleryImages: [gg6Img],
-    seoTitle: 'Safety Line Tour Select Hydrophobic Golf Gloves | Nano Treated',
-    seoDescription: 'Hydrophobic nano-treated Cabretta leather golf gloves repelling dew and sweat.',
+    seoTitle: 'Safety Line Tour Select Hydrophobic Golf Gloves',
+    seoDescription: 'Hydrophobic nano-treated Cabretta leather golf gloves with reinforced palm heel pad for morning dew and warm-weather rounds by Safety Line.',
     createdAt: '2026-03-19T12:00:00.000Z'
   },
   {
@@ -539,8 +539,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 7,
     coverImage: gg7Img,
     galleryImages: [gg7Img],
-    seoTitle: 'Safety Line Apex Precision Micro-Mesh Golf Gloves | Apex Tour',
-    seoDescription: 'Precision golf gloves with micro-mesh inserts and high-tack Cabretta thumb saddle.',
+    seoTitle: 'Safety Line Apex Precision Micro-Mesh Golf Gloves',
+    seoDescription: 'Lightweight Cabretta leather golf gloves with breathable micro-mesh knuckle framing and elastic wristband manufactured for global golf brands.',
     createdAt: '2026-03-20T08:00:00.000Z'
   },
   {
@@ -566,8 +566,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 8,
     coverImage: gg8Img,
     galleryImages: [gg8Img],
-    seoTitle: 'Safety Line Championship Gold Medal Golf Gloves | Gold Edition',
-    seoDescription: 'Championship-grade Cabretta leather golf gloves with gold medal accent tab.',
+    seoTitle: 'Safety Line Championship Gold Cabretta Golf Gloves',
+    seoDescription: 'Select Grade-AAA Cabretta leather golf gloves with satin gold trim and private-label tab customization crafted by Safety Line Industries.',
     createdAt: '2026-03-20T10:00:00.000Z'
   },
 
@@ -597,8 +597,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 1,
     coverImage: cg1Img,
     galleryImages: [cg1Img],
-    seoTitle: 'Safety Line Signature Flame FIA Racing Gloves | Purple & Black',
-    seoDescription: 'Official Safety Line FIA 8856 certified flame-retardant Nomex racing gloves in signature purple flame livery.',
+    seoTitle: 'Safety Line Signature Flame Racing Gloves | Purple',
+    seoDescription: 'Double-layer Nomex aramid car racing gloves with external reverse seams, fire-treated suede palm, and custom team livery options by Safety Line.',
     createdAt: '2026-03-07T08:00:00.000Z'
   },
   {
@@ -626,8 +626,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 2,
     coverImage: cg3Img,
     galleryImages: [cg3Img],
-    seoTitle: 'Safety Line Veloce High-Visibility Racing Gloves | Signal Yellow',
-    seoDescription: 'High-visibility fluorescent yellow endurance racing gloves with Safety Line emblem and FIA safety certification.',
+    seoTitle: 'Safety Line Veloce Endurance Racing Gloves | Yellow',
+    seoDescription: 'High-visibility yellow Nomex aramid endurance racing gloves with reinforced black leather palm inserts and Velcro wrist strap by Safety Line.',
     createdAt: '2026-03-09T08:00:00.000Z'
   },
   {
@@ -655,8 +655,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 3,
     coverImage: cg4Img,
     galleryImages: [cg4Img],
-    seoTitle: 'Safety Line Pro-Circuit Two-Tone Racing Gloves | Black & White',
-    seoDescription: 'Classic high-contrast black and white Nomex racing gloves with leather palm and embroidered SL insignia.',
+    seoTitle: 'Safety Line Pro-Circuit Racing Gloves | Black White',
+    seoDescription: 'Two-tone black and white Nomex aramid racing gloves with white fire-treated leather palm and external reverse-seam fingers by Safety Line.',
     createdAt: '2026-03-10T08:00:00.000Z'
   },
   {
@@ -684,8 +684,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 4,
     coverImage: cg5Img,
     galleryImages: [cg5Img],
-    seoTitle: 'Safety Line Grand Prix Monza Racing Gloves | Championship Red',
-    seoDescription: 'Championship-grade Monza Red fireproof racing gloves with white leather palm and embroidered SL emblem.',
+    seoTitle: 'Safety Line Grand Prix Monza Racing Gloves | Red',
+    seoDescription: 'Monza Red Nomex interlock knit racing gloves with white leather palm grip and wide gauntlet manufactured in Sialkot by Safety Line.',
     createdAt: '2026-03-11T08:00:00.000Z'
   },
 
@@ -713,8 +713,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 1,
     coverImage: wl1Img,
     galleryImages: [wl1Img],
-    seoTitle: 'Safety Line Pro-Series Padded Wrist-Wrap Gym Gloves | Powerlifting',
-    seoDescription: 'Professional bodybuilding weight lifting gloves with padded leather palm and integrated 18-inch wrist wrap.',
+    seoTitle: 'Safety Line Pro-Series Wrist-Wrap Gym Gloves',
+    seoDescription: 'Full-grain leather weight lifting gloves with cushioned suede palms and integrated 18-inch elastic wrist wraps by sports gloves maker Safety Line.',
     createdAt: '2026-03-21T08:00:00.000Z'
   },
   {
@@ -740,8 +740,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 2,
     coverImage: wl2Img,
     galleryImages: [wl2Img],
-    seoTitle: 'Safety Line AeroMesh Hex-Grip Fitness Training Gloves | Gym Wear',
-    seoDescription: 'Ventilated fitness gloves with honeycomb silicone grip and quick-pull removal tabs.',
+    seoTitle: 'Safety Line AeroMesh Hex-Grip Training Gloves',
+    seoDescription: 'Ventilated fitness training gloves with honeycomb silicone palm padding, breathable mesh back, and pull loops made for gymwear brands.',
     createdAt: '2026-03-21T10:00:00.000Z'
   },
   {
@@ -767,8 +767,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 3,
     coverImage: wl3Img,
     galleryImages: [wl3Img],
-    seoTitle: 'Safety Line Titan 10mm Buffalo Leather Lever Belt | Powerlifting',
-    seoDescription: 'Competition 10mm buffalo leather powerlifting belt with quick-release lever buckle.',
+    seoTitle: 'Safety Line Titan 10mm Leather Powerlifting Belt',
+    seoDescription: '10mm genuine top-grain buffalo leather powerlifting belt with steel quick-release lever and 4-row bonded stitching from Safety Line Sialkot.',
     createdAt: '2026-03-21T12:00:00.000Z'
   },
   {
@@ -794,8 +794,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 4,
     coverImage: wl4Img,
     galleryImages: [wl4Img],
-    seoTitle: 'Safety Line 7mm Neoprene Competition Knee Sleeves | Powerlifting',
-    seoDescription: 'High-density 7mm neoprene compression knee sleeves for heavy squats and powerlifting.',
+    seoTitle: 'Safety Line 7mm Neoprene Competition Knee Sleeves',
+    seoDescription: '7mm high-density SCR neoprene knee sleeves with 3D anatomical contour and double flatlock stitching for strength brands and wholesale OEM.',
     createdAt: '2026-03-22T08:00:00.000Z'
   },
 
@@ -823,8 +823,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 1,
     coverImage: fg1Img,
     galleryImages: [fg1Img],
-    seoTitle: 'Safety Line Marine Kevlar Anti-Puncture Fishing Gloves | Offshore',
-    seoDescription: 'Heavy-duty saltwater angling gloves with Kevlar puncture protection and silicone fish-scale palm.',
+    seoTitle: 'Safety Line Marine Kevlar Fishing Gloves',
+    seoDescription: 'Saltwater protective fishing gloves crafted with Kevlar palm stitching, silicone fish-scale wet grip, and neoprene cuff by Safety Line.',
     createdAt: '2026-03-22T10:00:00.000Z'
   },
   {
@@ -850,8 +850,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 2,
     coverImage: fg2Img,
     galleryImages: [fg2Img],
-    seoTitle: 'Safety Line Steel-Core Fillet Cut-Resistant Gloves | ANSI Level 5',
-    seoDescription: 'Cut-resistant fish filleting gloves with stainless steel wire core and crinkle nitrile palm.',
+    seoTitle: 'Safety Line Steel-Core Fillet Cut-Resistant Gloves',
+    seoDescription: 'Protective fillet and marine work gloves combining stainless steel core HPPE knit shell with crinkle nitrile dipped palm for wet grip.',
     createdAt: '2026-03-22T12:00:00.000Z'
   },
   {
@@ -877,8 +877,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 3,
     coverImage: fg3Img,
     galleryImages: [fg3Img],
-    seoTitle: 'Safety Line Offshore Big Game Leadering Gloves | Tournament Angling',
-    seoDescription: 'Heavy-duty offshore leadering gloves with double-layer Kevlar palm and marine neoprene.',
+    seoTitle: 'Safety Line Offshore Big Game Leadering Gloves',
+    seoDescription: 'Offshore protective fishing gloves with double-layer Kevlar palm pads, molded finger bumpers, and quick-dry marine neoprene by Safety Line.',
     createdAt: '2026-03-22T14:00:00.000Z'
   },
 
@@ -906,8 +906,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 1,
     coverImage: wg1Img,
     galleryImages: [wg1Img],
-    seoTitle: 'Safety Line Heavy-Duty Cowhide Leather Work Gloves | Industrial',
-    seoDescription: 'Heavy-duty split cowhide leather work gloves with keystone thumb and safety cuff.',
+    seoTitle: 'Safety Line Split Cowhide Leather Work Gloves',
+    seoDescription: 'Industrial work gloves built from 1.2mm split cowhide leather with keystone thumb, canvas back, and safety cuff for USA, UK, and Europe buyers.',
     createdAt: '2026-03-23T08:00:00.000Z'
   },
   {
@@ -933,8 +933,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 2,
     coverImage: wg2Img,
     galleryImages: [wg2Img],
-    seoTitle: 'Safety Line High-Visibility Site Utility Work Gloves | Construction',
-    seoDescription: 'High-visibility construction utility gloves with padded microfiber palm and elastic wrist.',
+    seoTitle: 'Safety Line High-Visibility Utility Work Gloves',
+    seoDescription: 'High-visibility protective work gloves featuring fluorescent lime stretch spandex and padded microfiber leather palm for construction crews.',
     createdAt: '2026-03-23T10:00:00.000Z'
   },
   {
@@ -960,8 +960,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 3,
     coverImage: wg3Img,
     galleryImages: [wg3Img],
-    seoTitle: 'Safety Line Extreme Rigging TPR Impact Work Gloves | Oil & Gas',
-    seoDescription: 'Heavy-duty rigging impact work gloves with flexible TPR armor and safety orange backing.',
+    seoTitle: 'Safety Line Extreme Rigging TPR Impact Work Gloves',
+    seoDescription: 'Industrial work gloves with segmented TPR dorsal impact armor, safety orange mesh back, and Kevlar-stitched leather palm by Safety Line.',
     createdAt: '2026-03-23T12:00:00.000Z'
   },
 
@@ -989,8 +989,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 1,
     coverImage: mg1Img,
     galleryImages: [mg1Img],
-    seoTitle: 'Safety Line Stealth TPR Armor Mechanics Gloves | Automotive Workshop',
-    seoDescription: 'Professional automotive mechanics gloves with molded TPR impact armor and silicone hex palm.',
+    seoTitle: 'Safety Line Stealth TPR Armor Mechanics Gloves',
+    seoDescription: 'Protective work and mechanics gloves featuring Clarino synthetic leather palm, silicone hex grip, TPR knuckle ribs, and touchscreen fingers.',
     createdAt: '2026-03-24T08:00:00.000Z'
   },
   {
@@ -1016,8 +1016,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 2,
     coverImage: mg2Img,
     galleryImages: [mg2Img],
-    seoTitle: 'Safety Line Cobalt Precision Technician Mechanics Gloves | High-Dexterity',
-    seoDescription: 'High-dexterity mechanics gloves with cobalt blue stretch mesh and tactile suede palm.',
+    seoTitle: 'Safety Line Cobalt Precision Mechanics Gloves',
+    seoDescription: 'High-dexterity protective work and technician gloves with 0.6mm synthetic suede palm, cobalt stretch spandex, and flexible TPR finger armor.',
     createdAt: '2026-03-24T10:00:00.000Z'
   },
   {
@@ -1043,8 +1043,8 @@ export const gearwearProducts: Product[] = [
     displayOrder: 3,
     coverImage: mg3Img,
     galleryImages: [mg3Img],
-    seoTitle: 'Safety Line Diesel Heavy-Machinery Oily-Grip Gloves | Oil-Resistant',
-    seoDescription: 'Oil-resistant diesel mechanic gloves with micro-sandy nitrile palm and hi-vis red impact ribs.',
+    seoTitle: 'Safety Line Diesel Heavy-Machinery Work Gloves',
+    seoDescription: 'Oily-grip industrial work and mechanics gloves with double-dipped micro-sandy nitrile palm and TPR impact ribs made by Safety Line Sialkot.',
     createdAt: '2026-03-24T12:00:00.000Z'
   }
 ];

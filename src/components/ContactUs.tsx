@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Clock, CheckCircle2, Sparkles, MessageCircle, ShieldCheck, Instagram, Facebook, ExternalLink, Building2, Globe2, Truck, FileCheck, ArrowRight } from 'lucide-react';
 import { Settings } from '../types';
-import { navigate } from '../lib/router';
+import { Link } from '../lib/router';
+import { CANONICAL_ORIGIN, getBreadcrumbSchema, getOrganizationSchema } from '../lib/seoSchemas';
 import SEO from './SEO';
 import InquiryLoadingModal from './InquiryLoadingModal';
 
@@ -21,8 +22,8 @@ export default function ContactUs({ settings }: ContactUsProps) {
       {/* Sticky Top Navigation Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B3D3B] text-white py-3.5 px-4 sm:px-8 border-b border-white/10 shadow-lg shadow-[#0B3D3B]/20">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div 
-            onClick={() => navigate('/')}
+          <Link
+            to="/"
             className="flex items-center cursor-pointer group"
           >
             <div className="flex items-baseline space-x-1.5">
@@ -34,50 +35,64 @@ export default function ContactUs({ settings }: ContactUsProps) {
                 Advisory Desk
               </span>
             </div>
-          </div>
+          </Link>
 
           <div className="flex items-center space-x-2 sm:space-x-4 text-xs font-mono uppercase tracking-wider">
-            <button
-              onClick={() => navigate('/')}
+            <Link
+              to="/"
               className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
             >
               Portal
-            </button>
-            <button
-              onClick={() => navigate('/gearwear')}
+            </Link>
+            <Link
+              to="/gearwear"
               className="hover:text-[#FF5A36] text-white/90 px-2 py-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
             >
               Gearwear
-            </button>
-            <button
-              onClick={() => navigate('/accessories')}
+            </Link>
+            <Link
+              to="/accessories"
               className="hover:text-[#D9F0EC] text-white/90 px-2 py-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
             >
               Accessories
-            </button>
-            <button
-              onClick={() => navigate('/about')}
+            </Link>
+            <Link
+              to="/about"
               className="hover:text-[#D9F0EC] text-white/90 px-2 py-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
             >
               About Us
-            </button>
+            </Link>
           </div>
         </div>
       </header>
 
-      <SEO 
-        title="Contact Us & Corporate Advisory Desk | Safety Line"
-        description="Get in touch with Safety Line corporate offices and advisory desk for wholesale inquiries, custom team kits, and performance catalogue distribution."
-        keywords="Safety Line contact, athletic gearwear inquiry, custom sportswear order, wholesale accessories distribution, performance textiles"
+      <SEO
+        title="Contact & OEM Wholesale Desk | Safety Line"
+        description="Contact Safety Line in Sialkot for OEM workwear, protective work gloves, sports gloves, gymwear, hoodies, and tracksuits serving USA, UK, Germany, France, Netherlands, and Italy."
+        keywords="Safety Line contact, OEM glove manufacturer inquiry, industrial workwear wholesale, sportswear factory Sialkot, custom private label apparel"
+        schema={[
+          getOrganizationSchema(),
+          getBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'Contact Us', path: '/contact' },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ContactPage',
+            name: 'Contact Safety Line',
+            url: `${CANONICAL_ORIGIN}/contact`,
+            inLanguage: 'en',
+          },
+        ]}
       />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 pt-6">
         
         {/* Breadcrumbs */}
         <div className="flex items-center space-x-2 text-xs font-mono text-slate-500">
-          <button onClick={() => navigate('/')} className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Portal</button>
+          <Link to="/" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Portal</Link>
           <span>/</span>
-          <span className="text-[#0B3D3B] font-bold">Contact & Advisory Desk</span>
+          <span className="text-[#0B3D3B] font-bold">Contact &amp; Advisory Desk</span>
         </div>
 
         {/* Header */}
@@ -101,9 +116,9 @@ export default function ContactUs({ settings }: ContactUsProps) {
                   <Sparkles className="w-4 h-4 text-[#FF5A36]" />
                   <span>OEM &amp; Sample Inquiry Desk</span>
                 </div>
-                <h3 className="font-display font-extrabold text-base sm:text-lg text-white">
+                <h2 className="font-display font-extrabold text-base sm:text-lg text-white">
                   Request Specifications, Samples &amp; Custom Quotes
-                </h3>
+                </h2>
                 <p className="text-xs text-white/80 max-w-xl">
                   Submit your product requirements, custom branding details, or sample swatch request directly to our team.
                 </p>
@@ -435,10 +450,11 @@ export default function ContactUs({ settings }: ContactUsProps) {
             <span>Safety Line • Sialkot, Pakistan</span>
           </div>
           <div className="flex items-center space-x-4 uppercase font-bold">
-            <button onClick={() => navigate('/')} className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Portal</button>
-            <button onClick={() => navigate('/gearwear')} className="hover:text-[#FF5A36] transition-colors cursor-pointer">Gearwear</button>
-            <button onClick={() => navigate('/accessories')} className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Accessories</button>
-            <button onClick={() => navigate('/about')} className="hover:text-[#0B3D3B] transition-colors cursor-pointer">About Us</button>
+            <Link to="/" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Portal</Link>
+            <Link to="/gearwear" className="hover:text-[#FF5A36] transition-colors cursor-pointer">Gearwear</Link>
+            <Link to="/accessories" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Accessories</Link>
+            <Link to="/blog" className="hover:text-[#FF5A36] transition-colors cursor-pointer">Guides</Link>
+            <Link to="/about" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">About Us</Link>
           </div>
         </div>
       </footer>

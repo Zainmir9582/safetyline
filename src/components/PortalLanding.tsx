@@ -20,9 +20,10 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { navigate, Link } from '../lib/router';
+import { Link } from '../lib/router';
 import { settings } from '../data';
 import SEO from './SEO';
+import { getOrganizationSchema, getWebSiteSchema } from '../lib/seoSchemas';
 import { RotatingText } from './TransitionText';
 import SmoothImage from './SmoothImage';
 import InquiryLoadingModal from './InquiryLoadingModal';
@@ -45,21 +46,7 @@ export default function PortalLanding() {
   ];
 
 
-  const portalSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    'name': 'Safety Line',
-    'url': typeof window !== 'undefined' ? window.location.origin : '',
-    'description': 'Safety Line - Premium Athletic Gearwear & Precision Accessories Digital Product Catalogue',
-    'logo': `${typeof window !== 'undefined' ? window.location.origin : ''}/safetyline_landing.png`,
-    'telephone': settings.contactPhone,
-    'email': settings.contactEmail,
-    'sameAs': [
-      settings.instagramGearwear,
-      settings.instagramHosiery,
-      settings.facebookUrl
-    ].filter(Boolean)
-  };
+  const portalSchemas = [getOrganizationSchema(), getWebSiteSchema()];
 
   return (
     <div id="portal-landing-root" className="min-h-screen bg-[#041615] text-white flex flex-col justify-between font-sans relative selection:bg-[#FF5A36] selection:text-white overflow-x-hidden">
@@ -93,10 +80,10 @@ export default function PortalLanding() {
       </div>
 
       <SEO
-        title="Safety Line | High-Performance Gearwear & Technical Accessories"
-        description="Explore Safety Line's dual specialized manufacturing divisions: Tactical Gearwear & Precision Technical Accessories. Direct OEM & export catalogue from our Sialkot manufacturing complex."
-        keywords="Safety Line, Gearwear, Tactical gloves, Golf gloves, Mechanics gloves, Performance accessories, Gymwear, Hoodies, Jackets, Tracksuits, Sialkot sports manufacturing"
-        schema={portalSchema}
+        title="Safety Line | Industrial Workwear & Sports Gloves Manufacturer"
+        description="Direct OEM industrial workwear, protective work gloves, sports gloves, cycling gloves, golf gloves, gymwear, hoodies, and tracksuit manufacturer exporting to USA, UK, and Europe."
+        keywords="industrial workwear manufacturer, protective work gloves, sports gloves manufacturer, cycling gloves manufacturer, golf gloves manufacturer, gymwear manufacturer, Safety Line"
+        schema={portalSchemas}
       />
 
       {/* ========================================================
@@ -209,8 +196,7 @@ export default function PortalLanding() {
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            onClick={() => navigate('/gearwear')}
-            className="group cursor-pointer relative bg-gradient-to-b from-[#0B2E2B]/90 to-[#061F1D]/95 backdrop-blur-xl rounded-3xl overflow-hidden border border-white/15 hover:border-[#FF5A36] transition-all duration-400 hover:shadow-[0_0_40px_rgba(255,90,54,0.25)] shadow-2xl flex flex-col justify-between min-h-[440px]"
+            className="group relative bg-gradient-to-b from-[#0B2E2B]/90 to-[#061F1D]/95 backdrop-blur-xl rounded-3xl overflow-hidden border border-white/15 hover:border-[#FF5A36] transition-all duration-400 hover:shadow-[0_0_40px_rgba(255,90,54,0.25)] shadow-2xl flex flex-col justify-between min-h-[440px]"
           >
             {/* Visual Preview Image Backdrop with Cinematic Scrim */}
             <div className="absolute inset-0 z-0 overflow-hidden">
@@ -317,8 +303,7 @@ export default function PortalLanding() {
             initial={{ opacity: 0, x: 30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            onClick={() => navigate('/accessories')}
-            className="group cursor-pointer relative bg-gradient-to-b from-[#0B2E2B]/90 to-[#061F1D]/95 backdrop-blur-xl rounded-3xl overflow-hidden border border-white/15 hover:border-[#2DD4BF] transition-all duration-400 hover:shadow-[0_0_40px_rgba(45,212,191,0.2)] shadow-2xl flex flex-col justify-between min-h-[440px]"
+            className="group relative bg-gradient-to-b from-[#0B2E2B]/90 to-[#061F1D]/95 backdrop-blur-xl rounded-3xl overflow-hidden border border-white/15 hover:border-[#2DD4BF] transition-all duration-400 hover:shadow-[0_0_40px_rgba(45,212,191,0.2)] shadow-2xl flex flex-col justify-between min-h-[440px]"
           >
             {/* Visual Preview Image Backdrop with Cinematic Scrim */}
             <div className="absolute inset-0 z-0 overflow-hidden">
@@ -570,12 +555,12 @@ export default function PortalLanding() {
               >
                 <MessageCircle className="w-4 h-4 fill-white" />
               </a>
-              <button
-                onClick={() => navigate('/contact')}
+              <Link
+                to="/contact"
                 className="btn-glow-shine ml-2 text-xs font-mono font-bold uppercase tracking-wider px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FF5A36] to-[#FF7A59] hover:from-[#e44e2b] hover:to-[#FF5A36] text-white transition-all cursor-pointer shadow-md shadow-[#FF5A36]/30 active:scale-95 border border-[#FF7A59]/40"
               >
                 Contact Us
-              </button>
+              </Link>
             </div>
           </div>
 
@@ -583,12 +568,16 @@ export default function PortalLanding() {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 font-mono">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[#FF5A36]" />
-              <span>Safety Line • Sialkot, Pakistan • Est. 2008</span>
+              <span>Safety Line • Sialkot, Pakistan • Est. 2008 • Exporting to USA, UK &amp; Europe</span>
             </div>
 
-            <div className="flex items-center gap-2 text-[11px] text-[#A7F3D0]">
-              <Sparkles className="w-3.5 h-3.5 text-[#FF5A36]" />
-              <span>Direct Manufacturer Product &amp; OEM Catalogue</span>
+            <div className="flex flex-wrap items-center gap-4 text-[11px] text-[#A7F3D0]">
+              <Link to="/about" className="hover:text-white transition-colors">Company Profile</Link>
+              <Link to="/blog" className="hover:text-white transition-colors">Guides</Link>
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-3.5 h-3.5 text-[#FF5A36]" />
+                <span>Direct Manufacturer Product &amp; OEM Catalogue</span>
+              </div>
             </div>
           </div>
         </div>

@@ -20,10 +20,59 @@ import { motion, AnimatePresence } from 'motion/react';
 import { navigate, Link } from '../lib/router';
 import { GearwearWindow, GEARWEAR_WINDOWS } from '../data/gearwearWindows';
 import { Product, Settings } from '../types';
+import { CANONICAL_ORIGIN, getBreadcrumbSchema, getOrganizationSchema, toAbsoluteUrl } from '../lib/seoSchemas';
 import SmoothImage from './SmoothImage';
 import SEO from './SEO';
 import brandLogo from '../assets/images/safetyline_landing.png';
 import InquiryLoadingModal from './InquiryLoadingModal';
+
+const GEARWEAR_SEO_MAP: Record<string, { title: string; description: string; keywords: string }> = {
+  'golf-gloves': {
+    title: 'Golf Gloves Manufacturer | Cabretta & All-Weather Golf Gloves',
+    description: 'Direct golf gloves manufacturer in Sialkot producing AAA Cabretta leather and synthetic golf gloves for USA, UK, and European brands.',
+    keywords: 'golf gloves manufacturer, sports gloves manufacturer, cabretta leather golf gloves, wholesale golf gloves, Safety Line',
+  },
+  'fish-gloves': {
+    title: 'Marine & Fishing Gloves Manufacturer | Protective Handwear',
+    description: 'Sports gloves manufacturer producing cut-resistant marine and fishing gloves engineered for wet grip and cold-weather durability.',
+    keywords: 'fishing gloves manufacturer, marine gloves, protective work gloves, sports gloves manufacturer, Safety Line',
+  },
+  'work-gloves': {
+    title: 'Industrial Work Gloves & Protective Handwear Manufacturer',
+    description: 'Direct industrial work gloves and protective work gloves manufacturer producing cowhide leather rigger gloves for USA, UK, and European markets.',
+    keywords: 'industrial work gloves, protective work gloves, industrial workwear manufacturer, cowhide work gloves, Safety Line',
+  },
+  'mechanics-gloves': {
+    title: 'Mechanics & Protective Work Gloves Manufacturer',
+    description: 'Protective work gloves and workshop mechanics gloves built for automotive technicians, maintenance crews, and industrial B2B buyers.',
+    keywords: 'mechanics gloves, protective work gloves, industrial work gloves, industrial workwear manufacturer, Safety Line',
+  },
+  'tactical-police-gloves': {
+    title: 'Tactical & Protective Gloves Manufacturer',
+    description: 'Protective gloves manufacturer producing tactical and duty handwear with reinforced knuckles and articulated grip panels for export.',
+    keywords: 'tactical gloves, protective work gloves, sports gloves manufacturer, duty gloves manufacturer, Safety Line',
+  },
+  'motorcars-gloves': {
+    title: 'Car Racing & Motorsport Gloves Manufacturer',
+    description: 'Precision motorsport and car racing gloves manufactured in Sialkot with ergonomic pre-curved patterning and high-grip silicone palms.',
+    keywords: 'car racing gloves, motorsport gloves manufacturer, sports gloves manufacturer, aramid racing gloves, Safety Line',
+  },
+  'cycling-gloves': {
+    title: 'Cycling Gloves Manufacturer | Road Cycling Gloves Supplier',
+    description: 'Cycling gloves manufacturer producing breathable gel-padded road cycling gloves and MTB handwear for USA, UK, and European brands.',
+    keywords: 'cycling gloves manufacturer, road cycling gloves, sports gloves manufacturer, padded bike gloves, Safety Line',
+  },
+  'road-cycling-apparel': {
+    title: 'Road Cycling Apparel & Sports Manufacturing',
+    description: 'Direct athletic cycling apparel manufacturer producing breathable jerseys and aerodynamic road cycling kits for international export.',
+    keywords: 'road cycling apparel, cycling kit manufacturer, athletic t-shirt manufacturer, fitness clothing manufacturer, Safety Line',
+  },
+  'weight-lifting': {
+    title: 'Weight Lifting Gloves & Strength Belt Manufacturer',
+    description: 'Sports gloves manufacturer producing padded weight lifting gloves, wrist wraps, and leather powerlifting belts for gym brands.',
+    keywords: 'weight lifting gloves, sports gloves manufacturer, gymwear manufacturer, leather lifting belts, Safety Line',
+  },
+};
 
 // Four Official Motorsport Car Racing Gloves Assets (excluding removed cg2)
 import cg1Img from '../assets/images/cg1.png';
@@ -700,6 +749,42 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
   const prevGlove = activeSlideModels[prevGloveIdx];
   const nextGlove = activeSlideModels[nextGloveIdx];
 
+  const activeSeo = GEARWEAR_SEO_MAP[currentWindow.slug] || {
+    title: `${currentWindow.title} | Safety Line Gearwear`,
+    description: `${currentWindow.title}: ${currentWindow.minorDetail} Manufactured at Safety Line's Sialkot facility for USA, UK, and European export.`,
+    keywords: `${currentWindow.title}, protective work gloves, sports gloves manufacturer, Safety Line, Gearwear`,
+  };
+
+  const gearwearSchemas = useMemo(() => {
+    const pageUrl = `${CANONICAL_ORIGIN}${currentWindow.routePath}`;
+    return [
+      getOrganizationSchema(),
+      getBreadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Gearwear', path: '/gearwear' },
+        { name: currentWindow.title, path: currentWindow.routePath },
+      ]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: currentWindow.title,
+        description: activeSeo.description,
+        url: pageUrl,
+        image: toAbsoluteUrl(currentWindow.image),
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: windowProducts.length,
+          itemListElement: windowProducts.map((p, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: p.name,
+            url: `${CANONICAL_ORIGIN}/product/${p.slug}`,
+          })),
+        },
+      },
+    ];
+  }, [currentWindow, activeSeo.description, windowProducts]);
+
   return (
     <motion.div 
       initial={{ opacity: 0 }}
@@ -710,10 +795,11 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
       className="min-h-screen font-sans bg-[#F8FAFC] text-[#0F172A] pb-24"
     >
       <SEO
-        title={`${isCarRacing ? 'FIA Car Racing Gloves' : currentWindow.title} | Safety Line Motorsport & Protective Handwear`}
-        description={`${currentWindow.title}: ${currentWindow.minorDetail} Engineered at Safety Line's Sialkot industrial facilities.`}
-        keywords={`${currentWindow.title}, car racing gloves, FIA 8856, Nomex racing gloves, motorsport handwear, Safety Line, Gearwear`}
+        title={activeSeo.title}
+        description={activeSeo.description}
+        keywords={activeSeo.keywords}
         image={currentWindow.image}
+        schema={gearwearSchemas}
       />
 
       {/* Top Navigation Bar */}
@@ -744,13 +830,13 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
 
           {/* Top Actions */}
           <div className="flex items-center space-x-2 sm:space-x-3">
-            <button
-              onClick={() => navigate('/gearwear')}
+            <Link
+              to="/gearwear"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-mono uppercase tracking-wider transition-all cursor-pointer border border-slate-700 hover:border-slate-500 shadow-sm"
             >
               <ArrowLeftIcon className="w-3.5 h-3.5" />
               <span>All Gearwear</span>
-            </button>
+            </Link>
             <button
               onClick={() => {
                 setInquiryProductTitle(isCarRacing ? 'Car Racing Gloves Series' : `${currentWindow.title} Line`);
@@ -766,7 +852,7 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
         </div>
 
         {/* Quick Category Bar */}
-        <div className="bg-[#05090F] border-t border-slate-800/80 px-4 sm:px-8 py-1.5 overflow-x-auto scrollbar-none">
+        <nav aria-label="Gearwear Categories" className="bg-[#05090F] border-t border-slate-800/80 px-4 sm:px-8 py-1.5 overflow-x-auto scrollbar-none">
           <div className="max-w-7xl mx-auto flex items-center gap-1.5 text-xs">
             <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider mr-1 hidden sm:inline">
               Gearwear Windows:
@@ -774,9 +860,9 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
             {GEARWEAR_WINDOWS.map((win) => {
               const isActive = win.slug === currentWindow.slug;
               return (
-                <button
+                <Link
                   key={win.id}
-                  onClick={() => navigate(win.routePath)}
+                  to={win.routePath}
                   className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
                     isActive
                       ? 'bg-[#EA2227] text-white font-bold shadow-sm shadow-[#EA2227]/30'
@@ -785,11 +871,11 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                 >
                   <span>{win.shortTitle}</span>
                   {isActive && <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />}
-                </button>
+                </Link>
               );
             })}
           </div>
-        </div>
+        </nav>
       </header>
 
       {/* =========================================================================
@@ -847,7 +933,7 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
             >
               <img
                 src={prevGlove.slideImage}
-                alt=""
+                alt={`${prevGlove.name} preview`}
                 className="w-full h-full object-contain filter drop-shadow-[0_10px_20px_rgba(15,23,42,0.12)]"
               />
             </div>
@@ -903,7 +989,8 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                 >
                   <img
                     src={activeGlove.slideImage}
-                    alt=""
+                    alt={activeGlove.name}
+                    fetchPriority="high"
                     className="w-full h-full object-contain filter drop-shadow-[0_18px_30px_rgba(15,23,42,0.16)] drop-shadow-[0_5px_10px_rgba(15,23,42,0.08)] transition-transform duration-500 hover:scale-[1.04]"
                   />
                 </motion.div>
@@ -919,7 +1006,7 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
             >
               <img
                 src={nextGlove.slideImage}
-                alt=""
+                alt={`${nextGlove.name} preview`}
                 className="w-full h-full object-contain filter drop-shadow-[0_10px_20px_rgba(15,23,42,0.12)]"
               />
             </div>
@@ -1053,23 +1140,28 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
           
           {/* Item count & active label */}
           <div className="flex items-center space-x-3">
-            <span className="font-display font-black text-lg text-slate-900">
-              {isCarRacing 
-                ? 'Official Safety Line Racing Gloves' 
-                : isGolf 
-                ? 'Official Safety Line Tour Golf Gloves' 
-                : isCycling 
-                ? 'Official Safety Line Aero Cycling Gloves' 
-                : isFish 
-                ? 'Official Safety Line Marine Fish Gloves' 
-                : isWork 
-                ? 'Official Safety Line Industrial Work Gloves' 
-                : isMechanics 
-                ? 'Official Safety Line Workshop Mechanics Gloves' 
-                : isWeightLifting 
-                ? 'Official Safety Line Strength & Weight Lifting' 
-                : 'Products'}
-            </span>
+            {(() => {
+              const HeadingTag = isHasHeroSlide ? 'h1' : 'h2';
+              return (
+                <HeadingTag className="font-display font-black text-lg text-slate-900">
+                  {isCarRacing 
+                    ? 'Official Safety Line Racing Gloves' 
+                    : isGolf 
+                    ? 'Official Safety Line Tour Golf Gloves' 
+                    : isCycling 
+                    ? 'Official Safety Line Aero Cycling Gloves' 
+                    : isFish 
+                    ? 'Official Safety Line Marine Fish Gloves' 
+                    : isWork 
+                    ? 'Official Safety Line Industrial Work Gloves' 
+                    : isMechanics 
+                    ? 'Official Safety Line Workshop Mechanics Gloves' 
+                    : isWeightLifting 
+                    ? 'Official Safety Line Strength & Weight Lifting' 
+                    : 'Products'}
+                </HeadingTag>
+              );
+            })()}
             <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#EA2227]/10 text-[#EA2227] border border-[#EA2227]/20">
               {filteredProducts.length} {filteredProducts.length === 1 ? 'Model' : 'Models'}
             </span>
@@ -1173,11 +1265,14 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                   >
                     <div>
                       {/* Product Image Frame */}
-                      <div 
+                      <Link 
+                        to={`/product/${product.slug}`}
                         className="aspect-[4/3] bg-white relative overflow-hidden flex items-center justify-center p-4 border-b border-slate-100 cursor-pointer"
-                        onClick={() => {
-                          if (matchingSpec) setInspectGlove(matchingSpec);
-                          else navigate(`/product/${product.slug}`);
+                        onClick={(e) => {
+                          if (matchingSpec) {
+                            e.preventDefault();
+                            setInspectGlove(matchingSpec);
+                          }
                         }}
                       >
                         <SmoothImage
@@ -1232,7 +1327,7 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                           <EyeIcon className="w-3 h-3 text-[#EA2227]" />
                           <span>Quick View</span>
                         </div>
-                      </div>
+                      </Link>
 
                       {/* Card Content */}
                       <div className="p-5 space-y-2.5">
@@ -1247,15 +1342,19 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                           )}
                         </div>
 
-                        <h3 
-                          onClick={() => {
-                            if (matchingSpec) setInspectGlove(matchingSpec);
-                            else navigate(`/product/${product.slug}`);
-                          }}
-                          className="font-display font-bold text-base text-slate-900 group-hover:text-[#EA2227] transition-colors leading-snug cursor-pointer line-clamp-1"
-                          title={product.name}
-                        >
-                          {product.name}
+                        <h3 className="font-display font-bold text-base text-slate-900 group-hover:text-[#EA2227] transition-colors leading-snug line-clamp-1" title={product.name}>
+                          <Link
+                            to={`/product/${product.slug}`}
+                            onClick={(e) => {
+                              if (matchingSpec) {
+                                e.preventDefault();
+                                setInspectGlove(matchingSpec);
+                              }
+                            }}
+                            className="block cursor-pointer"
+                          >
+                            {product.name}
+                          </Link>
                         </h3>
 
                         <p className="text-xs text-slate-600 font-normal leading-relaxed line-clamp-2">
@@ -1279,16 +1378,19 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                     {/* Card Action Footer */}
                     <div className="p-5 pt-0 space-y-2">
                       <div className="grid grid-cols-2 gap-2">
-                        <button
-                          onClick={() => {
-                            if (matchingSpec) setInspectGlove(matchingSpec);
-                            else navigate(`/product/${product.slug}`);
+                        <Link
+                          to={`/product/${product.slug}`}
+                          onClick={(e) => {
+                            if (matchingSpec) {
+                              e.preventDefault();
+                              setInspectGlove(matchingSpec);
+                            }
                           }}
                           className="py-2 px-3 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors cursor-pointer"
                         >
                           <EyeIcon className="w-3.5 h-3.5 text-slate-600" />
                           <span>Specs</span>
-                        </button>
+                        </Link>
 
                         <button
                           onClick={() => {
@@ -1334,11 +1436,14 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                       
                       {/* Left: Product Image */}
                       <div className="lg:col-span-4 flex flex-col justify-between space-y-3">
-                        <div 
+                        <Link 
+                          to={`/product/${product.slug}`}
                           className="aspect-[4/3] rounded-xl bg-white relative overflow-hidden flex items-center justify-center p-3 border border-slate-100 cursor-pointer group"
-                          onClick={() => {
-                            if (matchingSpec) setInspectGlove(matchingSpec);
-                            else navigate(`/product/${product.slug}`);
+                          onClick={(e) => {
+                            if (matchingSpec) {
+                              e.preventDefault();
+                              setInspectGlove(matchingSpec);
+                            }
                           }}
                         >
                           <SmoothImage
@@ -1368,7 +1473,7 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                               AAA Cabretta
                             </div>
                           ) : null}
-                        </div>
+                        </Link>
 
                         {/* Livery info */}
                         {product.colors && product.colors.length > 0 && (
@@ -1395,14 +1500,19 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                             {product.material ? product.material.split(',')[0] : currentWindow.title}
                           </span>
 
-                          <h3 
-                            onClick={() => {
-                              if (matchingSpec) setInspectGlove(matchingSpec);
-                              else navigate(`/product/${product.slug}`);
-                            }}
-                            className="font-display font-bold text-lg sm:text-xl text-slate-900 hover:text-[#EA2227] transition-colors leading-snug cursor-pointer"
-                          >
-                            {product.name}
+                          <h3 className="font-display font-bold text-lg sm:text-xl text-slate-900 hover:text-[#EA2227] transition-colors leading-snug">
+                            <Link
+                              to={`/product/${product.slug}`}
+                              onClick={(e) => {
+                                if (matchingSpec) {
+                                  e.preventDefault();
+                                  setInspectGlove(matchingSpec);
+                                }
+                              }}
+                              className="cursor-pointer block"
+                            >
+                              {product.name}
+                            </Link>
                           </h3>
 
                           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
@@ -1494,16 +1604,19 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                             <span>Request OEM Quote</span>
                           </button>
 
-                          <button
-                            onClick={() => {
-                              if (matchingSpec) setInspectGlove(matchingSpec);
-                              else navigate(`/product/${product.slug}`);
+                          <Link
+                            to={`/product/${product.slug}`}
+                            onClick={(e) => {
+                              if (matchingSpec) {
+                                e.preventDefault();
+                                setInspectGlove(matchingSpec);
+                              }
                             }}
                             className="w-full py-2 px-3 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-all bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer"
                           >
                             <EyeIcon className="w-3.5 h-3.5" />
                             <span>Full Data Sheet</span>
-                          </button>
+                          </Link>
                         </div>
 
                       </div>
@@ -1538,9 +1651,9 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
         {/* Other Gearwear Categories Switcher */}
         <section className="pt-12 border-t border-slate-200/90 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="font-display font-bold text-lg text-slate-900">
+            <h2 className="font-display font-bold text-lg text-slate-900">
               Explore Other Gearwear Collections
-            </h3>
+            </h2>
             <Link
               to="/gearwear"
               className="text-xs font-mono font-bold text-[#EA2227] hover:underline uppercase inline-flex items-center gap-1"
@@ -1552,9 +1665,9 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {otherWindows.map((win) => (
-              <div
+              <Link
                 key={win.id}
-                onClick={() => navigate(win.routePath)}
+                to={win.routePath}
                 className="group cursor-pointer p-4 rounded-xl border border-slate-200 bg-white hover:border-[#EA2227] transition-all hover:shadow-md flex items-center space-x-3.5"
               >
                 <div className="w-14 h-14 rounded-lg overflow-hidden shrink-0 bg-slate-100">
@@ -1562,18 +1675,19 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                     src={win.image}
                     alt={win.title}
                     className="w-full h-full object-cover transition-transform group-hover:scale-110 duration-300"
+                    loading="lazy"
                   />
                 </div>
                 <div className="flex-grow min-w-0">
-                  <h4 className="font-display font-bold text-xs sm:text-sm text-slate-900 group-hover:text-[#EA2227] transition-colors truncate">
+                  <h3 className="font-display font-bold text-xs sm:text-sm text-slate-900 group-hover:text-[#EA2227] transition-colors truncate">
                     {win.title}
-                  </h4>
+                  </h3>
                   <p className="text-[11px] text-slate-500 truncate font-normal">
                     {win.minorDetail}
                   </p>
                 </div>
                 <ChevronRightIcon className="w-4 h-4 text-slate-400 group-hover:text-[#EA2227] group-hover:translate-x-0.5 transition-all shrink-0" />
-              </div>
+              </Link>
             ))}
           </div>
         </section>
@@ -1696,18 +1810,19 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                     <span>Request Quotation & OEM Customization</span>
                   </button>
 
-                  {inspectGlove.slug && (
-                    <button
-                      onClick={() => {
-                        const targetSlug = inspectGlove.slug!;
-                        setInspectGlove(null);
-                        navigate(`/product/${targetSlug}`);
-                      }}
-                      className="py-3 px-4 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-[#0B3D3B] hover:bg-[#072725] text-white cursor-pointer"
-                    >
-                      Full Product Page
-                    </button>
-                  )}
+                  {(() => {
+                    const targetSlug =
+                      inspectGlove.slug || products.find((p) => p.productCode === inspectGlove.code)?.slug;
+                    return targetSlug ? (
+                      <Link
+                        to={`/product/${targetSlug}`}
+                        onClick={() => setInspectGlove(null)}
+                        className="py-3 px-4 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-[#0B3D3B] hover:bg-[#072725] text-white cursor-pointer inline-flex items-center justify-center"
+                      >
+                        Full Product Page
+                      </Link>
+                    ) : null;
+                  })()}
 
                   <button
                     onClick={() => setInspectGlove(null)}

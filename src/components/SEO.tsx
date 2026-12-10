@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { CANONICAL_ORIGIN, getOrganizationSchema, toAbsoluteUrl } from '../lib/seoSchemas';
 
 interface SEOProps {
   title?: string;
@@ -6,43 +7,159 @@ interface SEOProps {
   keywords?: string;
   image?: string;
   url?: string;
-  type?: 'website' | 'product';
-  schema?: any;
+  type?: 'website' | 'product' | 'article';
+  noindex?: boolean;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const ROUTE_CANONICAL_ALIASES: Record<string, string> = {
+  '/products/gearwear': '/gearwear',
+  '/catalog/gearwear': '/gearwear',
+  '/sportswear': '/gearwear',
+  '/apparel': '/gearwear',
+
+  '/hosiery': '/accessories',
+  '/products/hosiery': '/accessories',
+  '/catalog/hosiery': '/accessories',
+  '/products/accessories': '/accessories',
+  '/catalog/accessories': '/accessories',
+
+  '/about-us': '/about',
+  '/contact-us': '/contact',
+  '/inquiry': '/contact',
+  '/guides': '/blog',
+
+  '/golf-gloves': '/gearwear/golf-gloves',
+  '/products/golf-gloves': '/gearwear/golf-gloves',
+  '/gearwear/golf': '/gearwear/golf-gloves',
+  '/gearwear/golf-glove': '/gearwear/golf-gloves',
+
+  '/fish-gloves': '/gearwear/fish-gloves',
+  '/fishing-gloves': '/gearwear/fish-gloves',
+  '/products/fish-gloves': '/gearwear/fish-gloves',
+  '/gearwear/fish': '/gearwear/fish-gloves',
+  '/gearwear/fishing': '/gearwear/fish-gloves',
+  '/gearwear/fishing-gloves': '/gearwear/fish-gloves',
+
+  '/work-gloves': '/gearwear/work-gloves',
+  '/products/work-gloves': '/gearwear/work-gloves',
+  '/gearwear/work': '/gearwear/work-gloves',
+  '/gearwear/working-gloves': '/gearwear/work-gloves',
+  '/gearwear/work-glove': '/gearwear/work-gloves',
+
+  '/mechanics-gloves': '/gearwear/mechanics-gloves',
+  '/mechanic-gloves': '/gearwear/mechanics-gloves',
+  '/products/mechanics-gloves': '/gearwear/mechanics-gloves',
+  '/gearwear/mechanic': '/gearwear/mechanics-gloves',
+  '/gearwear/mechanics': '/gearwear/mechanics-gloves',
+  '/gearwear/mechanic-gloves': '/gearwear/mechanics-gloves',
+
+  '/tactical-police-gloves': '/gearwear/tactical-police-gloves',
+  '/police-gloves': '/gearwear/tactical-police-gloves',
+  '/tactical-gloves': '/gearwear/tactical-police-gloves',
+  '/products/tactical-gloves': '/gearwear/tactical-police-gloves',
+  '/gearwear/tactical-police': '/gearwear/tactical-police-gloves',
+  '/gearwear/police': '/gearwear/tactical-police-gloves',
+  '/gearwear/tactical-gloves': '/gearwear/tactical-police-gloves',
+  '/gearwear/tactical': '/gearwear/tactical-police-gloves',
+
+  '/motorcars-gloves': '/gearwear/motorcars-gloves',
+  '/car-racing': '/gearwear/motorcars-gloves',
+  '/motorsport': '/gearwear/motorcars-gloves',
+  '/racing': '/gearwear/motorcars-gloves',
+  '/products/motorcars-gloves': '/gearwear/motorcars-gloves',
+  '/gearwear/motorcar': '/gearwear/motorcars-gloves',
+  '/gearwear/motorcars': '/gearwear/motorcars-gloves',
+  '/gearwear/car-racing': '/gearwear/motorcars-gloves',
+  '/gearwear/racing': '/gearwear/motorcars-gloves',
+  '/gearwear/motorsport': '/gearwear/motorcars-gloves',
+
+  '/cycling-gloves': '/gearwear/cycling-gloves',
+  '/products/cycling-gloves': '/gearwear/cycling-gloves',
+  '/gearwear/cycle-gloves': '/gearwear/cycling-gloves',
+  '/gearwear/biking-gloves': '/gearwear/cycling-gloves',
+
+  '/road-cycling-apparel': '/gearwear/road-cycling-apparel',
+  '/road-cycling': '/gearwear/road-cycling-apparel',
+  '/cycling': '/gearwear/road-cycling-apparel',
+  '/cycling-apparel': '/gearwear/road-cycling-apparel',
+  '/gearwear/cycling': '/gearwear/road-cycling-apparel',
+  '/gearwear/road-cycling': '/gearwear/road-cycling-apparel',
+  '/gearwear/cycling-apparel': '/gearwear/road-cycling-apparel',
+
+  '/weight-lifting': '/gearwear/weight-lifting',
+  '/weightlifting': '/gearwear/weight-lifting',
+  '/lifting': '/gearwear/weight-lifting',
+  '/gearwear/lifting': '/gearwear/weight-lifting',
+  '/gearwear/weightlifting': '/gearwear/weight-lifting',
+
+  '/gymwear': '/accessories/gymwear',
+  '/gym-wear': '/accessories/gymwear',
+  '/accessories/gym-wear': '/accessories/gymwear',
+
+  '/t-shirts': '/accessories/t-shirts',
+  '/tshirts': '/accessories/t-shirts',
+  '/t-shirt': '/accessories/t-shirts',
+  '/accessories/tshirts': '/accessories/t-shirts',
+  '/accessories/tshirt': '/accessories/t-shirts',
+  '/accessories/t-shirt': '/accessories/t-shirts',
+
+  '/jackets': '/accessories/jackets',
+  '/jacket': '/accessories/jackets',
+  '/accessories/jacket': '/accessories/jackets',
+
+  '/hoodies': '/accessories/hoodies',
+  '/hoodie': '/accessories/hoodies',
+  '/accessories/hoodie': '/accessories/hoodies',
+
+  '/tracksuits': '/accessories/tracksuits',
+  '/tracksuit': '/accessories/tracksuits',
+  '/track-suit': '/accessories/tracksuits',
+  '/track-suits': '/accessories/tracksuits',
+  '/accessories/tracksuit': '/accessories/tracksuits',
+  '/accessories/track-suit': '/accessories/tracksuits',
+  '/accessories/track-suits': '/accessories/tracksuits',
+};
+
+export function resolveCanonicalPath(pathname: string): string {
+  const clean = pathname.replace(/\/+$/, '').toLowerCase() || '/';
+  return ROUTE_CANONICAL_ALIASES[clean] || clean;
 }
 
 export default function SEO({
   title,
   description,
   keywords,
-  image = 'https://safetyline-ind.com/safetyline_factory.jpg',
+  image = `${CANONICAL_ORIGIN}/safetyline_factory.jpg`,
   url,
   type = 'website',
-  schema
+  noindex = false,
+  schema,
 }: SEOProps) {
-  const canonicalOrigin = 'https://safetyline-ind.com';
-  const rawPathname = typeof window !== 'undefined' ? (window.location.pathname.replace(/\/+$/, '').toLowerCase() || '/') : '/';
-  const normalizedPath =
-    rawPathname === '/hosiery' ||
-    rawPathname === '/products/hosiery' ||
-    rawPathname === '/catalog/hosiery' ||
-    rawPathname === '/products/accessories' ||
-    rawPathname === '/catalog/accessories'
-      ? '/accessories'
-      : rawPathname;
-  const currentUrl = url || `${canonicalOrigin}${normalizedPath}`;
-  const fullTitle = title 
-    ? (title.includes('Safety Line') ? title : `${title} | Safety Line`)
-    : 'Safety Line | Protective Gloves, Gearwear & Apparel';
-  const defaultDescription = 'Safety Line manufactures and exports safety protective gloves, tactical and motorsport handwear, gymwear, t-shirts, jackets, hoodies, and tracksuits from Sialkot, Pakistan.';
+  const rawPathname =
+    typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '').toLowerCase() || '/' : '/';
+  const normalizedPath = resolveCanonicalPath(rawPathname);
+  const currentUrl = url || (normalizedPath === '/' ? `${CANONICAL_ORIGIN}/` : `${CANONICAL_ORIGIN}${normalizedPath}`);
+  const absoluteImage = toAbsoluteUrl(image);
+
+  const fullTitle = title
+    ? title.includes('Safety Line')
+      ? title
+      : `${title} | Safety Line`
+    : 'Safety Line | Workwear, Sports Gloves & Apparel Manufacturer';
+
+  const defaultDescription =
+    'Safety Line is a direct industrial workwear, protective work gloves, sports gloves, gymwear, hoodie, jacket, and tracksuit manufacturer exporting to USA, UK, and Europe.';
   const fullDescription = description || defaultDescription;
-  const defaultKeywords = 'Safety Line, Gearwear, safety protective gloves, tactical gloves, golf gloves, mechanics gloves, racing gloves, cycling gloves, gymwear, jackets, hoodies, tracksuits, Sialkot manufacturer';
+  const defaultKeywords =
+    'industrial workwear manufacturer, protective work gloves, sports gloves manufacturer, cycling gloves manufacturer, golf gloves manufacturer, gymwear manufacturer, hoodie manufacturer, tracksuit manufacturer, Safety Line';
   const fullKeywords = keywords || defaultKeywords;
 
+  const schemaKey = schema ? JSON.stringify(schema) : '';
+
   useEffect(() => {
-    // 1. Update title
     document.title = fullTitle;
 
-    // 2. Helper to set meta tags and canonical link
     const setMetaTag = (nameAttr: string, valueAttr: string, content: string) => {
       let element = document.querySelector(`meta[${nameAttr}="${valueAttr}"]`);
       if (!element) {
@@ -61,67 +178,46 @@ export default function SEO({
     }
     canonicalLink.setAttribute('href', currentUrl);
 
-    // Standard Metas
     setMetaTag('name', 'description', fullDescription);
     setMetaTag('name', 'keywords', fullKeywords);
-    setMetaTag('name', 'robots', 'index, follow');
+    setMetaTag('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow');
 
-    // Open Graph
     setMetaTag('property', 'og:title', fullTitle);
     setMetaTag('property', 'og:description', fullDescription);
-    setMetaTag('property', 'og:image', image);
+    setMetaTag('property', 'og:image', absoluteImage);
+    setMetaTag('property', 'og:image:alt', fullTitle);
     setMetaTag('property', 'og:url', currentUrl);
     setMetaTag('property', 'og:type', type);
+    setMetaTag('property', 'og:locale', 'en_US');
     setMetaTag('property', 'og:site_name', 'Safety Line');
 
-    // Twitter Card
     setMetaTag('name', 'twitter:card', 'summary_large_image');
     setMetaTag('name', 'twitter:title', fullTitle);
     setMetaTag('name', 'twitter:description', fullDescription);
-    setMetaTag('name', 'twitter:image', image);
+    setMetaTag('name', 'twitter:image', absoluteImage);
 
-    // 3. Dynamic JSON-LD structured data injection
-    const existingScript = document.getElementById('seo-structured-data');
-    if (existingScript) {
-      existingScript.remove();
-    }
+    document.querySelectorAll('script[data-seo-ld="true"]').forEach((el) => el.remove());
 
-    const defaultSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      'name': 'Safety Line',
-      'url': canonicalOrigin,
-      'logo': `${canonicalOrigin}/safetyline_logo.png`,
-      'description': defaultDescription,
-      'address': {
-        '@type': 'PostalAddress',
-        'streetAddress': 'Safety Line Industrial Complex',
-        'addressLocality': 'Sialkot',
-        'addressCountry': 'PK'
-      },
-      'hasMap': 'https://maps.app.goo.gl/YgFYKJhcfPioRnH27',
-      'contactPoint': {
-        '@type': 'ContactPoint',
-        'telephone': '+92 3040000445',
-        'contactType': 'customer service',
-        'email': 'info@safetyline-ind.com'
-      }
-    };
+    const schemasToInject = schema
+      ? Array.isArray(schema)
+        ? schema
+        : [schema]
+      : [getOrganizationSchema()];
 
-    const finalSchema = schema || defaultSchema;
-
-    const script = document.createElement('script');
-    script.id = 'seo-structured-data';
-    script.type = 'application/ld+json';
-    script.innerHTML = JSON.stringify(finalSchema);
-    document.head.appendChild(script);
+    schemasToInject.forEach((entry, idx) => {
+      if (!entry) return;
+      const script = document.createElement('script');
+      script.id = `seo-structured-data-${idx}`;
+      script.setAttribute('data-seo-ld', 'true');
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify(entry);
+      document.head.appendChild(script);
+    });
 
     return () => {
-      // Clean up dynamic schema script when unmounted
-      const s = document.getElementById('seo-structured-data');
-      if (s) s.remove();
+      document.querySelectorAll('script[data-seo-ld="true"]').forEach((el) => el.remove());
     };
-  }, [fullTitle, fullDescription, fullKeywords, image, currentUrl, type, schema]);
+  }, [fullTitle, fullDescription, fullKeywords, absoluteImage, currentUrl, type, noindex, schemaKey]);
 
   return null;
 }

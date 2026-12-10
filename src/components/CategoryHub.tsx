@@ -5,9 +5,10 @@ import {
   Instagram, ExternalLink, MapPin, PhoneCall, Mail
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { navigate, useRoute, Link } from '../lib/router';
+import { Link, useRoute } from '../lib/router';
 import { Product, Settings } from '../types';
 import { certifications } from '../data';
+import { CANONICAL_ORIGIN, getBreadcrumbSchema, getOrganizationSchema } from '../lib/seoSchemas';
 import SEO from './SEO';
 import ListingModal from './ListingModal';
 import ProductCard from './ProductCard';
@@ -211,19 +212,42 @@ export default function CategoryHub({
     }
   };
 
-  const pageTitle = isGearwear 
-    ? "Gearwear Protective Gloves & Athletic Line | Safety Line"
-    : "Accessories & Athletic Apparel Line | Safety Line";
+  const pageTitle = isGearwear
+    ? 'Sports & Protective Work Gloves Manufacturer | Safety Line'
+    : 'Gymwear, Hoodies, T-Shirts & Tracksuits | Safety Line';
   const pageDescription = isGearwear
-    ? "Explore Safety Line's tactical, golf, work, mechanics, motorsport racing, cycling gloves, road cycling apparel, and weightlifting gear manufactured in Sialkot."
-    : "Explore Safety Line's performance gymwear, t-shirts, weather-resistant jackets, warm-up hoodies, and dual-season tracksuits.";
+    ? 'Direct sports gloves, industrial work gloves, protective work gloves, cycling gloves, and golf gloves manufacturer exporting OEM handwear to USA, UK, and Europe.'
+    : 'OEM gymwear manufacturer, fitness clothing manufacturer, athletic t-shirt manufacturer, hoodie manufacturer, jacket, and tracksuit supplier serving USA, UK, and Europe.';
+
+  const hubPath = isGearwear ? '/gearwear' : '/accessories';
+  const hubSchemas = [
+    getOrganizationSchema(),
+    getBreadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: isGearwear ? 'Gearwear' : 'Accessories', path: hubPath },
+    ]),
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: pageTitle.replace(' | Safety Line', ''),
+      description: pageDescription,
+      url: `${CANONICAL_ORIGIN}${hubPath}`,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${CANONICAL_ORIGIN}/#website` },
+    },
+  ];
 
   return (
     <div id={`${categorySlug}-hub-page`} className="bg-[#FAFCFB] min-h-screen text-[#1A1A1A] font-sans antialiased">
-      <SEO 
+      <SEO
         title={pageTitle}
         description={pageDescription}
-        keywords={isGearwear ? "Safety Line gearwear, tactical gloves, motorsport racing gloves, golf gloves, cycling gloves, weightlifting belts" : "Safety Line accessories, gymwear, athletic t-shirts, jackets, hoodies, tracksuits"}
+        keywords={
+          isGearwear
+            ? 'sports gloves manufacturer, industrial work gloves, protective work gloves, cycling gloves manufacturer, road cycling gloves, golf gloves manufacturer, tactical gloves, motorsport racing gloves, Safety Line'
+            : 'gymwear manufacturer, fitness clothing manufacturer, athletic t-shirt manufacturer, hoodie manufacturer, tracksuit manufacturer, industrial workwear manufacturer, Safety Line'
+        }
+        schema={hubSchemas}
       />
 
       {/* =========================================================================
@@ -460,13 +484,13 @@ export default function CategoryHub({
                 <ChevronRight className="w-4 h-4" />
               </button>
 
-              <button
-                onClick={() => navigate('/contact')}
+              <Link
+                to="/contact"
                 className="btn-glow-shine px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm tracking-wider uppercase inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all active:scale-95 cursor-pointer"
               >
-                <span>Contact & Wholesale Desk</span>
+                <span>Contact &amp; Wholesale Desk</span>
                 <ArrowUpRight className="w-4 h-4 text-[#D9F0EC]" />
-              </button>
+              </Link>
             </motion.div>
 
             {/* Micro Highlights Strip */}
@@ -647,29 +671,30 @@ export default function CategoryHub({
               <ul className="space-y-2 text-slate-600">
                 <li><button onClick={() => navScroll('items-section')} className="hover:text-[#0B3D3B] cursor-pointer">Browse Catalogue Items</button></li>
                 <li><button onClick={() => navScroll('features-section')} className="hover:text-[#0B3D3B] cursor-pointer">Technical Specifications</button></li>
-                <li><button onClick={() => navigate('/about')} className="hover:text-[#0B3D3B] cursor-pointer font-medium">Factory Standards & Certs</button></li>
-                <li><button onClick={() => navigate('/contact')} className="hover:text-[#0B3D3B] cursor-pointer">Request Swatches & Samples</button></li>
+                <li><Link to="/about" className="hover:text-[#0B3D3B] cursor-pointer font-medium">Factory Standards &amp; Capabilities</Link></li>
+                <li><Link to="/contact" className="hover:text-[#0B3D3B] cursor-pointer">Request Swatches &amp; Samples</Link></li>
               </ul>
             </div>
 
             {/* Col 3: Corporate & Navigation */}
             <div>
               <h4 className="font-display font-bold text-xs text-[#0B3D3B] uppercase tracking-wider mb-3">
-                Corporate & Navigation
+                Corporate &amp; Navigation
               </h4>
               <ul className="space-y-2 text-slate-600">
                 <li>
-                  <button onClick={() => navigate('/')} className="hover:text-[#FF5A36] cursor-pointer font-bold inline-flex items-center gap-1">
+                  <Link to="/" className="hover:text-[#FF5A36] cursor-pointer font-bold inline-flex items-center gap-1">
                     <span>← Switch Division / Main Portal</span>
-                  </button>
+                  </Link>
                 </li>
                 <li>
-                  <button onClick={() => navigate(isGearwear ? '/accessories' : '/gearwear')} className="hover:text-[#0B3D3B] cursor-pointer">
+                  <Link to={isGearwear ? '/accessories' : '/gearwear'} className="hover:text-[#0B3D3B] cursor-pointer">
                     {isGearwear ? 'Visit Accessories Division' : 'Visit Gearwear Division'}
-                  </button>
+                  </Link>
                 </li>
-                <li><button onClick={() => navigate('/about')} className="hover:text-[#0B3D3B] cursor-pointer">About Safety Line Heritage</button></li>
-                <li><button onClick={() => navigate('/contact')} className="hover:text-[#0B3D3B] cursor-pointer">Wholesale & OEM Desk</button></li>
+                <li><Link to="/blog" className="hover:text-[#0B3D3B] cursor-pointer">Manufacturing &amp; Material Guides</Link></li>
+                <li><Link to="/about" className="hover:text-[#0B3D3B] cursor-pointer">About Safety Line Heritage</Link></li>
+                <li><Link to="/contact" className="hover:text-[#0B3D3B] cursor-pointer">Wholesale &amp; OEM Desk</Link></li>
               </ul>
             </div>
 
@@ -721,9 +746,9 @@ export default function CategoryHub({
           <div className="border-t border-slate-200 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400 font-mono">
             <span>&copy; {new Date().getFullYear()} <span className="text-[#EA2227] font-bold">SAFETY</span> <span className="text-black font-bold">LINE</span> • {isGearwear ? 'GEARWEAR DIVISION' : 'ACCESSORIES DIVISION'}. ALL RIGHTS RESERVED.</span>
             <div className="flex items-center gap-2">
-              <button onClick={() => navigate('/')} className="text-[#FF5A36] hover:underline cursor-pointer font-bold">
+              <Link to="/" className="text-[#FF5A36] hover:underline cursor-pointer font-bold">
                 Main Portal Home
-              </button>
+              </Link>
               <span>•</span>
               <span>Sialkot, Pakistan</span>
             </div>
