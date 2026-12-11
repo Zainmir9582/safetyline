@@ -122,6 +122,14 @@ const ROUTE_CANONICAL_ALIASES: Record<string, string> = {
   '/accessories/tracksuit': '/accessories/tracksuits',
   '/accessories/track-suit': '/accessories/tracksuits',
   '/accessories/track-suits': '/accessories/tracksuits',
+
+  '/fitness-apparel': '/accessories/fitness-apparel',
+  '/fitness-wear': '/accessories/fitness-apparel',
+  '/fitness-clothing': '/accessories/fitness-apparel',
+  '/fitness': '/accessories/fitness-apparel',
+  '/accessories/fitness': '/accessories/fitness-apparel',
+  '/accessories/fitness-wear': '/accessories/fitness-apparel',
+  '/accessories/fitness-clothing': '/accessories/fitness-apparel',
 };
 
 export function resolveCanonicalPath(pathname: string): string {

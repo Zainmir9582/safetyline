@@ -18,7 +18,7 @@ const BlogDetails = lazy(() => import('./components/BlogDetails'));
 const AboutUs = lazy(() => import('./components/AboutUs'));
 const ContactUs = lazy(() => import('./components/ContactUs'));
 
-const LOCAL_STORAGE_PRODUCTS_KEY = 'safetyline_catalogue_v32';
+const LOCAL_STORAGE_PRODUCTS_KEY = 'safetyline_catalogue_v34';
 
 export default function App() {
   const currentPath = usePath();
@@ -27,6 +27,8 @@ export default function App() {
   const [products, setProducts] = useState<Product[]>(() => {
     try {
       // Clear legacy storage keys that may have cached previous products
+      localStorage.removeItem('safetyline_catalogue_v33');
+      localStorage.removeItem('safetyline_catalogue_v32');
       localStorage.removeItem('safetyline_catalogue_v31');
       localStorage.removeItem('safetyline_catalogue_v30');
       localStorage.removeItem('safetyline_catalogue_v29');
@@ -276,6 +278,8 @@ export default function App() {
       accWindowSlugMatch = 'hoodies';
     } else if (cleanPath === '/tracksuits' || cleanPath === '/tracksuit' || cleanPath === '/track-suit' || cleanPath === '/track-suits') {
       accWindowSlugMatch = 'tracksuits';
+    } else if (cleanPath === '/fitness-apparel' || cleanPath === '/fitness-wear' || cleanPath === '/fitness-clothing' || cleanPath === '/fitness') {
+      accWindowSlugMatch = 'fitness-apparel';
     }
 
     if (accWindowSlugMatch) {

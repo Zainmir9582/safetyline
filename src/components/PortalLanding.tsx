@@ -336,7 +336,7 @@ export default function PortalLanding() {
                     Performance Knits
                   </span>
                   <span className="text-white/30">•</span>
-                  <span className="text-xs font-mono text-slate-300">5 Active Production Windows</span>
+                  <span className="text-xs font-mono text-slate-300">6 Active Production Windows</span>
                 </div>
 
                 <h2 className="font-display text-3xl sm:text-4xl font-black text-white tracking-tight">
@@ -356,6 +356,7 @@ export default function PortalLanding() {
                 <div className="flex flex-wrap gap-1.5">
                   {[
                     'GymWear', 
+                    'Fitness Apparel',
                     'T-shirts', 
                     'Jackets', 
                     'Hoodies', 
@@ -430,8 +431,8 @@ export default function PortalLanding() {
               <Activity className="w-4 h-4" />
               <span className="text-xs font-mono uppercase tracking-widest text-slate-400">Product Lines</span>
             </div>
-            <div className="text-2xl font-display font-black text-white">14 Categories</div>
-            <div className="text-[11px] text-slate-400 mt-1">9 Gearwear lines &amp; 5 Apparel categories</div>
+            <div className="text-2xl font-display font-black text-white">15 Categories</div>
+            <div className="text-[11px] text-slate-400 mt-1">9 Gearwear lines &amp; 6 Apparel categories</div>
           </div>
 
           <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">

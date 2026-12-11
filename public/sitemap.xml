@@ -123,6 +123,12 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://safetyline-ind.com/accessories/fitness-apparel</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <!-- Guides & Articles -->
   <url>
@@ -516,6 +522,54 @@
   <url>
     <loc>https://safetyline-ind.com/product/dualseason-insulated-tracksuit-winter-series</loc>
     <lastmod>2026-03-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/product/safety-line-contrast-stripe-fleece-hoodie-jogger-set</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/product/safety-line-stealth-matte-sports-bra-leggings-set</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/product/safety-line-lavender-seamless-ribbed-leggings</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/product/safety-line-cushioned-athletic-crew-compression-socks</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/product/safety-line-stealth-criss-cross-strap-sports-bra</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/product/safety-line-ocean-wave-sublimated-racerback-sports-bra</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/product/safety-line-heather-grey-drop-armhole-muscle-tank</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/product/safety-line-heather-grey-black-mesh-hem-training-shorts</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

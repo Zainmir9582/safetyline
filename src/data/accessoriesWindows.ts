@@ -3,6 +3,7 @@ import tshirtsImg from '../assets/images/blank_tshirts_rack_1792247565391.jpg';
 import jacketsImg from '../assets/images/blank_tech_jacket_1792247565413.jpg';
 import hoodiesImg from '../assets/images/blank_hoodies_rack_1792247566505.jpg';
 import tracksuitsImg from '../assets/images/blank_tracksuit_set_1792247567002.jpg';
+import fitnessApparelImg from '../assets/images/fitness_apparel_1.png';
 
 export interface AccessoriesWindow {
   id: string;
@@ -146,6 +147,31 @@ export const ACCESSORIES_WINDOWS: AccessoriesWindow[] = [
     routePath: '/accessories/tracksuits',
     codePrefix: 'ACC-TR',
     themeColor: '#0B3D3B'
+  },
+  {
+    id: 'fitness-apparel',
+    slug: 'fitness-apparel',
+    title: 'Fitness Apparel',
+    shortTitle: 'Fitness Apparel',
+    badge: 'Performance Activewear',
+    minorDetail: 'Fitness clothing manufacturer producing 4-way stretch activewear, leggings, and conditioning apparel.',
+    tagline: 'Fitness Clothing Manufacturer for Activewear & Studio Brands',
+    description: 'Direct fitness clothing manufacturer producing moisture-wicking training tops, 4-way stretch leggings, sports bras, athletic shorts, and coordinated activewear sets in Sialkot for private-label brands across the USA, UK, and Europe.',
+    image: fitnessApparelImg,
+    features: [
+      '4-way stretch breathable polyamide-spandex performance knits',
+      'Chafe-free 4-needle flatlock seams built for dynamic movement',
+      'Quick-dry moisture-wicking finish for studio, running, and HIIT sessions',
+      'Full private-label OEM customization with heat-transfer logos and woven tags'
+    ],
+    specs: [
+      { label: 'Fabric Blend', value: '82% Nylon/Polyester, 18% Spandex' },
+      { label: 'Weight Gauge', value: '185–220 GSM 4-Way Stretch' },
+      { label: 'Stitching', value: '4-Needle Flatlock Active Seams' }
+    ],
+    routePath: '/accessories/fitness-apparel',
+    codePrefix: 'ACC-FA',
+    themeColor: '#0B3D3B'
   }
 ];
 
@@ -162,6 +188,9 @@ export function getAccessoriesWindowBySlug(slug: string): AccessoriesWindow | un
     (normalized === 'hoodie' && w.slug === 'hoodies') ||
     (normalized === 'tracksuit' && w.slug === 'tracksuits') ||
     (normalized === 'track-suit' && w.slug === 'tracksuits') ||
-    (normalized === 'track-suits' && w.slug === 'tracksuits')
+    (normalized === 'track-suits' && w.slug === 'tracksuits') ||
+    (normalized === 'fitness' && w.slug === 'fitness-apparel') ||
+    (normalized === 'fitness-wear' && w.slug === 'fitness-apparel') ||
+    (normalized === 'fitness-clothing' && w.slug === 'fitness-apparel')
   );
 }

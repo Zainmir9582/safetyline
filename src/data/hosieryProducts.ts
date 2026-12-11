@@ -9,6 +9,14 @@ import mauveZipJacketImg from '../assets/images/blank_hoodies_rack_1792247566505
 import greyHalfzipShirtImg from '../assets/images/blank_hoodies_rack_1792247566505.jpg';
 import terracottaRunTankImg from '../assets/images/blank_tracksuit_set_1792247567002.jpg';
 import blackGymStringerImg from '../assets/images/blank_tracksuit_set_1792247567002.jpg';
+import fitnessApparel1Img from '../assets/images/fitness_apparel_1.png';
+import fitnessApparel2Img from '../assets/images/fitness_apparel_2.png';
+import fitnessApparel3Img from '../assets/images/fitness_apparel_3.png';
+import fitnessApparel4Img from '../assets/images/fitness_apparel_4.png';
+import fitnessApparel5Img from '../assets/images/fitness_apparel_5.png';
+import fitnessApparel6Img from '../assets/images/fitness_apparel_6.png';
+import fitnessApparel7Img from '../assets/images/fitness_apparel_7.png';
+import fitnessApparel8Img from '../assets/images/fitness_apparel_8.png';
 
 export const hosieryProducts: Product[] = [
   // 1. GymWear Category
@@ -279,5 +287,223 @@ export const hosieryProducts: Product[] = [
     seoTitle: 'DualSeason Winter Fleece Tracksuit | Safety Line',
     seoDescription: '310 GSM brushed winter cotton-poly fleece tracksuit with ribbed wind cuffs and zippered pockets for cold-weather athletic teams.',
     createdAt: '2026-03-24T08:00:00.000Z'
+  },
+
+  // 6. Fitness Apparel Category (8 Official Transparent-Cutout Activewear Styles)
+  {
+    id: 'prod-acc-fa-01',
+    name: 'Safety Line Contrast-Stripe Fleece Hoodie & Jogger Tracksuit Set',
+    slug: 'safety-line-contrast-stripe-fleece-hoodie-jogger-set',
+    categoryId: 'cat-hosiery',
+    categoryName: 'Accessories',
+    subcategory: 'fitness-apparel',
+    shortDescription: 'Two-piece yellow and black contrast-stripe fleece pullover hoodie and tapered jogger tracksuit with Safety Line SL chest and thigh emblems.',
+    longDescription: 'Coordinated two-piece athletic warm-up tracksuit combining a brushed fleece pullover hoodie and matching tapered joggers. Finished in signal yellow with bold jet-black vertical contrast stripes along both sleeves and outer legs, drawstring hood, kangaroo pocket, ribbed cuffs, and Safety Line SL branding for private-label fitness collections.',
+    material: 'Brushed Cotton-Polyester Athletic Fleece Knit',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Signal Yellow', 'Jet Black'],
+    features: [
+      'Matching pullover hoodie and tapered drawstring jogger set',
+      'Full-length black contrast stripes along sleeves and outer pant legs',
+      'Front kangaroo pocket, drawstring hood, and ribbed cuffs',
+      'Available for custom colorways, private-label logos, and OEM export'
+    ],
+    productCode: 'ACC-FA-01',
+    status: 'Active',
+    displayOrder: 1,
+    coverImage: fitnessApparel1Img,
+    galleryImages: [fitnessApparel1Img],
+    seoTitle: 'Contrast-Stripe Fleece Hoodie & Jogger Tracksuit Set | Safety Line',
+    seoDescription: 'Two-piece yellow and black contrast-stripe fleece hoodie and jogger tracksuit set manufactured by Safety Line for wholesale fitness apparel brands.',
+    createdAt: '2026-12-11T12:01:00.000Z'
+  },
+  {
+    id: 'prod-acc-fa-02',
+    name: 'Safety Line Stealth Matte Sports Bra & High-Waisted Leggings Set',
+    slug: 'safety-line-stealth-matte-sports-bra-leggings-set',
+    categoryId: 'cat-hosiery',
+    categoryName: 'Accessories',
+    subcategory: 'fitness-apparel',
+    shortDescription: 'Sleek matte black two-piece women’s activewear set pairing a scoop-neck supportive sports bra with full-length high-waisted compression leggings.',
+    longDescription: 'Coordinated studio and gym activewear set engineered in smooth matte black 4-way stretch compression knit. Features a scoop-neck sports bra with a wide stabilizing underbust band and matching full-length high-waisted leggings accented with crisp white Safety Line SL emblems on the chest and thigh.',
+    material: '4-Way Stretch Polyamide-Spandex Compression Knit',
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    colors: ['Stealth Matte Black', 'Optic White'],
+    features: [
+      'Coordinated scoop-neck sports bra and high-waisted full-length leggings',
+      'Smooth 4-way stretch compression fabric with reliable shape recovery',
+      'Wide supportive underbust elastic and stay-put high-rise waistband',
+      'Crisp heat-transfer Safety Line SL branding with custom OEM options'
+    ],
+    productCode: 'ACC-FA-02',
+    status: 'Active',
+    displayOrder: 2,
+    coverImage: fitnessApparel2Img,
+    galleryImages: [fitnessApparel2Img],
+    seoTitle: 'Stealth Matte Sports Bra & High-Waisted Leggings Set | Safety Line',
+    seoDescription: 'Matte black 4-way stretch sports bra and high-waisted compression leggings set from Safety Line, a direct fitness clothing manufacturer.',
+    createdAt: '2026-12-11T12:02:00.000Z'
+  },
+  {
+    id: 'prod-acc-fa-03',
+    name: 'Safety Line Lavender Seamless Ribbed High-Waisted Leggings',
+    slug: 'safety-line-lavender-seamless-ribbed-leggings',
+    categoryId: 'cat-hosiery',
+    categoryName: 'Accessories',
+    subcategory: 'fitness-apparel',
+    shortDescription: 'Full-length lavender seamless ribbed high-waisted athletic leggings with wide compressive waistband and contoured knit leg panels.',
+    longDescription: 'Seamless circular-knit women’s fitness leggings in soft lavender-periwinkle designed for yoga, pilates, and studio conditioning. Built with a deep ribbed high-rise waistband, textured micro-ribbed leg panels for breathable comfort, snug ankle cuffs, and white Safety Line SL hip branding.',
+    material: 'Seamless Ribbed Nylon-Elastane Knit',
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    colors: ['Lavender Periwinkle', 'White'],
+    features: [
+      'Seamless circular-knit construction minimizing chafe during movement',
+      'Deep ribbed high-waisted band offering secure core hold',
+      'Contoured ribbed leg texture with fitted ankle cuffs',
+      'Custom dye-matching and private-label activewear manufacturing'
+    ],
+    productCode: 'ACC-FA-03',
+    status: 'Active',
+    displayOrder: 3,
+    coverImage: fitnessApparel3Img,
+    galleryImages: [fitnessApparel3Img],
+    seoTitle: 'Lavender Seamless Ribbed High-Waisted Leggings | Safety Line',
+    seoDescription: 'Seamless ribbed high-waisted lavender fitness leggings with compressive waistband manufactured by Safety Line for wholesale activewear labels.',
+    createdAt: '2026-12-11T12:03:00.000Z'
+  },
+  {
+    id: 'prod-acc-fa-04',
+    name: 'Safety Line Cushioned Athletic Crew Compression Socks',
+    slug: 'safety-line-cushioned-athletic-crew-compression-socks',
+    categoryId: 'cat-hosiery',
+    categoryName: 'Accessories',
+    subcategory: 'fitness-apparel',
+    shortDescription: 'Black and signal red cushioned mid-calf athletic crew socks with ribbed arch support band and reinforced heel and toe zones.',
+    longDescription: 'Performance athletic crew socks knitted for running, gym training, and team sports. Designed in jet black with high-contrast signal red cushioned underfoot zones across the heel, arch sole, and toe box, paired with a supportive midfoot compression rib and stay-up crew cuff.',
+    material: 'Combed Cotton, Performance Nylon & Spandex Knit',
+    sizes: ['S/M', 'L/XL'],
+    colors: ['Stealth Black', 'Signal Red'],
+    features: [
+      'High-contrast cushioned heel, sole, and reinforced toe padding',
+      'Ribbed midfoot arch-support band for locked-in shoe stability',
+      'Breathable upper knit zones with stay-up ribbed crew cuff',
+      'Available for custom jacquard logos and retail multi-pack packaging'
+    ],
+    productCode: 'ACC-FA-04',
+    status: 'Active',
+    displayOrder: 4,
+    coverImage: fitnessApparel4Img,
+    galleryImages: [fitnessApparel4Img],
+    seoTitle: 'Cushioned Athletic Crew Compression Socks | Safety Line',
+    seoDescription: 'Black and red cushioned athletic crew compression socks with arch support and reinforced sole from Safety Line fitness apparel manufacturing.',
+    createdAt: '2026-12-11T12:04:00.000Z'
+  },
+  {
+    id: 'prod-acc-fa-05',
+    name: 'Safety Line Stealth Criss-Cross Multi-Strap Back Sports Bra',
+    slug: 'safety-line-stealth-criss-cross-strap-sports-bra',
+    categoryId: 'cat-hosiery',
+    categoryName: 'Accessories',
+    subcategory: 'fitness-apparel',
+    shortDescription: 'Jet black athletic sports bra featuring breathable triple criss-cross back straps, adjustable 3-row hook-and-eye back closure, and wide underbust band.',
+    longDescription: 'Engineered for high-output studio and strength sessions, this stealth black sports bra pairs a clean scoop front silhouette with an open triple criss-cross multi-strap back for shoulder freedom and airflow. Completed with an adjustable 3-row hook-and-eye clasp and a wide underbust band featuring the white Safety Line SL emblem.',
+    material: 'High-Support Nylon-Spandex Performance Knit',
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    colors: ['Jet Black', 'White'],
+    features: [
+      'Triple criss-cross open-back strap architecture for airflow and mobility',
+      'Adjustable 3-row hook-and-eye back closure for personalized band tension',
+      'Wide supportive front underbust band with crisp SL insignia',
+      'Custom pad options, private-label sizing, and bulk OEM export'
+    ],
+    productCode: 'ACC-FA-05',
+    status: 'Active',
+    displayOrder: 5,
+    coverImage: fitnessApparel5Img,
+    galleryImages: [fitnessApparel5Img],
+    seoTitle: 'Stealth Criss-Cross Multi-Strap Sports Bra | Safety Line',
+    seoDescription: 'Black criss-cross multi-strap back sports bra with 3-row hook-and-eye closure manufactured by Safety Line for wholesale fitness brands.',
+    createdAt: '2026-12-11T12:05:00.000Z'
+  },
+  {
+    id: 'prod-acc-fa-06',
+    name: 'Safety Line Ocean Wave Sublimated Racerback Sports Bra',
+    slug: 'safety-line-ocean-wave-sublimated-racerback-sports-bra',
+    categoryId: 'cat-hosiery',
+    categoryName: 'Accessories',
+    subcategory: 'fitness-apparel',
+    shortDescription: 'Sublimated periwinkle and navy racerback sports bra with front criss-cross white line graphics, geometric wave-print back, and contrast black trim.',
+    longDescription: 'Full-dye sublimated racerback sports bra blending a soft lavender-to-navy front gradient with crisp white criss-cross line artwork and an intricate dark-navy geometric wave pattern across the racerback. Bound with durable black edge trim and finished with an inner-neck Safety Line SL emblem.',
+    material: 'Sublimated 4-Way Stretch Polyester-Spandex Knit',
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    colors: ['Periwinkle Lavender', 'Deep Navy', 'Optic White'],
+    features: [
+      'Fade-resistant full-dye sublimation with front line and back wave graphics',
+      'Ergonomic racerback cut allowing unrestricted overhead movement',
+      'Reinforced black edge binding and wide elastic bottom band',
+      'Ready for custom all-over brand prints and private-label activewear lines'
+    ],
+    productCode: 'ACC-FA-06',
+    status: 'Active',
+    displayOrder: 6,
+    coverImage: fitnessApparel6Img,
+    galleryImages: [fitnessApparel6Img],
+    seoTitle: 'Ocean Wave Sublimated Racerback Sports Bra | Safety Line',
+    seoDescription: 'Sublimated periwinkle and navy racerback sports bra with 4-way stretch knit manufactured by Safety Line for custom fitness apparel brands.',
+    createdAt: '2026-12-11T12:06:00.000Z'
+  },
+  {
+    id: 'prod-acc-fa-07',
+    name: 'Safety Line Heather Grey Drop-Armhole Performance Muscle Tank',
+    slug: 'safety-line-heather-grey-drop-armhole-muscle-tank',
+    categoryId: 'cat-hosiery',
+    categoryName: 'Accessories',
+    subcategory: 'fitness-apparel',
+    shortDescription: 'Sleeveless heather grey drop-armhole gym muscle tank with deep cut-away armholes, curved drop-tail hem, and bold charcoal Safety Line SL chest print.',
+    longDescription: 'Built for weightlifting, hypertrophy training, and warm-weather gym workouts. Cut from soft breathable heather grey jersey with generously dropped armholes for full upper-body airflow and mobility, a contoured scoop drop-tail hem, and a prominent charcoal Safety Line SL chest graphic.',
+    material: 'Breathable Cotton-Polyester Heather Jersey Knit',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Heather Grey', 'Charcoal'],
+    features: [
+      'Deep drop-armhole cut built for unrestricted shoulder and chest training',
+      'Soft breathable heather grey athletic jersey with curved drop-tail hem',
+      'Bold centered charcoal Safety Line SL chest graphic',
+      'Customizable screen prints, fabric weights, and woven hem labels'
+    ],
+    productCode: 'ACC-FA-07',
+    status: 'Active',
+    displayOrder: 7,
+    coverImage: fitnessApparel7Img,
+    galleryImages: [fitnessApparel7Img],
+    seoTitle: 'Heather Grey Drop-Armhole Muscle Tank | Safety Line',
+    seoDescription: 'Sleeveless heather grey drop-armhole gym muscle tank manufactured by Safety Line, a direct gymwear and fitness clothing manufacturer.',
+    createdAt: '2026-12-11T12:07:00.000Z'
+  },
+  {
+    id: 'prod-acc-fa-08',
+    name: 'Safety Line Heather Grey & Black Mesh-Hem Training Shorts',
+    slug: 'safety-line-heather-grey-black-mesh-hem-training-shorts',
+    categoryId: 'cat-hosiery',
+    categoryName: 'Accessories',
+    subcategory: 'fitness-apparel',
+    shortDescription: 'Heather grey athletic training shorts with contrast black drawstring waistband, black side stripes, breathable lower-back mesh hem panels, and rear pocket.',
+    longDescription: 'Versatile above-the-knee gym and conditioning shorts crafted from soft heather grey French terry knit accented with a contrast jet-black elastic waistband, external drawstring, black side-seam panels, ventilated black mesh lower-back hem inserts, a rear patch pocket, and black Safety Line SL thigh logo.',
+    material: 'French Terry Cotton-Polyester Knit with Mesh Hem Panels',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Heather Grey', 'Jet Black'],
+    features: [
+      'Contrast jet-black elastic waistband with external adjustable drawstring',
+      'Breathable black mesh lower-back hem inserts and contrast side panels',
+      'Convenient rear patch pocket and athletic above-the-knee length',
+      'Full OEM customization for gymwear, club, and private-label orders'
+    ],
+    productCode: 'ACC-FA-08',
+    status: 'Active',
+    displayOrder: 8,
+    coverImage: fitnessApparel8Img,
+    galleryImages: [fitnessApparel8Img],
+    seoTitle: 'Heather Grey & Black Mesh-Hem Training Shorts | Safety Line',
+    seoDescription: 'Heather grey and black athletic training shorts with drawstring waist and mesh hem panels manufactured by Safety Line for wholesale gymwear.',
+    createdAt: '2026-12-11T12:08:00.000Z'
   }
 ];

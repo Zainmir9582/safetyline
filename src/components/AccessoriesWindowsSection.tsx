@@ -44,12 +44,12 @@ export const AccessoriesWindowsSection: React.FC<AccessoriesWindowsSectionProps>
         </div>
 
         <div className="text-xs font-mono text-slate-400">
-          <span>5 Specialized Categories</span>
+          <span>{ACCESSORIES_WINDOWS.length} Specialized Categories</span>
         </div>
       </div>
 
-      {/* 5 Compact Category Windows Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+      {/* Category Windows Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6 gap-4 sm:gap-5">
         {ACCESSORIES_WINDOWS.map((window, idx) => {
           const productCount = getWindowProductCount(window.slug);
 
@@ -64,16 +64,22 @@ export const AccessoriesWindowsSection: React.FC<AccessoriesWindowsSectionProps>
               <Link to={window.routePath} className="flex flex-col justify-between h-full">
                 <div>
                   {/* Category Showcase Image */}
-                  <div className="aspect-[4/3] bg-slate-100 relative overflow-hidden">
+                  <div className={`aspect-[4/3] relative overflow-hidden ${window.slug === 'fitness-apparel' ? 'bg-gradient-to-b from-slate-50 to-slate-100 p-3 flex items-center justify-center' : 'bg-slate-100'}`}>
                     <SmoothImage
                       src={window.image}
                       alt={window.title}
                       priority={idx < 3}
-                      containerClassName="w-full h-full"
-                      className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-108"
+                      containerClassName="w-full h-full flex items-center justify-center"
+                      className={
+                        window.slug === 'fitness-apparel'
+                          ? 'w-full h-full object-contain filter drop-shadow-[0_10px_18px_rgba(15,23,42,0.18)] transition-transform duration-500 ease-out group-hover:scale-108'
+                          : 'w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-108'
+                      }
                     />
                     {/* Subtle gradient vignette */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+                    {window.slug !== 'fitness-apparel' && (
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+                    )}
 
                     {/* Badge & Item Count */}
                     <div className="absolute top-2.5 left-2.5 bg-black/60 backdrop-blur-xs text-white px-2 py-0.5 rounded text-[9px] font-mono uppercase tracking-wider font-semibold">
