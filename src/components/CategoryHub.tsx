@@ -10,7 +10,6 @@ import { Product, Settings } from '../types';
 import { certifications } from '../data';
 import { CANONICAL_ORIGIN, getBreadcrumbSchema, getOrganizationSchema } from '../lib/seoSchemas';
 import SEO from './SEO';
-import SmoothImage from './SmoothImage';
 import brandLogo from '../assets/images/safetyline_landing.png';
 import gearwearHeroBg from '../assets/images/blank_tactical_glove_1792247540904.jpg';
 import hosieryHeroImg from '../assets/images/blank_tech_jacket_1792247565413.jpg';
@@ -273,21 +272,33 @@ export default function CategoryHub({
       {/* Hero Section */}
       <section
         id="hero-section"
-        className="relative pt-24 sm:pt-28 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-[#0B3D3B] text-white overflow-hidden"
+        className="relative pt-24 sm:pt-28 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8 bg-[#0B3D3B] text-white overflow-hidden"
       >
-        <div className="absolute inset-0 athletic-grid-pattern-dark opacity-25 pointer-events-none" />
+        {/* Background Image with Clean Scrim */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          <img
+            src={isGearwear ? gearwearHeroBg : hosieryHeroImg}
+            alt={isGearwear ? 'Safety Line Gearwear Collection' : 'Safety Line Accessories Collection'}
+            className="w-full h-full object-cover object-center opacity-35"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#072927]/95 via-[#0B3D3B]/82 to-[#0B3D3B]/60" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#072927]/85 via-transparent to-[#072927]/45" />
+        </div>
 
-        <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-5">
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="max-w-3xl space-y-3.5">
             <p className="text-xs font-mono font-bold tracking-[0.18em] uppercase text-[#D9F0EC]">
               {isGearwear ? 'Safety Line · Gearwear' : 'Safety Line · Accessories'}
             </p>
 
             <motion.h1
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.08]"
+              transition={{ duration: 0.35 }}
+              className="font-display text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.1]"
             >
               {isGearwear ? (
                 <>
@@ -300,28 +311,11 @@ export default function CategoryHub({
               )}
             </motion.h1>
 
-            <p className="text-slate-200 font-normal text-base sm:text-lg leading-relaxed max-w-2xl">
+            <p className="text-slate-200 font-normal text-sm sm:text-base leading-relaxed max-w-2xl">
               {isGearwear
                 ? 'Manufactured in Sialkot with press-cut leatherwork and reinforced stitching across golf, fishing, work, mechanics, tactical, motorsport, cycling, and weightlifting categories.'
                 : 'Manufactured in Sialkot for international brands and athletic clubs, covering gymwear, fitness apparel, combed cotton t-shirts, weather-resistant jackets, fleece hoodies, and summer or winter tracksuits.'}
             </p>
-          </div>
-
-          <div className="lg:col-span-5">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.45 }}
-              className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-4 border-white/15 bg-slate-900"
-            >
-              <SmoothImage
-                src={isGearwear ? gearwearHeroBg : hosieryHeroImg}
-                alt={isGearwear ? 'Safety Line Gearwear Collection' : 'Safety Line Accessories Collection'}
-                priority={true}
-                containerClassName="w-full h-full"
-                className="w-full h-full object-cover"
-              />
-            </motion.div>
           </div>
         </div>
       </section>
