@@ -376,7 +376,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
         exit={{ opacity: 0 }}
         transition={{ duration: 0.25 }}
         id="accessories-category-page"
-        className="min-h-screen font-sans bg-[#F8FAFC] text-[#0F172A] pb-24"
+        className="min-h-screen font-sans bg-[#FAFCFB] text-[#1A1A1A] pb-24"
       >
         <SEO
           title={activeSeo.title}
@@ -386,25 +386,23 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
           schema={accessoriesSchemas}
         />
 
-        {/* Top Navigation Bar (Matches Gearwear Categories Theme) */}
-        <header className="sticky top-0 z-40 bg-[#070D14]/95 backdrop-blur-md text-white border-b border-slate-800 shadow-md">
+        {/* Top Navigation Bar */}
+        <header className="sticky top-0 z-40 bg-[#0B3D3B] text-white border-b border-white/10 shadow-md">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             
-            {/* Logo & Category Identification with High-Contrast Emblem Badge */}
-            <Link to="/" className="flex items-center space-x-3 sm:space-x-3.5 cursor-pointer group">
-              <div className="relative shrink-0 flex items-center justify-center p-1.5 rounded-xl bg-gradient-to-b from-white via-white to-slate-100 shadow-md shadow-black/40 border border-white/80 group-hover:border-[#EA2227] transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_0_15px_rgba(234,34,39,0.35)]">
-                <img
-                  src={brandLogo}
-                  alt="Safety Line"
-                  className="h-8 sm:h-8.5 w-auto object-contain filter drop-shadow-xs"
-                />
-              </div>
+            {/* Logo & Category Identification */}
+            <Link to="/" className="flex items-center space-x-3 cursor-pointer group">
+              <img
+                src={brandLogo}
+                alt="Safety Line"
+                className="h-10 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              />
               <div className="flex flex-col">
                 <span className="font-display font-black text-sm sm:text-base tracking-[0.16em] uppercase leading-none">
-                  <span className="text-[#EA2227] drop-shadow-[0_0_10px_rgba(234,34,39,0.35)]">SAFETY</span>{' '}
-                  <span className="text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.7)]">LINE</span>
+                  <span className="text-[#EA2227]">SAFETY</span>{' '}
+                  <span className="text-white">LINE</span>
                 </span>
-                <span className="text-[10px] font-mono tracking-widest text-slate-300 uppercase mt-0.5 font-semibold">
+                <span className="text-[10px] font-mono tracking-widest text-[#D9F0EC] uppercase mt-0.5 font-semibold">
                   Accessories · {currentWindow.shortTitle}
                 </span>
               </div>
@@ -414,7 +412,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
             <div className="flex items-center space-x-2 sm:space-x-3">
               <Link
                 to="/accessories"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-mono uppercase tracking-wider transition-colors duration-200 cursor-pointer border border-slate-700"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-mono uppercase tracking-wider transition-colors duration-200 cursor-pointer border border-white/15"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>All Accessories</span>
@@ -424,7 +422,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                   setInquiryProductTitle('Fitness Apparel Series');
                   setIsInquiryModalOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#EA2227] hover:bg-[#d0171c] text-white text-xs font-bold uppercase tracking-wider transition-colors duration-200 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#FF5A36] hover:bg-[#e44e2b] text-white text-xs font-bold uppercase tracking-wider transition-colors duration-200 cursor-pointer"
               >
                 <span>Request Quote</span>
               </button>
@@ -432,7 +430,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
           </div>
 
           {/* Quick Category Bar */}
-          <nav aria-label="Apparel Categories" className="bg-[#05090F] border-t border-slate-800/80 px-4 sm:px-8 py-1.5 overflow-x-auto scrollbar-none">
+          <nav aria-label="Apparel Categories" className="bg-[#072725] border-t border-white/10 px-4 sm:px-8 py-1.5 overflow-x-auto scrollbar-none">
             <div className="max-w-7xl mx-auto flex items-center gap-1.5 text-xs">
               <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider mr-1 hidden sm:inline">
                 Categories:
@@ -445,8 +443,8 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                     to={win.routePath}
                     className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                       isActive
-                        ? 'bg-[#EA2227] text-white font-bold'
-                        : 'text-slate-400 hover:text-white hover:bg-white/10'
+                        ? 'bg-[#FF5A36] text-white font-bold shadow-xs'
+                        : 'text-slate-300 hover:text-white hover:bg-white/10'
                     }`}
                   >
                     {win.shortTitle}
@@ -463,11 +461,11 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
         <section className="relative w-full h-[340px] sm:h-[400px] lg:h-[450px] bg-white border-b border-slate-200 overflow-hidden flex items-center justify-center select-none">
           
           {/* Subtle Dynamic Light Grid Ambience */}
-          <div className="absolute inset-0 bg-[radial-gradient(#EA2227_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.05] pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(#0B3D3B_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.04] pointer-events-none" />
           
           {/* Safety Line Brand Logo Badge on the Side */}
           <div className="absolute top-3.5 left-3.5 sm:top-5 sm:left-6 z-30 flex items-center space-x-2.5 bg-white/95 backdrop-blur-md px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-300 group">
-            <div className="relative shrink-0 flex items-center justify-center p-1 rounded-lg bg-slate-50 border border-slate-100">
+            <div className="relative shrink-0 flex items-center justify-center p-1 rounded-lg bg-[#FAFCFB] border border-slate-200/80">
               <img
                 src={brandLogo}
                 alt="Safety Line"
@@ -476,22 +474,20 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
             </div>
             <div className="flex flex-col">
               <span className="font-display font-black text-xs sm:text-sm tracking-[0.15em] uppercase leading-none">
-                <span className="text-[#EA2227]">SAFETY</span> <span className="text-slate-900">LINE</span>
+                <span className="text-[#EA2227]">SAFETY</span> <span className="text-[#0B3D3B]">LINE</span>
               </span>
-              <span className="text-[9px] font-mono tracking-wider text-slate-500 uppercase mt-0.5 font-bold">
+              <span className="text-[9px] font-mono tracking-wider text-[#0B3D3B]/75 uppercase mt-0.5 font-bold">
                 Fitness Apparel Series
               </span>
             </div>
           </div>
 
-
-
           {/* Studio Ambient Backlight behind Center Cutout */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[380px] rounded-full bg-gradient-to-tr from-[#EA2227]/8 via-slate-100 to-cyan-400/8 blur-[100px] pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[380px] rounded-full bg-gradient-to-tr from-[#D9F0EC]/45 via-slate-100 to-[#FF5A36]/10 blur-[100px] pointer-events-none" />
 
-          {/* Studio Center Floor Shadow & Crimson Accent Pedestal */}
-          <div className="absolute bottom-5 sm:bottom-7 left-1/2 -translate-x-1/2 w-[70%] max-w-xl h-10 bg-slate-900/10 rounded-[100%] blur-lg pointer-events-none" />
-          <div className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 w-[40%] max-w-sm h-[2px] bg-gradient-to-r from-transparent via-[#EA2227]/50 to-transparent pointer-events-none" />
+          {/* Studio Center Floor Shadow & Brand Teal Accent Pedestal */}
+          <div className="absolute bottom-5 sm:bottom-7 left-1/2 -translate-x-1/2 w-[70%] max-w-xl h-10 bg-[#0B3D3B]/10 rounded-[100%] blur-lg pointer-events-none" />
+          <div className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 w-[40%] max-w-sm h-[2px] bg-gradient-to-r from-transparent via-[#0B3D3B]/40 to-transparent pointer-events-none" />
 
           {/* Full Header Carousel Stage */}
           <div className="relative w-full max-w-7xl h-full flex items-center justify-center px-4 sm:px-12">
@@ -521,7 +517,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                   repeat: Infinity,
                   ease: 'easeInOut'
                 }}
-                className="absolute inset-4 sm:inset-6 rounded-full bg-gradient-to-tr from-[#EA2227]/10 via-slate-200/35 to-cyan-400/10 blur-2xl pointer-events-none"
+                className="absolute inset-4 sm:inset-6 rounded-full bg-gradient-to-tr from-[#D9F0EC]/45 via-slate-200/35 to-[#FF5A36]/10 blur-2xl pointer-events-none"
               />
 
               <AnimatePresence mode="wait">
@@ -582,7 +578,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
             {/* Left Chevron Arrow */}
             <button
               onClick={goToPrevSlide}
-              className="absolute left-2.5 sm:left-6 lg:left-10 z-30 p-2.5 sm:p-3 rounded-xl bg-white/90 hover:bg-[#EA2227] text-slate-700 hover:text-white transition-colors duration-200 backdrop-blur-md border border-slate-200/90 hover:border-[#EA2227] shadow-sm cursor-pointer"
+              className="absolute left-2.5 sm:left-6 lg:left-10 z-30 p-2.5 sm:p-3 rounded-xl bg-white/90 hover:bg-[#0B3D3B] text-[#0B3D3B] hover:text-white transition-colors duration-200 backdrop-blur-md border border-slate-200/90 hover:border-[#0B3D3B] shadow-sm cursor-pointer"
               title="Previous Model"
             >
               <ChevronLeft className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
@@ -591,7 +587,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
             {/* Right Chevron Arrow */}
             <button
               onClick={goToNextSlide}
-              className="absolute right-2.5 sm:right-6 lg:right-10 z-30 p-2.5 sm:p-3 rounded-xl bg-white/90 hover:bg-[#EA2227] text-slate-700 hover:text-white transition-colors duration-200 backdrop-blur-md border border-slate-200/90 hover:border-[#EA2227] shadow-sm cursor-pointer"
+              className="absolute right-2.5 sm:right-6 lg:right-10 z-30 p-2.5 sm:p-3 rounded-xl bg-white/90 hover:bg-[#0B3D3B] text-[#0B3D3B] hover:text-white transition-colors duration-200 backdrop-blur-md border border-slate-200/90 hover:border-[#0B3D3B] shadow-sm cursor-pointer"
               title="Next Model"
             >
               <ChevronRight className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
@@ -608,7 +604,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                   }}
                   className={`transition-all duration-300 rounded-full cursor-pointer ${
                     activeSlideIdx === idx
-                      ? 'w-6 sm:w-8 h-1.5 sm:h-2 bg-[#EA2227] shadow-[0_0_8px_rgba(234,34,39,0.4)]'
+                      ? 'w-6 sm:w-8 h-1.5 sm:h-2 bg-[#FF5A36]'
                       : 'w-1.5 sm:w-2 h-1.5 sm:h-2 bg-slate-200 hover:bg-slate-300'
                   }`}
                   title={`Slide ${idx + 1}`}
@@ -620,26 +616,26 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
         </section>
 
         {/* =====================================================================
-            PRODUCT CATALOGUE & FILTERS (EXACT GEARWEAR THEME)
+            PRODUCT CATALOGUE & FILTERS
             ===================================================================== */}
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 space-y-8">
           
           {/* Breadcrumb Trail */}
           <div className="flex items-center space-x-2 text-xs font-mono text-slate-500">
-            <Link to="/" className="hover:text-slate-900 transition-colors">Home</Link>
+            <Link to="/" className="hover:text-[#0B3D3B] transition-colors">Home</Link>
             <span>/</span>
-            <Link to="/accessories" className="hover:text-slate-900 transition-colors">Accessories</Link>
+            <Link to="/accessories" className="hover:text-[#0B3D3B] transition-colors">Accessories</Link>
             <span>/</span>
-            <span className="text-slate-900 font-bold">{currentWindow.title}</span>
+            <span className="text-[#0B3D3B] font-bold">{currentWindow.title}</span>
           </div>
 
           {/* Filter, View Switcher & Search Bar */}
-          <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center space-x-3">
-              <h1 className="font-display font-black text-lg text-slate-900">
+              <h1 className="font-display font-extrabold text-lg text-[#0B3D3B]">
                 Official Safety Line Fitness Apparel
               </h1>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#EA2227]/10 text-[#EA2227] border border-[#EA2227]/20">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#D9F0EC] text-[#0B3D3B]">
                 {filteredProducts.length} {filteredProducts.length === 1 ? 'Model' : 'Models'}
               </span>
             </div>
@@ -652,8 +648,8 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                   onClick={() => setViewMode('grid')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
                     viewMode === 'grid'
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-500 hover:text-slate-800'
+                      ? 'bg-white text-[#0B3D3B] shadow-xs'
+                      : 'text-slate-500 hover:text-[#0B3D3B]'
                   }`}
                   title="Grid View"
                 >
@@ -665,8 +661,8 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                   onClick={() => setViewMode('list')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg font-bold transition-all cursor-pointer ${
                     viewMode === 'list'
-                      ? 'bg-white text-slate-900 shadow-xs'
-                      : 'text-slate-500 hover:text-slate-800'
+                      ? 'bg-white text-[#0B3D3B] shadow-xs'
+                      : 'text-slate-500 hover:text-[#0B3D3B]'
                   }`}
                   title="Detailed List View"
                 >
@@ -683,7 +679,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                   placeholder="Search Fitness Apparel..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full rounded-xl py-1.5 pl-8 pr-3 text-xs bg-slate-50 border border-slate-200 focus:border-[#EA2227] focus:bg-white text-slate-900 placeholder:text-slate-400 outline-none transition-colors"
+                  className="w-full rounded-xl py-1.5 pl-8 pr-3 text-xs bg-[#FAFCFB] border border-slate-200 focus:border-[#0B3D3B] focus:bg-white text-[#1A1A1A] placeholder:text-slate-400 outline-none transition-colors"
                 />
                 {searchQuery && (
                   <button
@@ -702,7 +698,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                   <select
                     value={selectedSize}
                     onChange={(e) => setSelectedSize(e.target.value)}
-                    className="rounded-xl py-1.5 px-2.5 text-xs bg-slate-50 border border-slate-200 focus:border-[#EA2227] text-slate-800 outline-none cursor-pointer"
+                    className="rounded-xl py-1.5 px-2.5 text-xs bg-[#FAFCFB] border border-slate-200 focus:border-[#0B3D3B] text-[#0B3D3B] outline-none cursor-pointer"
                   >
                     {availableSizes.map(s => (
                       <option key={s} value={s}>{s === 'All' ? 'All Sizes' : `Size ${s}`}</option>
@@ -731,7 +727,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.96 }}
                       transition={{ duration: 0.3, delay: idx * 0.04 }}
-                      className="group bg-white rounded-2xl border border-slate-200 hover:border-[#EA2227]/80 hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                      className="group bg-white rounded-2xl border border-slate-200 hover:border-[#FF5A36] hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden"
                     >
                       <div>
                         {/* Product Image Frame */}
@@ -755,18 +751,18 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                           />
 
                           {/* Product Code Badge */}
-                          <div className="absolute top-3 left-3 bg-[#EA2227] text-white px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase shadow-sm">
+                          <div className="absolute top-3 left-3 bg-[#0B3D3B] text-white px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase shadow-xs">
                             {product.productCode}
                           </div>
 
                           {/* Category Style Badge */}
-                          <div className="absolute top-3 right-3 bg-[#0B3D3B]/90 backdrop-blur-xs text-white border border-[#0B3D3B] px-2 py-0.5 rounded text-[9px] font-mono font-semibold uppercase">
+                          <div className="absolute top-3 right-3 bg-[#D9F0EC] text-[#0B3D3B] border border-[#0B3D3B]/15 px-2 py-0.5 rounded text-[9px] font-mono font-semibold uppercase">
                             {matchingSpec?.badge || 'Activewear'}
                           </div>
 
                           {/* Quick View Hint on Hover */}
-                          <div className="absolute bottom-3 right-3 bg-slate-900/85 text-white px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold flex items-center gap-1 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-                            <Eye className="w-3 h-3 text-[#EA2227]" />
+                          <div className="absolute bottom-3 right-3 bg-[#0B3D3B]/90 text-white px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold flex items-center gap-1 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                            <Eye className="w-3 h-3 text-[#FF5A36]" />
                             <span>View</span>
                           </div>
                         </Link>
@@ -774,7 +770,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                         {/* Card Content */}
                         <div className="p-5 space-y-2.5">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[10px] font-mono uppercase tracking-wider text-[#EA2227] font-bold truncate">
+                            <span className="text-[10px] font-mono uppercase tracking-wider text-[#FF5A36] font-bold truncate">
                               {product.material ? product.material.split(',')[0] : currentWindow.title}
                             </span>
                             {product.sizes && product.sizes.length > 0 && (
@@ -784,7 +780,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                             )}
                           </div>
 
-                          <h3 className="font-display font-bold text-base text-slate-900 group-hover:text-[#EA2227] transition-colors leading-snug line-clamp-1" title={product.name}>
+                          <h3 className="font-display font-bold text-base text-[#0B3D3B] group-hover:text-[#FF5A36] transition-colors leading-snug line-clamp-1" title={product.name}>
                             <Link
                               to={`/product/${product.slug}`}
                               onClick={(e) => {
@@ -828,9 +824,9 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                                 setInspectItem(matchingSpec);
                               }
                             }}
-                            className="py-2 px-3 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-800 transition-colors cursor-pointer"
+                            className="py-2 px-3 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1 bg-[#D9F0EC] hover:bg-[#0B3D3B] text-[#0B3D3B] hover:text-white transition-colors cursor-pointer"
                           >
-                            <Eye className="w-3.5 h-3.5 text-slate-600" />
+                            <Eye className="w-3.5 h-3.5" />
                             <span>Specs</span>
                           </Link>
 
@@ -839,7 +835,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                               setInquiryProductTitle(`${product.productCode} - ${product.name}`);
                               setIsInquiryModalOpen(true);
                             }}
-                            className="py-2 px-3 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center bg-[#EA2227] hover:bg-[#d0171c] text-white transition-colors duration-200 cursor-pointer"
+                            className="py-2 px-3 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center bg-[#FF5A36] hover:bg-[#e44e2b] text-white transition-colors duration-200 cursor-pointer"
                           >
                             Quote
                           </button>
@@ -867,7 +863,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.98 }}
                       transition={{ duration: 0.3, delay: idx * 0.04 }}
-                      className="bg-white rounded-2xl border border-slate-200 hover:border-[#EA2227]/80 hover:shadow-xl transition-all duration-300 overflow-hidden"
+                      className="bg-white rounded-2xl border border-slate-200 hover:border-[#FF5A36] hover:shadow-xl transition-all duration-300 overflow-hidden"
                     >
                       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-6">
                         
@@ -892,18 +888,18 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                               className="w-full h-full object-contain filter drop-shadow-[0_12px_20px_rgba(0,0,0,0.18)] transition-transform duration-500 ease-out group-hover:scale-108"
                             />
 
-                            <div className="absolute top-2.5 left-2.5 bg-[#EA2227] text-white px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase shadow-sm">
+                            <div className="absolute top-2.5 left-2.5 bg-[#0B3D3B] text-white px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase shadow-xs">
                               {product.productCode}
                             </div>
 
-                            <div className="absolute top-2.5 right-2.5 bg-[#0B3D3B]/90 text-white border border-[#0B3D3B] px-2 py-0.5 rounded text-[9px] font-mono font-semibold uppercase">
+                            <div className="absolute top-2.5 right-2.5 bg-[#D9F0EC] text-[#0B3D3B] border border-[#0B3D3B]/15 px-2 py-0.5 rounded text-[9px] font-mono font-semibold uppercase">
                               {matchingSpec?.badge || 'Activewear'}
                             </div>
                           </Link>
 
                           {product.colors && product.colors.length > 0 && (
                             <div className="flex items-center gap-1.5 text-xs font-mono text-slate-500">
-                              <span className="font-semibold text-slate-700">Colors:</span>
+                              <span className="font-semibold text-[#0B3D3B]">Colors:</span>
                               <span className="text-[11px] text-slate-600">{product.colors.join(' · ')}</span>
                             </div>
                           )}
@@ -912,11 +908,11 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                         {/* Middle: Title, Description, Technical Highlights */}
                         <div className="lg:col-span-5 space-y-3 flex flex-col justify-between">
                           <div className="space-y-2">
-                            <span className="text-[11px] font-mono uppercase tracking-wider text-[#EA2227] font-bold block">
+                            <span className="text-[11px] font-mono uppercase tracking-wider text-[#FF5A36] font-bold block">
                               {product.material ? product.material.split(',')[0] : currentWindow.title}
                             </span>
 
-                            <h3 className="font-display font-bold text-lg sm:text-xl text-slate-900 hover:text-[#EA2227] transition-colors leading-snug">
+                            <h3 className="font-display font-bold text-lg sm:text-xl text-[#0B3D3B] hover:text-[#FF5A36] transition-colors leading-snug">
                               <Link
                                 to={`/product/${product.slug}`}
                                 onClick={(e) => {
@@ -937,15 +933,15 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
 
                             {/* Technical Highlights Grid */}
                             <div className="pt-2 grid grid-cols-2 gap-2 text-xs">
-                              <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                              <div className="p-2.5 rounded-lg bg-[#FAFCFB] border border-slate-200">
                                 <span className="text-[10px] font-mono text-slate-400 uppercase block">Material Core</span>
-                                <span className="font-semibold text-[11px] text-slate-900 truncate block" title={product.material}>
+                                <span className="font-semibold text-[11px] text-[#0B3D3B] truncate block" title={product.material}>
                                   {product.material}
                                 </span>
                               </div>
-                              <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                              <div className="p-2.5 rounded-lg bg-[#FAFCFB] border border-slate-200">
                                 <span className="text-[10px] font-mono text-slate-400 uppercase block">Category Line</span>
-                                <span className="font-semibold text-[#EA2227] text-[11px] truncate block">
+                                <span className="font-semibold text-[#FF5A36] text-[11px] truncate block">
                                   {matchingSpec?.badge || 'Performance Activewear'}
                                 </span>
                               </div>
@@ -958,7 +954,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                                 {product.sizes.map(s => (
                                   <span
                                     key={s}
-                                    className="px-1.5 h-6 rounded border border-slate-200 bg-slate-50 text-slate-800 font-mono text-[10px] font-bold flex items-center justify-center"
+                                    className="px-1.5 h-6 rounded border border-slate-200 bg-[#FAFCFB] text-[#0B3D3B] font-mono text-[10px] font-bold flex items-center justify-center"
                                   >
                                     {s}
                                   </span>
@@ -982,8 +978,8 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
 
                         {/* Right: Actions & OEM Box */}
                         <div className="lg:col-span-3 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-slate-100 pt-4 lg:pt-0 lg:pl-6 space-y-3">
-                          <div className="rounded-xl p-3 bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
-                            <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-slate-700 block">
+                          <div className="rounded-xl p-3 bg-[#FAFCFB] border border-slate-200 space-y-1.5 text-xs">
+                            <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-[#0B3D3B] block">
                               OEM Manufacturing
                             </span>
                             <ul className="text-[11px] text-slate-600 space-y-1">
@@ -999,7 +995,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                                 setInquiryProductTitle(`${product.productCode} - ${product.name}`);
                                 setIsInquiryModalOpen(true);
                               }}
-                              className="w-full py-2.5 px-4 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center transition-colors duration-200 bg-[#EA2227] hover:bg-[#d0171c] text-white cursor-pointer"
+                              className="w-full py-2.5 px-4 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center transition-colors duration-200 bg-[#FF5A36] hover:bg-[#e44e2b] text-white cursor-pointer"
                             >
                               Request Quote
                             </button>
@@ -1012,7 +1008,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                                   setInspectItem(matchingSpec);
                                 }
                               }}
-                              className="w-full py-2 px-3 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors duration-200 bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer"
+                              className="w-full py-2 px-3 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors duration-200 bg-[#D9F0EC] hover:bg-[#0B3D3B] text-[#0B3D3B] hover:text-white cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" />
                               <span>View Details</span>
@@ -1030,9 +1026,9 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
 
           {/* Empty State */}
           {filteredProducts.length === 0 && (
-            <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center space-y-3 shadow-sm">
-              <Filter className="w-8 h-8 text-slate-400 mx-auto" />
-              <h3 className="font-display font-bold text-base text-slate-900">
+            <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center space-y-3 shadow-xs">
+              <Filter className="w-8 h-8 text-slate-300 mx-auto" />
+              <h3 className="font-display font-bold text-base text-[#0B3D3B]">
                 No products found matching your filter
               </h3>
               <p className="text-xs text-slate-500 max-w-xs mx-auto">
@@ -1040,22 +1036,22 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
               </p>
               <button
                 onClick={() => { setSearchQuery(''); setSelectedSize('All'); }}
-                className="mt-2 bg-[#EA2227] text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider cursor-pointer shadow-xs"
+                className="mt-2 bg-[#0B3D3B] hover:bg-[#072725] text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider cursor-pointer shadow-xs transition-colors"
               >
                 Reset Filters
               </button>
             </div>
           )}
 
-          {/* Other Accessories Categories Switcher (Gearwear Theme Style) */}
-          <section className="pt-12 border-t border-slate-200/90 space-y-4">
+          {/* Other Accessories Categories Switcher */}
+          <section className="pt-12 border-t border-slate-200/80 space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-display font-bold text-lg text-slate-900">
+              <h2 className="font-display font-bold text-lg text-[#0B3D3B]">
                 Explore Other Accessories Collections
               </h2>
               <Link
                 to="/accessories"
-                className="text-xs font-mono font-bold text-[#EA2227] hover:underline uppercase inline-flex items-center gap-1"
+                className="text-xs font-mono font-bold text-[#FF5A36] hover:underline uppercase inline-flex items-center gap-1"
               >
                 <span>View All {ACCESSORIES_WINDOWS.length} Categories</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -1067,7 +1063,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                 <Link
                   key={win.id}
                   to={win.routePath}
-                  className="group cursor-pointer p-4 rounded-xl border border-slate-200 bg-white hover:border-[#EA2227] transition-all hover:shadow-md flex items-center space-x-3.5"
+                  className="group cursor-pointer p-4 rounded-xl border border-slate-200 bg-white hover:border-[#FF5A36] transition-all hover:shadow-md flex items-center space-x-3.5"
                 >
                   <div className="w-14 h-14 rounded-lg overflow-hidden shrink-0 bg-slate-100">
                     <img
@@ -1078,14 +1074,14 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                     />
                   </div>
                   <div className="flex-grow min-w-0">
-                    <h3 className="font-display font-bold text-xs sm:text-sm text-slate-900 group-hover:text-[#EA2227] transition-colors truncate">
+                    <h3 className="font-display font-bold text-xs sm:text-sm text-[#0B3D3B] group-hover:text-[#FF5A36] transition-colors truncate">
                       {win.title}
                     </h3>
                     <p className="text-[11px] text-slate-500 truncate font-normal">
                       {win.minorDetail}
                     </p>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#EA2227] group-hover:translate-x-0.5 transition-all shrink-0" />
+                  <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-[#FF5A36] group-hover:translate-x-0.5 transition-all shrink-0" />
                 </Link>
               ))}
             </div>
@@ -1094,7 +1090,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
         </main>
 
         {/* =====================================================================
-            QUICK INSPECTION MODAL (MATCHES GEARWEAR CATEGORIES THEME)
+            QUICK INSPECTION MODAL
             ===================================================================== */}
         <AnimatePresence>
           {inspectItem && (
@@ -1103,15 +1099,15 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                 initial={{ opacity: 0, scale: 0.95, y: 15 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 15 }}
-                className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-slate-200 shadow-2xl relative text-slate-900"
+                className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-slate-200 shadow-2xl relative text-[#1A1A1A]"
               >
                 {/* Modal Header */}
-                <div className="sticky top-0 z-10 bg-[#0B151E] text-white p-5 flex items-center justify-between border-b border-slate-800">
+                <div className="sticky top-0 z-10 bg-[#0B3D3B] text-white p-5 flex items-center justify-between border-b border-white/10">
                   <div className="flex items-center gap-2.5">
-                    <span className="px-2.5 py-0.5 rounded bg-[#EA2227] text-white text-[10px] font-mono font-bold">
+                    <span className="px-2.5 py-0.5 rounded bg-[#FF5A36] text-white text-[10px] font-mono font-bold">
                       {inspectItem.code}
                     </span>
-                    <span className="text-xs font-mono text-slate-300">
+                    <span className="text-xs font-mono text-[#D9F0EC]">
                       Fitness Apparel Specification Sheet
                     </span>
                   </div>
@@ -1126,7 +1122,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                 {/* Modal Body */}
                 <div className="p-6 space-y-6">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-                    <div className="aspect-square bg-slate-50 rounded-2xl flex items-center justify-center p-4 border border-slate-200 overflow-hidden">
+                    <div className="aspect-square bg-[#FAFCFB] rounded-2xl flex items-center justify-center p-4 border border-slate-200 overflow-hidden">
                       <img
                         src={inspectItem.image}
                         alt={inspectItem.name}
@@ -1135,31 +1131,31 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                     </div>
 
                     <div className="space-y-3">
-                      <span className="text-xs font-mono font-bold text-[#EA2227] uppercase">
+                      <span className="text-xs font-mono font-bold text-[#FF5A36] uppercase">
                         Colorway / Style: {inspectItem.colorway}
                       </span>
-                      <h4 className="font-display font-black text-xl text-slate-900 leading-tight">
+                      <h4 className="font-display font-black text-xl text-[#0B3D3B] leading-tight">
                         {inspectItem.name}
                       </h4>
                       <p className="text-slate-600 text-xs leading-relaxed">
                         {inspectItem.summary}
                       </p>
-                      <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+                      <div className="p-3.5 rounded-xl bg-[#FAFCFB] border border-slate-200 space-y-2 text-xs">
                         <div className="flex justify-between gap-3">
                           <span className="text-slate-500 shrink-0">Fabric Core:</span>
-                          <span className="font-mono font-bold text-[#EA2227] text-right">{inspectItem.fabricSpec}</span>
+                          <span className="font-mono font-bold text-[#FF5A36] text-right">{inspectItem.fabricSpec}</span>
                         </div>
                         <div className="flex justify-between gap-3">
                           <span className="text-slate-500 shrink-0">Construction:</span>
-                          <span className="font-semibold text-slate-800 text-right">{inspectItem.construction}</span>
+                          <span className="font-semibold text-[#0B3D3B] text-right">{inspectItem.construction}</span>
                         </div>
                         <div className="flex justify-between gap-3">
                           <span className="text-slate-500 shrink-0">Fit &amp; Finish:</span>
-                          <span className="font-semibold text-slate-800 text-right">{inspectItem.fitProfile}</span>
+                          <span className="font-semibold text-[#0B3D3B] text-right">{inspectItem.fitProfile}</span>
                         </div>
                         <div className="flex justify-between gap-3">
                           <span className="text-slate-500 shrink-0">Primary Discipline:</span>
-                          <span className="font-semibold text-slate-800 text-right">{inspectItem.targetDiscipline}</span>
+                          <span className="font-semibold text-[#0B3D3B] text-right">{inspectItem.targetDiscipline}</span>
                         </div>
                       </div>
                     </div>
@@ -1173,7 +1169,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                         setInspectItem(null);
                         setIsInquiryModalOpen(true);
                       }}
-                      className="flex-1 py-3 px-4 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center bg-[#EA2227] hover:bg-[#d0171c] text-white transition-colors duration-200 cursor-pointer"
+                      className="flex-1 py-3 px-4 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center bg-[#FF5A36] hover:bg-[#e44e2b] text-white transition-colors duration-200 cursor-pointer"
                     >
                       Request Quote
                     </button>
