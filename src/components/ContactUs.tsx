@@ -1,5 +1,19 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Clock, CheckCircle2, Sparkles, MessageCircle, ShieldCheck, Instagram, Facebook, ExternalLink, Building2, Globe2, Truck, FileCheck, ArrowRight } from 'lucide-react';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Clock,
+  CheckCircle2,
+  MessageCircle,
+  ShieldCheck,
+  Instagram,
+  Facebook,
+  ExternalLink,
+  Building2,
+  FileCheck,
+  ArrowRight,
+} from 'lucide-react';
 import { Settings } from '../types';
 import { Link } from '../lib/router';
 import { CANONICAL_ORIGIN, getBreadcrumbSchema, getOrganizationSchema } from '../lib/seoSchemas';
@@ -14,55 +28,46 @@ export default function ContactUs({ settings }: ContactUsProps) {
   const [isInquiryModalOpen, setIsInquiryModalOpen] = useState(false);
 
   const whatsappUrl = `https://wa.me/${settings.whatsappNumber.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
-    `Hello Safety Line Advisory Desk, I am inquiring regarding wholesale orders and technical specifications.`
+    'Hello Safety Line, I am inquiring regarding wholesale orders and product specifications.'
   )}`;
 
   return (
     <div id="contact-us-container" className="bg-[#FAFCFB] min-h-screen pt-20 pb-24 font-sans text-[#1A1A1A]">
       {/* Sticky Top Navigation Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B3D3B] text-white py-3.5 px-4 sm:px-8 border-b border-white/10 shadow-lg shadow-[#0B3D3B]/20">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B3D3B] text-white py-3.5 px-4 sm:px-8 border-b border-white/10 shadow-sm">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <Link
-            to="/"
-            className="flex items-center cursor-pointer group"
-          >
-            <div className="flex items-baseline space-x-1.5">
-              <span className="font-serif font-black text-sm uppercase tracking-wider transition-colors">
-                <span className="text-[#EA2227]">SAFETY</span>{' '}
-                <span className="text-white font-black tracking-widest drop-shadow-[0_0_10px_rgba(255,255,255,0.9)]">LINE</span>
-              </span>
-              <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-white/10 text-[#FF5A36] font-bold ml-1">
-                Advisory Desk
-              </span>
-            </div>
+          <Link to="/" className="flex items-center cursor-pointer">
+            <span className="font-serif font-black text-sm uppercase tracking-wider">
+              <span className="text-[#EA2227]">SAFETY</span> <span className="text-white">LINE</span>
+            </span>
           </Link>
 
-          <div className="flex items-center space-x-2 sm:space-x-4 text-xs font-mono uppercase tracking-wider">
+          <nav aria-label="Primary navigation" className="flex items-center space-x-2 sm:space-x-3 text-xs font-mono uppercase tracking-wider">
             <Link
               to="/"
-              className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+              className="px-2.5 py-1.5 rounded-lg hover:bg-white/10 text-white/90 hover:text-white transition-colors duration-200 cursor-pointer"
             >
-              Portal
+              Home
             </Link>
             <Link
               to="/gearwear"
-              className="hover:text-[#FF5A36] text-white/90 px-2 py-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+              className="hover:text-[#FF5A36] text-white/90 px-2 py-1.5 rounded-lg hover:bg-white/10 transition-colors duration-200 cursor-pointer"
             >
               Gearwear
             </Link>
             <Link
               to="/accessories"
-              className="hover:text-[#D9F0EC] text-white/90 px-2 py-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+              className="hover:text-[#D9F0EC] text-white/90 px-2 py-1.5 rounded-lg hover:bg-white/10 transition-colors duration-200 cursor-pointer"
             >
               Accessories
             </Link>
             <Link
               to="/about"
-              className="hover:text-[#D9F0EC] text-white/90 px-2 py-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+              className="hover:text-[#D9F0EC] text-white/90 px-2 py-1.5 rounded-lg hover:bg-white/10 transition-colors duration-200 cursor-pointer"
             >
               About Us
             </Link>
-          </div>
+          </nav>
         </div>
       </header>
 
@@ -85,48 +90,47 @@ export default function ContactUs({ settings }: ContactUsProps) {
           },
         ]}
       />
-      
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 pt-6">
-        
         {/* Breadcrumbs */}
-        <div className="flex items-center space-x-2 text-xs font-mono text-slate-500">
-          <Link to="/" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Portal</Link>
+        <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-xs font-mono text-slate-500">
+          <Link to="/" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">
+            Home
+          </Link>
           <span>/</span>
-          <span className="text-[#0B3D3B] font-bold">Contact &amp; Advisory Desk</span>
-        </div>
+          <span className="text-[#0B3D3B] font-bold">Contact Us</span>
+        </nav>
 
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-[#D9F0EC] text-[#0B3D3B] text-xs font-mono font-bold tracking-wider uppercase">
-            <Sparkles className="w-3.5 h-3.5 text-[#FF5A36]" />
-            <span>Corporate Headquarters & Advisory Desk</span>
-          </div>
+          <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#FF5A36] font-bold">
+            Sialkot, Pakistan · Direct Factory Contact
+          </p>
           <h1 className="font-display text-3xl sm:text-5xl font-extrabold text-[#0B3D3B] tracking-tight">
-            Connect With Our Specialists
+            Get in Touch
           </h1>
           <p className="text-slate-600 font-normal text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-            Direct channels for wholesale stockists, team kit specifications, custom OEM/ODM manufacturing, and product sample requests.
+            Reach our team directly for wholesale orders, custom OEM manufacturing, private labeling, and product samples.
           </p>
 
-          {/* OEM & Sample Inquiry Card */}
-          <div className="pt-2">
-            <div className="p-5 rounded-2xl bg-gradient-to-r from-[#0B3D3B] via-[#0E4D48] to-[#0B3D3B] text-white border border-[#5EEAD4]/30 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
+          {/* Inquiry Banner */}
+          <div className="pt-3">
+            <div className="p-6 rounded-2xl bg-[#0B3D3B] text-white flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
               <div className="space-y-1">
-                <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#5EEAD4] uppercase tracking-wider">
-                  <Sparkles className="w-4 h-4 text-[#FF5A36]" />
-                  <span>OEM &amp; Sample Inquiry Desk</span>
-                </div>
+                <p className="text-[11px] font-mono font-bold text-[#D9F0EC] uppercase tracking-wider">
+                  Wholesale &amp; Sample Requests
+                </p>
                 <h2 className="font-display font-extrabold text-base sm:text-lg text-white">
                   Request Specifications, Samples &amp; Custom Quotes
                 </h2>
                 <p className="text-xs text-white/80 max-w-xl">
-                  Submit your product requirements, custom branding details, or sample swatch request directly to our team.
+                  Submit your product requirements, custom branding details, or sample request directly to our sales team.
                 </p>
               </div>
 
               <button
                 onClick={() => setIsInquiryModalOpen(true)}
-                className="btn-glow-shine shrink-0 bg-gradient-to-r from-[#FF5A36] to-[#FF7A59] hover:from-[#e44e2b] hover:to-[#FF5A36] text-white font-bold text-xs uppercase tracking-widest py-3.5 px-6 rounded-xl inline-flex items-center gap-2 shadow-lg shadow-[#FF5A36]/30 active:scale-95 transition-all cursor-pointer border border-[#FF7A59]/40"
+                className="shrink-0 bg-[#FF5A36] hover:bg-[#e44e2b] text-white font-bold text-xs uppercase tracking-wider py-3.5 px-6 rounded-xl inline-flex items-center gap-2 transition-colors duration-200 cursor-pointer"
               >
                 <span>Open Inquiry Form</span>
                 <ArrowRight className="w-4 h-4" />
@@ -135,36 +139,29 @@ export default function ContactUs({ settings }: ContactUsProps) {
           </div>
         </div>
 
-        {/* 2-Column Portal Layout */}
+        {/* 2-Column Contact Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Left Column: Direct Corporate Contacts */}
+          {/* Left Column: Direct Contacts */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="bg-[#0B3D3B] text-white p-8 rounded-2xl space-y-6 relative overflow-hidden shadow-md">
-              <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-[#D9F0EC] font-mono text-xs uppercase tracking-wider block font-bold">
-                    Executive Headquarters & Plant
-                  </span>
-                  <span className="text-[10px] font-mono text-emerald-300 bg-emerald-950/60 border border-emerald-500/30 px-2 py-0.5 rounded-full flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                    Direct Factory Desk
-                  </span>
-                </div>
+            <div className="bg-[#0B3D3B] text-white p-8 rounded-2xl space-y-6 shadow-sm">
+              <div className="space-y-1.5">
+                <span className="text-[#D9F0EC] font-mono text-xs uppercase tracking-wider block font-bold">
+                  Headquarters &amp; Factory
+                </span>
                 <h2 className="font-display text-2xl font-extrabold tracking-tight text-white">
                   Safety Line Industries
                 </h2>
                 <p className="text-white/80 font-normal text-xs leading-relaxed">
-                  Our manufacturing plant and showroom in Sialkot welcome sports organizations, international buyers, and wholesale partners.
+                  Our manufacturing plant and showroom in Sialkot welcome international buyers, brands, and wholesale partners.
                 </p>
               </div>
 
-              <div className="space-y-3.5 text-xs font-normal border-t border-white/10 pt-5 font-mono">
+              <div className="space-y-3 text-xs font-normal border-t border-white/10 pt-5 font-mono">
                 {/* Address */}
                 <div className="flex items-start space-x-3 bg-white/5 p-3.5 rounded-xl border border-white/10">
                   <MapPin className="w-4 h-4 text-[#FF5A36] mt-0.5 shrink-0" />
                   <div className="flex flex-col">
-                    <span className="text-[10px] text-white/60 uppercase">Factory & Showroom</span>
+                    <span className="text-[10px] text-white/60 uppercase">Factory &amp; Showroom</span>
                     <span className="leading-relaxed text-white/95 font-medium">{settings.officeAddress}</span>
                     {settings.googleMapsUrl && (
                       <a
@@ -184,7 +181,7 @@ export default function ContactUs({ settings }: ContactUsProps) {
                 <div className="flex items-center space-x-3 bg-white/5 p-3.5 rounded-xl border border-white/10">
                   <Phone className="w-4 h-4 text-[#FF5A36] shrink-0" />
                   <div className="flex flex-col">
-                    <span className="text-[10px] text-white/60 uppercase">Direct Phone / WhatsApp</span>
+                    <span className="text-[10px] text-white/60 uppercase">Phone / WhatsApp</span>
                     <a href={`tel:${settings.contactPhone.replace(/\s+/g, '')}`} className="text-white hover:text-[#D9F0EC] font-semibold transition-colors">
                       {settings.contactPhone}
                     </a>
@@ -202,12 +199,12 @@ export default function ContactUs({ settings }: ContactUsProps) {
                   </div>
                 </div>
 
-                {/* Sales Inquiry Email */}
+                {/* Sales Email */}
                 {settings.salesEmail && (
                   <div className="flex items-center space-x-3 bg-white/5 p-3.5 rounded-xl border border-white/10">
                     <Mail className="w-4 h-4 text-[#D9F0EC] shrink-0" />
                     <div className="flex flex-col">
-                      <span className="text-[10px] text-white/60 uppercase">Sales & Wholesale Desk</span>
+                      <span className="text-[10px] text-white/60 uppercase">Sales &amp; Wholesale</span>
                       <a href={`mailto:${settings.salesEmail}`} className="text-white hover:text-[#D9F0EC] transition-colors font-medium">
                         {settings.salesEmail}
                       </a>
@@ -215,16 +212,13 @@ export default function ContactUs({ settings }: ContactUsProps) {
                   </div>
                 )}
 
-                {/* Company Personal Mail */}
-                <div className="flex items-center space-x-3 bg-white/5 p-3.5 rounded-xl border border-white/10 hover:border-amber-400/40 transition-colors">
-                  <Mail className="w-4 h-4 text-amber-400 shrink-0" />
+                {/* Direct Management Email */}
+                <div className="flex items-center space-x-3 bg-white/5 p-3.5 rounded-xl border border-white/10">
+                  <Mail className="w-4 h-4 text-amber-300 shrink-0" />
                   <div className="flex flex-col min-w-0">
-                    <span className="text-[10px] text-white/60 uppercase font-semibold flex items-center gap-1.5">
-                      <span>Company Personal Mail</span>
-                      <span className="px-1.5 py-0.2 rounded text-[8px] font-mono bg-amber-400/20 text-amber-300 font-bold">Executive</span>
-                    </span>
-                    <a 
-                      href={`mailto:${settings.companyPersonalEmail || 'safetylineindustriesofficial@gmail.com'}`} 
+                    <span className="text-[10px] text-white/60 uppercase">Management Email</span>
+                    <a
+                      href={`mailto:${settings.companyPersonalEmail || 'safetylineindustriesofficial@gmail.com'}`}
                       className="text-white hover:text-amber-200 transition-colors font-medium break-all"
                     >
                       {settings.companyPersonalEmail || 'safetylineindustriesofficial@gmail.com'}
@@ -236,28 +230,28 @@ export default function ContactUs({ settings }: ContactUsProps) {
                 <div className="flex items-center space-x-3 bg-white/5 p-3.5 rounded-xl border border-white/10">
                   <Clock className="w-4 h-4 text-[#FF5A36] shrink-0" />
                   <div className="flex flex-col">
-                    <span className="text-[10px] text-white/60 uppercase">Operating Hours</span>
+                    <span className="text-[10px] text-white/60 uppercase">Business Hours</span>
                     <span className="text-white/90">{settings.businessHours}</span>
                   </div>
                 </div>
               </div>
 
-              {/* Direct WhatsApp Concierge CTA */}
-              <div className="pt-2 border-t border-white/10 space-y-3">
+              {/* WhatsApp CTA */}
+              <div className="pt-2 border-t border-white/10 space-y-4">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-glow-shine w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs tracking-wider uppercase py-3.5 px-4 rounded-xl inline-flex items-center justify-center space-x-2 transition-all shadow-md active:scale-95 cursor-pointer"
+                  className="w-full bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs tracking-wider uppercase py-3.5 px-4 rounded-xl inline-flex items-center justify-center space-x-2 transition-colors duration-200 cursor-pointer"
                 >
-                  <MessageCircle className="w-4 h-4 fill-white" />
-                  <span>Direct WhatsApp Advisory Desk</span>
+                  <MessageCircle className="w-4 h-4" />
+                  <span>Message on WhatsApp</span>
                 </a>
 
-                {/* Social Connect Links */}
-                <div className="pt-2">
+                {/* Social Links */}
+                <div>
                   <span className="block text-[10px] font-mono text-white/70 uppercase tracking-wider mb-2 font-bold">
-                    Official Social Profiles
+                    Social Profiles
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                     {settings.instagramGearwear && (
@@ -265,10 +259,10 @@ export default function ContactUs({ settings }: ContactUsProps) {
                         href={settings.instagramGearwear}
                         target="_blank"
                         referrerPolicy="no-referrer"
-                        className="flex items-center space-x-2 bg-white/10 hover:bg-[#E1306C] p-2 rounded-lg transition-colors text-white"
+                        className="flex items-center space-x-2 bg-white/10 hover:bg-white/20 p-2.5 rounded-lg transition-colors duration-200 text-white"
                       >
                         <Instagram className="w-3.5 h-3.5 shrink-0" />
-                        <span className="text-[11px] truncate">IG: Gearwear</span>
+                        <span className="text-[11px] truncate">Instagram: Gearwear</span>
                       </a>
                     )}
                     {settings.instagramHosiery && (
@@ -276,10 +270,10 @@ export default function ContactUs({ settings }: ContactUsProps) {
                         href={settings.instagramHosiery}
                         target="_blank"
                         referrerPolicy="no-referrer"
-                        className="flex items-center space-x-2 bg-white/10 hover:bg-[#833AB4] p-2 rounded-lg transition-colors text-white"
+                        className="flex items-center space-x-2 bg-white/10 hover:bg-white/20 p-2.5 rounded-lg transition-colors duration-200 text-white"
                       >
                         <Instagram className="w-3.5 h-3.5 shrink-0" />
-                        <span className="text-[11px] truncate">IG: Accessories Division</span>
+                        <span className="text-[11px] truncate">Instagram: Accessories</span>
                       </a>
                     )}
                     {settings.facebookUrl && (
@@ -287,7 +281,7 @@ export default function ContactUs({ settings }: ContactUsProps) {
                         href={settings.facebookUrl}
                         target="_blank"
                         referrerPolicy="no-referrer"
-                        className="col-span-full flex items-center space-x-2 bg-white/10 hover:bg-[#1877F2] p-2 rounded-lg transition-colors text-white"
+                        className="col-span-full flex items-center space-x-2 bg-white/10 hover:bg-white/20 p-2.5 rounded-lg transition-colors duration-200 text-white"
                       >
                         <Facebook className="w-3.5 h-3.5 shrink-0" />
                         <span className="text-[11px] truncate">Facebook: Safety Line Official</span>
@@ -298,7 +292,7 @@ export default function ContactUs({ settings }: ContactUsProps) {
               </div>
             </div>
 
-            {/* Service Commitments */}
+            {/* Export Support */}
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
               <h3 className="font-display text-sm font-bold text-[#0B3D3B] uppercase tracking-wider flex items-center gap-2">
                 <FileCheck className="w-4 h-4 text-[#FF5A36]" />
@@ -311,103 +305,90 @@ export default function ContactUs({ settings }: ContactUsProps) {
                 </div>
                 <div className="flex items-start space-x-2.5 bg-slate-50 p-3 rounded-xl border border-slate-100">
                   <CheckCircle2 className="w-4 h-4 text-[#0B3D3B] shrink-0 mt-0.5" />
-                  <span><strong>Sample Evaluation:</strong> Product samples and material options prepared for buyer review before bulk orders.</span>
+                  <span><strong>Sample Evaluation:</strong> Product samples and material options prepared before bulk orders.</span>
                 </div>
                 <div className="flex items-start space-x-2.5 bg-slate-50 p-3 rounded-xl border border-slate-100">
                   <CheckCircle2 className="w-4 h-4 text-[#0B3D3B] shrink-0 mt-0.5" />
-                  <span><strong>Private Labeling:</strong> Custom logos, embroidery, printing, blister packing, header cards, and hangtags.</span>
+                  <span><strong>Private Labeling:</strong> Custom logos, embroidery, printing, blister packing, and hangtags.</span>
                 </div>
                 <div className="flex items-start space-x-2.5 bg-slate-50 p-3 rounded-xl border border-slate-100">
                   <CheckCircle2 className="w-4 h-4 text-[#0B3D3B] shrink-0 mt-0.5" />
-                  <span><strong>Worldwide Exports:</strong> Reliable international shipping and packaging tailored to buyer requirements.</span>
+                  <span><strong>Worldwide Exports:</strong> Reliable international shipping and packaging tailored to your requirements.</span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Factory Location & Direct Departments */}
+          {/* Right Column: Departments & Map */}
           <div className="lg:col-span-6 space-y-6">
-            
-            {/* Direct Department Directory Cards */}
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="font-display text-base font-bold text-[#0B3D3B] uppercase tracking-wider flex items-center gap-2">
-                  <Building2 className="w-4 h-4 text-[#FF5A36]" />
-                  <span>Department Directory</span>
-                </h2>
-                <span className="text-[11px] font-mono text-slate-400">Direct Routing</span>
-              </div>
+              <h2 className="font-display text-base font-bold text-[#0B3D3B] uppercase tracking-wider flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-[#FF5A36]" />
+                <span>Departments</span>
+              </h2>
 
               <div className="space-y-3">
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-[#0B3D3B]/30 transition-all space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-xs text-[#0B3D3B]">Wholesale & Global Distribution</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">B2B Sales</span>
-                  </div>
-                  <p className="text-xs text-slate-600">Bulk distributor orders, minimum order quantities (MOQs), and regional distribution agreements.</p>
-                  <div className="flex items-center gap-4 text-xs font-mono pt-1">
-                    <a href={`mailto:${settings.salesEmail || settings.contactEmail}`} className="text-[#0B3D3B] hover:text-[#FF5A36] font-semibold transition-colors flex items-center gap-1">
-                      <Mail className="w-3.5 h-3.5" />
-                      <span>{settings.salesEmail || settings.contactEmail}</span>
-                    </a>
-                  </div>
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                  <span className="font-bold text-xs text-[#0B3D3B] block">Wholesale &amp; Distribution</span>
+                  <p className="text-xs text-slate-600">Bulk distributor orders, minimum order quantities, and export shipments.</p>
+                  <a
+                    href={`mailto:${settings.salesEmail || settings.contactEmail}`}
+                    className="text-xs font-mono text-[#0B3D3B] hover:text-[#FF5A36] font-semibold transition-colors inline-flex items-center gap-1.5 pt-1"
+                  >
+                    <Mail className="w-3.5 h-3.5" />
+                    <span>{settings.salesEmail || settings.contactEmail}</span>
+                  </a>
                 </div>
 
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-[#0B3D3B]/30 transition-all space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-xs text-[#0B3D3B]">Custom OEM/ODM &amp; Private Label</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold">OEM Desk</span>
-                  </div>
-                  <p className="text-xs text-slate-600">Custom brand logos, embroidery, printing, blister packing, header cards, and hangtags to your specifications.</p>
-                  <div className="flex items-center gap-4 text-xs font-mono pt-1">
-                    <a href={`mailto:${settings.contactEmail}`} className="text-[#0B3D3B] hover:text-[#FF5A36] font-semibold transition-colors flex items-center gap-1">
-                      <Mail className="w-3.5 h-3.5" />
-                      <span>{settings.contactEmail}</span>
-                    </a>
-                  </div>
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                  <span className="font-bold text-xs text-[#0B3D3B] block">Custom OEM &amp; Private Label</span>
+                  <p className="text-xs text-slate-600">Custom brand logos, embroidery, printing, blister packing, header cards, and hangtags.</p>
+                  <a
+                    href={`mailto:${settings.contactEmail}`}
+                    className="text-xs font-mono text-[#0B3D3B] hover:text-[#FF5A36] font-semibold transition-colors inline-flex items-center gap-1.5 pt-1"
+                  >
+                    <Mail className="w-3.5 h-3.5" />
+                    <span>{settings.contactEmail}</span>
+                  </a>
                 </div>
 
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-[#0B3D3B]/30 transition-all space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-xs text-[#0B3D3B]">Material Swatches &amp; Physical Samples</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">Sample Desk</span>
-                  </div>
-                  <p className="text-xs text-slate-600">Material samples and prototype products dispatched for buyer evaluation and sizing approval.</p>
-                  <div className="flex items-center gap-4 text-xs font-mono pt-1">
-                    <a href={`tel:${settings.contactPhone.replace(/\s+/g, '')}`} className="text-[#0B3D3B] hover:text-[#FF5A36] font-semibold transition-colors flex items-center gap-1">
-                      <Phone className="w-3.5 h-3.5" />
-                      <span>{settings.contactPhone}</span>
-                    </a>
-                  </div>
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                  <span className="font-bold text-xs text-[#0B3D3B] block">Samples &amp; Material Swatches</span>
+                  <p className="text-xs text-slate-600">Material swatches and sample products dispatched for buyer evaluation and sizing approval.</p>
+                  <a
+                    href={`tel:${settings.contactPhone.replace(/\s+/g, '')}`}
+                    className="text-xs font-mono text-[#0B3D3B] hover:text-[#FF5A36] font-semibold transition-colors inline-flex items-center gap-1.5 pt-1"
+                  >
+                    <Phone className="w-3.5 h-3.5" />
+                    <span>{settings.contactPhone}</span>
+                  </a>
                 </div>
 
-                <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 hover:border-amber-400/80 transition-all space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-xs text-[#0B3D3B]">Company Personal Mail</span>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-200/80 text-amber-900 font-bold">Executive Office</span>
-                  </div>
-                  <p className="text-xs text-slate-600">Confidential business communications, official corporate correspondence, executive partnerships, and direct management inquiries.</p>
-                  <div className="flex items-center gap-4 text-xs font-mono pt-1">
-                    <a href={`mailto:${settings.companyPersonalEmail || 'safetylineindustriesofficial@gmail.com'}`} className="text-[#0B3D3B] hover:text-[#FF5A36] font-semibold transition-colors flex items-center gap-1.5 break-all">
-                      <Mail className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                      <span>{settings.companyPersonalEmail || 'safetylineindustriesofficial@gmail.com'}</span>
-                    </a>
-                  </div>
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+                  <span className="font-bold text-xs text-[#0B3D3B] block">Management &amp; Partnerships</span>
+                  <p className="text-xs text-slate-600">Direct management correspondence and long-term partnership inquiries.</p>
+                  <a
+                    href={`mailto:${settings.companyPersonalEmail || 'safetylineindustriesofficial@gmail.com'}`}
+                    className="text-xs font-mono text-[#0B3D3B] hover:text-[#FF5A36] font-semibold transition-colors inline-flex items-center gap-1.5 pt-1 break-all"
+                  >
+                    <Mail className="w-3.5 h-3.5 shrink-0" />
+                    <span>{settings.companyPersonalEmail || 'safetylineindustriesofficial@gmail.com'}</span>
+                  </a>
                 </div>
               </div>
             </div>
 
-            {/* Factory Location & Showroom Map Card */}
+            {/* Factory Location Map */}
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs flex flex-col space-y-3.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2">
                   <MapPin className="w-4 h-4 text-[#FF5A36]" />
                   <div>
                     <span className="block text-xs font-mono text-[#0B3D3B] font-bold uppercase tracking-wider">
-                      Factory Location & Showroom
+                      Factory Location
                     </span>
-                    <span className="block text-[10px] font-mono text-slate-500">
-                      Safetylineindustriesofficial • Sialkot, Pakistan
+                    <span className="block text-[11px] font-mono text-slate-500">
+                      Sialkot, Punjab, Pakistan
                     </span>
                   </div>
                 </div>
@@ -423,9 +404,9 @@ export default function ContactUs({ settings }: ContactUsProps) {
                   </a>
                 )}
               </div>
-              <div className="w-full h-80 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shadow-inner">
+              <div className="w-full h-80 rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
                 <iframe
-                  title="Safety Line Headquarters Map Location"
+                  title="Safety Line Factory Location"
                   src={settings.googleMapEmbedUrl}
                   width="100%"
                   height="100%"
@@ -436,9 +417,7 @@ export default function ContactUs({ settings }: ContactUsProps) {
                 />
               </div>
             </div>
-
           </div>
-
         </div>
       </div>
 
@@ -447,10 +426,10 @@ export default function ContactUs({ settings }: ContactUsProps) {
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-slate-500">
           <div className="flex items-center space-x-2">
             <ShieldCheck className="w-4 h-4 text-[#FF5A36]" />
-            <span>Safety Line • Sialkot, Pakistan</span>
+            <span>Safety Line · Sialkot, Pakistan</span>
           </div>
-          <div className="flex items-center space-x-4 uppercase font-bold">
-            <Link to="/" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Portal</Link>
+          <div className="flex items-center space-x-5 uppercase font-bold">
+            <Link to="/" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Home</Link>
             <Link to="/gearwear" className="hover:text-[#FF5A36] transition-colors cursor-pointer">Gearwear</Link>
             <Link to="/accessories" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Accessories</Link>
             <Link to="/blog" className="hover:text-[#FF5A36] transition-colors cursor-pointer">Guides</Link>
@@ -459,13 +438,11 @@ export default function ContactUs({ settings }: ContactUsProps) {
         </div>
       </footer>
 
-      {/* Interactive Multi-Stage Animated Spec & OEM Loading Form Modal */}
       <InquiryLoadingModal
         isOpen={isInquiryModalOpen}
         onClose={() => setIsInquiryModalOpen(false)}
         settings={settings}
       />
-
     </div>
   );
 }

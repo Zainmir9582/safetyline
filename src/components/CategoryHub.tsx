@@ -1,24 +1,21 @@
-import React, { useState, useMemo, useEffect } from 'react';
-import { 
-  Cpu, ShieldCheck, Activity, Layers, Award, FileCheck2, 
-  Sparkles, ChevronRight, ArrowUpRight, Menu, X,
-  Instagram, ExternalLink, MapPin, PhoneCall, Mail
+import React, { useState, useMemo } from 'react';
+import {
+  ShieldCheck, Activity, Layers, Award, FileCheck2,
+  ChevronRight, ArrowUpRight, Menu, X,
+  Instagram, ExternalLink, MapPin, PhoneCall, Mail, Scissors
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Link, useRoute } from '../lib/router';
+import { motion } from 'motion/react';
+import { Link } from '../lib/router';
 import { Product, Settings } from '../types';
 import { certifications } from '../data';
 import { CANONICAL_ORIGIN, getBreadcrumbSchema, getOrganizationSchema } from '../lib/seoSchemas';
 import SEO from './SEO';
-import ListingModal from './ListingModal';
-import ProductCard from './ProductCard';
 import SmoothImage from './SmoothImage';
 import brandLogo from '../assets/images/safetyline_landing.png';
 import gearwearHeroBg from '../assets/images/blank_tactical_glove_1792247540904.jpg';
 import hosieryHeroImg from '../assets/images/blank_tech_jacket_1792247565413.jpg';
 import GearwearWindowsSection from './GearwearWindowsSection';
 import AccessoriesWindowsSection from './AccessoriesWindowsSection';
-import { RotatingText } from './TransitionText';
 
 interface CategoryHubProps {
   categorySlug: 'gearwear' | 'accessories' | 'hosiery';
@@ -29,135 +26,30 @@ interface CategoryHubProps {
   onDeleteProduct?: (productId: string) => void;
 }
 
-export default function CategoryHub({ 
-  categorySlug, 
-  products, 
-  settings,
-  onUpdateProduct,
-  onAddProduct,
-  onDeleteProduct
+export default function CategoryHub({
+  categorySlug,
+  products,
+  settings
 }: CategoryHubProps) {
   const isGearwear = categorySlug === 'gearwear';
-  const { searchParams, setQuery } = useRoute();
-
-  // Mobile menu state
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  // Listing Window Modal state
-  const [isListingModalOpen, setIsListingModalOpen] = useState(false);
-  const [productToEdit, setProductToEdit] = useState<Product | null>(null);
-  const [selectedWindowForModal, setSelectedWindowForModal] = useState<string>('tactical-gloves');
+  const windowsSectionId = isGearwear ? 'gearwear-windows-section' : 'accessories-windows-section';
 
-  const openNewListingModal = () => {
-    setProductToEdit(null);
-    setIsListingModalOpen(true);
-  };
-
-  const handleSaveListing = (savedProd: Product) => {
-    if (productToEdit) {
-      if (onUpdateProduct) onUpdateProduct(savedProd);
-    } else {
-      if (onAddProduct) onAddProduct(savedProd);
-    }
-  };
-
-  // Search and filter state for product items initialized from URL params
-  const [searchQuery, setSearchQuery] = useState(() => searchParams.get('q') || '');
-  const [selectedSubcat, setSelectedSubcat] = useState<string>(() => searchParams.get('subcat') || 'All');
-  const [selectedSize, setSelectedSize] = useState<string>(() => searchParams.get('size') || 'All');
-
-  // Synchronize state changes to URL query parameters for deep linking
-  const handleSubcatChange = (subcat: string) => {
-    setSelectedSubcat(subcat);
-    setQuery({ subcat: subcat === 'All' ? null : subcat });
-  };
-
-  const handleSearchChange = (query: string) => {
-    setSearchQuery(query);
-    setQuery({ q: query.trim() === '' ? null : query.trim() });
-  };
-
-  const handleSizeChange = (size: string) => {
-    setSelectedSize(size);
-    setQuery({ size: size === 'All' ? null : size });
-  };
-
-  // Filter products by category
-  const categoryProducts = useMemo(() => {
-    return products.filter(p => {
-      const isMatch = isGearwear 
-        ? p.categoryId === 'cat-gearwear' 
-        : (p.categoryId === 'cat-hosiery' || p.categoryId === 'cat-accessories');
-      return isMatch && p.status === 'Active';
-    });
-  }, [products, isGearwear]);
-
-  // Extract available subcategories and sizes
-  const subcategories = useMemo(() => {
-    if (isGearwear) {
-      return ['All', 'Jackets & Outerwear', 'Tops & Compression', 'Tanks & Stringers', 'Bottoms & Shorts'];
-    } else {
-      return ['All', 'Tops & Compression', 'Tanks & Performance', 'Layering & Outerwear'];
-    }
-  }, [isGearwear]);
-
-  const allSizes = useMemo(() => {
-    const sizeSet = new Set<string>();
-    categoryProducts.forEach(p => {
-      p.sizes?.forEach(s => sizeSet.add(s));
-    });
-    return ['All', ...Array.from(sizeSet)];
-  }, [categoryProducts]);
-
-  // Filtered products list
-  const filteredProducts = useMemo(() => {
-    return categoryProducts.filter(p => {
-      // Query filter
-      const q = searchQuery.toLowerCase().trim();
-      const matchQuery = q === '' || 
-        p.name.toLowerCase().includes(q) ||
-        p.shortDescription.toLowerCase().includes(q) ||
-        p.material.toLowerCase().includes(q) ||
-        p.productCode.toLowerCase().includes(q);
-
-      // Subcategory heuristic
-      let matchSubcat = true;
-      if (selectedSubcat !== 'All') {
-        const nameDesc = (p.name + ' ' + p.shortDescription + ' ' + p.material).toLowerCase();
-        if (isGearwear) {
-          if (selectedSubcat === 'Jackets & Outerwear') matchSubcat = nameDesc.includes('jacket') || nameDesc.includes('puffer') || nameDesc.includes('parka') || nameDesc.includes('storm') || nameDesc.includes('shell') || nameDesc.includes('pullover');
-          if (selectedSubcat === 'Tops & Compression') matchSubcat = nameDesc.includes('tee') || nameDesc.includes('crew') || nameDesc.includes('pullover') || nameDesc.includes('compression') || nameDesc.includes('aero') || nameDesc.includes('top') || nameDesc.includes('activewear') || nameDesc.includes('sportswear') || nameDesc.includes('apparel') || nameDesc.includes('training') || nameDesc.includes('wear');
-          if (selectedSubcat === 'Tanks & Stringers') matchSubcat = nameDesc.includes('tank') || nameDesc.includes('stringer') || nameDesc.includes('sleeveless') || nameDesc.includes('bra');
-          if (selectedSubcat === 'Bottoms & Shorts') matchSubcat = nameDesc.includes('short') || nameDesc.includes('legging') || nameDesc.includes('tights') || nameDesc.includes('set');
-        } else {
-          if (selectedSubcat === 'Tops & Compression') matchSubcat = nameDesc.includes('shirt') || nameDesc.includes('compression') || nameDesc.includes('layer') || nameDesc.includes('top') || nameDesc.includes('knit');
-          if (selectedSubcat === 'Tanks & Performance') matchSubcat = nameDesc.includes('tank') || nameDesc.includes('sleeveless') || nameDesc.includes('racerback') || nameDesc.includes('set');
-          if (selectedSubcat === 'Layering & Outerwear') matchSubcat = nameDesc.includes('zip') || nameDesc.includes('layer') || nameDesc.includes('jacket') || nameDesc.includes('thermal');
-        }
-      }
-
-      // Size filter
-      const matchSize = selectedSize === 'All' || (p.sizes && p.sizes.includes(selectedSize));
-
-      return matchQuery && matchSubcat && matchSize;
-    });
-  }, [categoryProducts, searchQuery, selectedSubcat, selectedSize, isGearwear]);
-
-  // Category-specific features
   const categoryFeatures = useMemo(() => {
     if (isGearwear) {
       return [
         {
-          icon: <Cpu className="w-6 h-6 text-[#FF5A36]" />,
-          title: 'State-of-the-Art Press Cutting',
-          tag: 'Precision Fit',
+          icon: <Scissors className="w-6 h-6 text-[#FF5A36]" />,
+          title: 'Press-Cut Pattern Accuracy',
+          tag: 'Consistent Fit',
           description: 'Die-cut leather and synthetic panels deliver consistent ergonomic sizing across golf, tactical, racing, and cycling gloves.'
         },
         {
           icon: <ShieldCheck className="w-6 h-6 text-[#FF5A36]" />,
           title: 'Reinforced Double Stitching',
           tag: 'Heavy-Duty Seams',
-          description: '70 stitching machines operated by experienced leathercraft specialists reinforce high-wear palm and knuckle stress points.'
+          description: '70 stitching machines operated by experienced leatherworkers reinforce high-wear palm and knuckle stress points.'
         },
         {
           icon: <Activity className="w-6 h-6 text-[#FF5A36]" />,
@@ -172,41 +64,40 @@ export default function CategoryHub({
           description: 'Full customization with buyer brand names, logos, embroidery, printing, blister packing, header cards, and hangtags.'
         }
       ];
-    } else {
-      return [
-        {
-          icon: <Layers className="w-6 h-6 text-[#FF5A36]" />,
-          title: 'Performance Active Knits',
-          tag: 'GymWear & Tees',
-          description: 'Combed cotton, stretch microfiber, and breathable performance blends cut and stitched for comfortable movement and shape retention.'
-        },
-        {
-          icon: <Award className="w-6 h-6 text-[#FF5A36]" />,
-          title: 'Brushed Thermal Fleece',
-          tag: 'Hoodies & Winter Sets',
-          description: 'Pre-shrunk cotton-poly fleece and twin-needle coverseam construction engineered for durable warmth and repeated washing.'
-        },
-        {
-          icon: <Activity className="w-6 h-6 text-[#FF5A36]" />,
-          title: 'Weather-Resistant Shells',
-          tag: 'Jackets & Tracksuits',
-          description: 'Lightweight ripstop windbreakers and dual-season summer/winter tracksuits built with dependable zippers and clean seam finishing.'
-        },
-        {
-          icon: <ShieldCheck className="w-6 h-6 text-[#FF5A36]" />,
-          title: 'Private Label Customization',
-          tag: 'OEM Ready',
-          description: 'Custom screen printing, embroidery, woven labels, hangtags, and polybag or retail packaging manufactured to your brand requirements.'
-        }
-      ];
     }
+    return [
+      {
+        icon: <Layers className="w-6 h-6 text-[#FF5A36]" />,
+        title: 'Performance Active Knits',
+        tag: 'GymWear & Tees',
+        description: 'Combed cotton, stretch microfiber, and breathable performance blends cut and stitched for comfortable movement and shape retention.'
+      },
+      {
+        icon: <Award className="w-6 h-6 text-[#FF5A36]" />,
+        title: 'Brushed Thermal Fleece',
+        tag: 'Hoodies & Winter Sets',
+        description: 'Pre-shrunk cotton-poly fleece and twin-needle coverseam construction built for dependable warmth and repeated washing.'
+      },
+      {
+        icon: <Activity className="w-6 h-6 text-[#FF5A36]" />,
+        title: 'Weather-Resistant Shells',
+        tag: 'Jackets & Tracksuits',
+        description: 'Lightweight ripstop windbreakers and summer or winter tracksuits built with dependable zippers and clean seam finishing.'
+      },
+      {
+        icon: <ShieldCheck className="w-6 h-6 text-[#FF5A36]" />,
+        title: 'Private Label Customization',
+        tag: 'OEM Ready',
+        description: 'Custom screen printing, embroidery, woven labels, hangtags, and retail packaging manufactured to your brand requirements.'
+      }
+    ];
   }, [isGearwear]);
 
   const navScroll = (id: string) => {
     setMobileMenuOpen(false);
     const el = document.getElementById(id);
     if (el) {
-      const yOffset = -90;
+      const yOffset = -84;
       const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
@@ -250,90 +141,68 @@ export default function CategoryHub({
         schema={hubSchemas}
       />
 
-      {/* =========================================================================
-          STICKY TOP NAVBAR (Category-Specific, Strict Separation)
-         ========================================================================= */}
-      <nav 
+      {/* Sticky Top Navbar */}
+      <nav
         id={`${categorySlug}-navbar`}
-        className="fixed top-0 left-0 right-0 z-50 bg-[#0B3D3B] text-white py-3.5 px-4 sm:px-8 border-b border-white/10 shadow-lg shadow-[#0B3D3B]/20"
+        className="fixed top-0 left-0 right-0 z-50 bg-[#0B3D3B] text-white py-3.5 px-4 sm:px-8 border-b border-white/10 shadow-md"
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          
-          {/* Logo & Category Identification Badge */}
-          <Link to="/" className="flex items-center space-x-3 cursor-pointer group">
+          <Link to="/" className="flex items-center space-x-3 cursor-pointer group shrink-0">
             <img
               src={brandLogo}
               alt="Safety Line Logo"
-              className="h-9 w-auto object-contain filter drop-shadow-sm transition-transform group-hover:scale-105"
+              className="h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
             />
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-display font-black text-sm uppercase tracking-wider block leading-none">
-                  <span className="text-[#EA2227]">SAFETY</span> <span className="text-white">LINE</span>
-                </span>
-                <span className="text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded bg-white/15 text-white tracking-wider">
-                  {isGearwear ? 'GEARWEAR' : 'ACCESSORIES'}
-                </span>
-              </div>
-              <span className="block text-[9px] text-[#D9F0EC]/80 font-mono tracking-[0.16em] uppercase font-semibold mt-1">
-                {isGearwear ? 'Athletic Performance Division' : 'Technical Accessories Division'}
-              </span>
-            </div>
+            <span className="font-display font-black text-sm uppercase tracking-wider leading-none whitespace-nowrap">
+              <span className="text-[#EA2227]">SAFETY</span> <span className="text-white">LINE</span>
+            </span>
           </Link>
 
-          {/* Desktop Navigation Links (Strictly for this category) */}
           <div className="hidden lg:flex items-center space-x-6 text-xs font-semibold uppercase tracking-wider">
-            <button 
-              onClick={() => navScroll('items-section')}
+            <Link to="/" className="text-white/80 hover:text-white transition-colors py-1">
+              Home
+            </Link>
+            <button
+              onClick={() => navScroll(windowsSectionId)}
               className="text-white/80 hover:text-white transition-colors cursor-pointer py-1"
             >
-              Collection ({categoryProducts.length})
+              Categories
             </button>
-            <button 
+            <button
               onClick={() => navScroll('features-section')}
               className="text-white/80 hover:text-white transition-colors cursor-pointer py-1"
             >
-              Standards
+              Quality
             </button>
-            <Link 
-              to="/about"
-              className="text-[#D9F0EC] hover:text-white transition-colors cursor-pointer py-1 font-bold"
+            <Link
+              to={isGearwear ? '/accessories' : '/gearwear'}
+              className="text-white/80 hover:text-white transition-colors py-1"
             >
+              {isGearwear ? 'Accessories' : 'Gearwear'}
+            </Link>
+            <Link to="/about" className="text-white/80 hover:text-white transition-colors py-1">
               About Us
             </Link>
-            <Link 
-              to="/contact"
-              className="text-white/80 hover:text-[#FF5A36] transition-colors cursor-pointer py-1 font-bold"
-            >
-              Contact Us
+            <Link to="/blog" className="text-white/80 hover:text-white transition-colors py-1">
+              Guides
             </Link>
           </div>
 
-          {/* Right Action: Return to Main Portal button & Contact Us CTA */}
-          <div className="hidden sm:flex items-center space-x-3">
-            <Link
-              to="/"
-              className="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer inline-flex items-center gap-1.5"
-              title="Return to Division Selector"
-            >
-              <span>← Portal</span>
-            </Link>
-
+          <div className="hidden sm:flex items-center">
             <Link
               to="/contact"
-              className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-all shadow-md cursor-pointer inline-flex items-center gap-1.5 ${
-                isGearwear 
-                  ? 'bg-[#FF5A36] hover:bg-[#e44e2b] text-white shadow-[#FF5A36]/30' 
+              className={`px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
+                isGearwear
+                  ? 'bg-[#FF5A36] hover:bg-[#e44e2b] text-white'
                   : 'bg-[#D9F0EC] hover:bg-white text-[#0B3D3B]'
               }`}
             >
-              <span>Inquire</span>
+              <span>Contact Us</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          {/* Mobile Menu Toggle */}
-          <div className="flex lg:hidden items-center space-x-2">
+          <div className="flex lg:hidden items-center">
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="p-2 rounded-lg bg-white/10 text-white hover:bg-white/20 cursor-pointer"
@@ -342,46 +211,55 @@ export default function CategoryHub({
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
-
         </div>
 
-        {/* Mobile Menu Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden mt-3 pt-3 border-t border-white/10 space-y-2 text-xs font-semibold uppercase tracking-wider animate-in slide-in-from-top">
-            <button 
-              onClick={() => navScroll('items-section')}
+          <div className="lg:hidden mt-3 pt-3 border-t border-white/10 space-y-1.5 text-xs font-semibold uppercase tracking-wider">
+            <Link
+              to="/"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block w-full text-left py-2 px-3 rounded hover:bg-white/10 text-white"
+            >
+              Home
+            </Link>
+            <button
+              onClick={() => navScroll(windowsSectionId)}
               className="block w-full text-left py-2 px-3 rounded hover:bg-white/10 text-white cursor-pointer"
             >
-              Collection ({categoryProducts.length} Items)
+              Categories
             </button>
-            <button 
+            <button
               onClick={() => navScroll('features-section')}
               className="block w-full text-left py-2 px-3 rounded hover:bg-white/10 text-white cursor-pointer"
             >
-              Standards & Tech
+              Quality Standards
             </button>
-            <Link 
+            <Link
+              to={isGearwear ? '/accessories' : '/gearwear'}
+              onClick={() => setMobileMenuOpen(false)}
+              className="block w-full text-left py-2 px-3 rounded hover:bg-white/10 text-white"
+            >
+              {isGearwear ? 'Accessories' : 'Gearwear'}
+            </Link>
+            <Link
               to="/about"
-              className="block w-full text-left py-2 px-3 rounded hover:bg-white/10 text-[#D9F0EC] font-bold"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block w-full text-left py-2 px-3 rounded hover:bg-white/10 text-[#D9F0EC]"
             >
-              About Safety Line
+              About Us
             </Link>
-            <Link 
-              to="/contact"
-              className="block w-full text-left py-2 px-3 rounded hover:bg-white/10 text-[#FF5A36] font-bold"
+            <Link
+              to="/blog"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block w-full text-left py-2 px-3 rounded hover:bg-white/10 text-white"
             >
-              Contact Us Desk
+              Buyer Guides
             </Link>
-            <div className="pt-2 border-t border-white/10 flex gap-2">
-              <Link
-                to="/"
-                className="w-1/2 py-2.5 text-center bg-white/10 text-white rounded-lg text-xs font-mono uppercase"
-              >
-                ← Main Portal
-              </Link>
+            <div className="pt-2 border-t border-white/10">
               <Link
                 to="/contact"
-                className={`w-1/2 py-2.5 text-center rounded-lg text-xs font-bold uppercase ${
+                onClick={() => setMobileMenuOpen(false)}
+                className={`block w-full py-2.5 text-center rounded-lg text-xs font-bold uppercase ${
                   isGearwear ? 'bg-[#FF5A36] text-white' : 'bg-[#D9F0EC] text-[#0B3D3B]'
                 }`}
               >
@@ -392,116 +270,68 @@ export default function CategoryHub({
         )}
       </nav>
 
-      {/* =========================================================================
-          HERO SECTION (Category Specific)
-         ========================================================================= */}
-      <section 
+      {/* Hero Section */}
+      <section
         id="hero-section"
-        className="relative pt-24 sm:pt-28 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-[#0B3D3B] text-white overflow-hidden"
+        className="relative pt-24 sm:pt-28 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-8 bg-[#0B3D3B] text-white overflow-hidden"
       >
-        <div className="absolute inset-0 athletic-grid-pattern-dark opacity-35 pointer-events-none" />
-        <div className={`absolute top-1/4 -right-20 w-[500px] h-[500px] rounded-full blur-[140px] pointer-events-none ${
-          isGearwear ? 'bg-[#FF5A36]/15' : 'bg-[#D9F0EC]/15'
-        }`} />
+        <div className="absolute inset-0 athletic-grid-pattern-dark opacity-25 pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Column: Heading & CTAs */}
-          <div className="lg:col-span-7 space-y-6">
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#D9F0EC]/15 text-[#D9F0EC] text-xs font-mono font-bold tracking-wider uppercase border border-[#D9F0EC]/20"
-            >
-              <Sparkles className={`w-3.5 h-3.5 ${isGearwear ? 'text-[#FF5A36]' : 'text-[#D9F0EC]'}`} />
-              <span>{isGearwear ? 'Division: Athletic Gearwear' : 'Division: Technical Accessories'}</span>
-            </motion.div>
+        <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-5">
+            <p className="text-xs font-mono font-bold tracking-[0.18em] uppercase text-[#D9F0EC]">
+              {isGearwear ? 'Safety Line · Gearwear' : 'Safety Line · Accessories'}
+            </p>
 
             <motion.h1
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
+              transition={{ duration: 0.4 }}
               className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.08]"
             >
               {isGearwear ? (
                 <>
-                  High-Performance <span className="text-[#FF5A36]">Gearwear</span> & Tactical Handwear
+                  Protective Gloves &amp; <span className="text-[#FF5A36]">Gearwear</span>
                 </>
               ) : (
                 <>
-                  Precision Engineered <span className="text-[#D9F0EC]">Technical Accessories</span> & Performance Wear
+                  Athletic Apparel &amp; <span className="text-[#D9F0EC]">Accessories</span>
                 </>
               )}
             </motion.h1>
 
-            {/* Eye-catching Dynamic Transition Tagline */}
-            <div className="flex items-center gap-2.5 text-xs sm:text-sm font-mono text-[#D9F0EC] bg-white/10 px-4 py-2 rounded-xl backdrop-blur-md border border-white/15 w-fit">
-              <Sparkles className="w-4 h-4 text-[#FF5A36] shrink-0" />
-              <RotatingText
-                phrases={isGearwear ? [
-                  'Cabretta Golf & Kevlar® Police Handwear Series',
-                  'Mechanics TPR Knuckle Protection Lines',
-                  'Motorcars & Road Cycling Technical Apparel',
-                  'Direct Sialkot Industrial OEM Production'
-                ] : [
-                  'High-Gauge Activewear & Moisture-Wick Knits',
-                  'All-Weather Technical Shell Jackets',
-                  'Thermal Fleece Warm-Up Hoodies',
-                  'Dual-Season Summer & Winter Tracksuit Sets'
-                ]}
-                interval={3500}
-                className="font-bold text-white"
-              />
-            </div>
+            <p className="text-slate-200 font-normal text-base sm:text-lg leading-relaxed max-w-2xl">
+              {isGearwear
+                ? 'Manufactured in Sialkot with press-cut leatherwork and reinforced stitching across golf, fishing, work, mechanics, tactical, motorsport, cycling, and weightlifting categories.'
+                : 'Manufactured in Sialkot for international brands and athletic clubs, covering gymwear, fitness apparel, combed cotton t-shirts, weather-resistant jackets, fleece hoodies, and summer or winter tracksuits.'}
+            </p>
 
-            <motion.p
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-slate-300 font-normal text-base sm:text-lg leading-relaxed max-w-2xl"
-            >
-              {isGearwear 
-                ? "Manufactured in Sialkot with experienced leathercraft and precision press-cutting across tactical, motorsport, golf, work, cycling, and weightlifting lines."
-                : "Manufactured in Sialkot for international brands and athletic clubs, covering high-stretch gymwear, combed cotton tees, windbreakers, brushed fleece hoodies, and summer/winter tracksuits."
-              }
-            </motion.p>
-
-            {/* Quick Action CTAs */}
-            <motion.div 
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="flex flex-wrap gap-4 pt-2"
-            >
+            <div className="flex flex-wrap gap-3 pt-2">
               <button
-                onClick={() => navScroll('items-section')}
-                className={`btn-glow-shine px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm tracking-wider uppercase inline-flex items-center space-x-2 transition-all shadow-lg active:scale-95 cursor-pointer ${
-                  isGearwear 
-                    ? 'bg-[#FF5A36] hover:bg-[#e44e2b] text-white shadow-[#FF5A36]/30 border border-[#FF7A59]/40' 
-                    : 'bg-[#D9F0EC] hover:bg-white text-[#0B3D3B] shadow-[#D9F0EC]/20 border border-white/40'
+                onClick={() => navScroll(windowsSectionId)}
+                className={`px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm tracking-wider uppercase inline-flex items-center space-x-2 transition-colors cursor-pointer ${
+                  isGearwear
+                    ? 'bg-[#FF5A36] hover:bg-[#e44e2b] text-white'
+                    : 'bg-[#D9F0EC] hover:bg-white text-[#0B3D3B]'
                 }`}
               >
-                <span>Browse {isGearwear ? 'Gearwear' : 'Accessories'} Items</span>
+                <span>Browse Categories</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
 
               <Link
                 to="/contact"
-                className="btn-glow-shine px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm tracking-wider uppercase inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all active:scale-95 cursor-pointer"
+                className="px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm tracking-wider uppercase inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-colors cursor-pointer"
               >
-                <span>Contact &amp; Wholesale Desk</span>
+                <span>Request Quote</span>
                 <ArrowUpRight className="w-4 h-4 text-[#D9F0EC]" />
               </Link>
-            </motion.div>
+            </div>
 
-            {/* Micro Highlights Strip */}
             <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl">
               <div>
-                <span className="block font-display font-black text-2xl text-white">
-                  Since 2008
-                </span>
-                <span className="text-[10px] font-mono text-[#D9F0EC] uppercase">
-                  Family-Owned Export
-                </span>
+                <span className="block font-display font-black text-2xl text-white">Since 2008</span>
+                <span className="text-[10px] font-mono text-[#D9F0EC] uppercase">Family-Owned Export</span>
               </div>
               <div>
                 <span className="block font-display font-black text-2xl text-white">90+</span>
@@ -509,25 +339,21 @@ export default function CategoryHub({
               </div>
               <div>
                 <span className="block font-display font-black text-2xl text-white">OEM Ready</span>
-                <span className="text-[10px] font-mono text-[#D9F0EC] uppercase">Custom Private Label</span>
+                <span className="text-[10px] font-mono text-[#D9F0EC] uppercase">Private Label</span>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Hero Visual Frame */}
           <div className="lg:col-span-5">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6 }}
-              className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20 bg-slate-900"
+              transition={{ duration: 0.45 }}
+              className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-4 border-white/15 bg-slate-900"
             >
               <SmoothImage
-                src={isGearwear 
-                  ? gearwearHeroBg
-                  : hosieryHeroImg
-                }
-                alt={isGearwear ? "Athletic Gearwear" : "Technical Accessories Collection"}
+                src={isGearwear ? gearwearHeroBg : hosieryHeroImg}
+                alt={isGearwear ? 'Safety Line Gearwear Collection' : 'Safety Line Accessories Collection'}
                 priority={true}
                 containerClassName="w-full h-full"
                 className="w-full h-full object-cover"
@@ -537,57 +363,40 @@ export default function CategoryHub({
         </div>
       </section>
 
-      {/* =========================================================================
-          GEARWEAR PRODUCTION WINDOWS SECTION
-         ========================================================================= */}
-      {isGearwear && (
-        <GearwearWindowsSection 
-          products={products}
-        />
+      {/* Product Categories Grid */}
+      {isGearwear ? (
+        <GearwearWindowsSection products={products} />
+      ) : (
+        <AccessoriesWindowsSection products={products} />
       )}
 
-      {/* =========================================================================
-          ACCESSORIES PRODUCTION WINDOWS SECTION
-         ========================================================================= */}
-      {!isGearwear && (
-        <AccessoriesWindowsSection 
-          products={products}
-        />
-      )}
-
-      {/* =========================================================================
-          TECHNICAL FEATURES & QUALITY STANDARDS SECTION
-         ========================================================================= */}
+      {/* Manufacturing Standards Section */}
       <section id="features-section" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-[#D9F0EC] text-[#0B3D3B] text-xs font-mono font-bold uppercase tracking-wider">
-            <span>Technical Pillars</span>
-          </div>
+          <p className="text-xs font-mono font-bold uppercase tracking-widest text-[#FF5A36]">
+            Manufacturing Quality
+          </p>
           <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B3D3B] tracking-tight">
-            {isGearwear ? 'Built For Field, Track & Workshop' : 'Apparel Built For Training & Travel'}
+            {isGearwear ? 'Built for Field, Track & Workshop' : 'Apparel Built for Training & Everyday Wear'}
           </h2>
-          <p className="text-slate-600 font-normal text-sm">
-            {isGearwear 
-              ? "Every pattern cut, leather grade, and reinforced stitch line is produced for reliable grip, protection, and long service life."
-              : "Every fabric weight, seam finish, and custom trim is manufactured for comfort, durability, and consistent private-label sizing."
-            }
+          <p className="text-slate-600 text-sm">
+            {isGearwear
+              ? 'Every pattern cut, leather grade, and reinforced stitch line is produced for reliable grip, protection, and long service life.'
+              : 'Every fabric weight, seam finish, and custom trim is manufactured for comfort, durability, and consistent private-label sizing.'}
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {categoryFeatures.map((f, idx) => (
-            <div key={idx} className="bg-white p-7 rounded-2xl border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+            <div key={idx} className="bg-white p-6 rounded-2xl border border-slate-200 space-y-3 flex flex-col justify-between">
               <div className="space-y-2.5">
                 <div className="bg-[#D9F0EC] p-3 rounded-xl inline-block">
                   {f.icon}
                 </div>
-                <span className="text-[10px] font-mono uppercase font-bold text-[#FF5A36] block">
-                  {f.tag}
-                </span>
                 <h3 className="font-display font-bold text-base text-[#0B3D3B]">
                   {f.title}
                 </h3>
-                <p className="text-slate-600 font-normal text-xs leading-relaxed">
+                <p className="text-slate-600 text-xs leading-relaxed">
                   {f.description}
                 </p>
               </div>
@@ -595,8 +404,7 @@ export default function CategoryHub({
           ))}
         </div>
 
-        {/* Production Standards Banner */}
-        <div className="bg-[#0B3D3B] text-white p-8 sm:p-12 rounded-3xl grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+        <div className="bg-[#0B3D3B] text-white p-8 sm:p-10 rounded-3xl grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
           <div className="space-y-1 md:col-span-1">
             <span className="text-[#D9F0EC] font-mono text-xs font-bold uppercase tracking-wider block">Production Standards</span>
             <h3 className="font-display font-extrabold text-2xl text-white">Sialkot Manufacturing Quality</h3>
@@ -608,100 +416,82 @@ export default function CategoryHub({
                   <FileCheck2 className="w-4 h-4" />
                   <span className="text-xs font-mono font-bold uppercase text-white">{c.name}</span>
                 </div>
-                <p className="text-[11px] text-slate-200 font-normal">{c.description}</p>
+                <p className="text-[11px] text-slate-200">{c.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* =========================================================================
-          CATEGORY-SPECIFIC FOOTER
-         ========================================================================= */}
+      {/* Footer */}
       <footer className="bg-white border-t border-slate-200 py-12 text-slate-600 font-sans text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
-            
-            {/* Col 1: Brand & Division Specific Social */}
             <div className="space-y-4">
-              <div className="flex items-center">
-                <div className="flex items-baseline space-x-1">
-                  <span className="font-serif font-black text-xs uppercase tracking-wider">
-                    <span className="text-[#EA2227]">SAFETY</span> <span className="text-black">LINE</span>
-                  </span>
-                  <span className="text-[9px] font-mono font-bold text-[#FF5A36] uppercase ml-1">
-                    • {isGearwear ? 'GEARWEAR' : 'ACCESSORIES'}
-                  </span>
-                </div>
+              <div className="flex items-baseline space-x-1">
+                <span className="font-serif font-black text-xs uppercase tracking-wider">
+                  <span className="text-[#EA2227]">SAFETY</span> <span className="text-black">LINE</span>
+                </span>
+                <span className="text-[10px] font-mono font-bold text-[#FF5A36] uppercase ml-1">
+                  &middot; {isGearwear ? 'GEARWEAR' : 'ACCESSORIES'}
+                </span>
               </div>
-              <p className="text-[11px] text-slate-500 leading-relaxed font-normal">
-                {isGearwear 
-                  ? "Safety protective gloves, tactical, motorsport, golf, cycling handwear, and weightlifting gear manufactured in Sialkot."
-                  : "Performance gymwear, combed cotton t-shirts, weatherproof jackets, warm-up hoodies, and dual-season tracksuits."
-                }
+              <p className="text-[11px] text-slate-500 leading-relaxed">
+                {isGearwear
+                  ? 'Protective gloves, tactical, motorsport, golf, cycling handwear, fishing apparel, and weightlifting gear manufactured in Sialkot.'
+                  : 'Gymwear, fitness apparel, combed cotton t-shirts, jackets, hoodies, and summer or winter tracksuits manufactured in Sialkot.'}
               </p>
 
-              {/* Division-Specific Instagram Link */}
               <div className="pt-1">
-                <span className="block text-[10px] font-mono text-slate-400 uppercase tracking-wider font-bold mb-1.5">
-                  {isGearwear ? 'Gearwear Instagram' : 'Accessories Instagram'}
-                </span>
                 <a
                   href={isGearwear ? settings.instagramGearwear : settings.instagramHosiery}
                   target="_blank"
                   referrerPolicy="no-referrer"
-                  className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-white font-mono text-[11px] font-bold shadow-xs transition-all ${
-                    isGearwear 
-                      ? 'bg-gradient-to-r from-[#E1306C] to-[#FF5A36] hover:brightness-110'
-                      : 'bg-gradient-to-r from-[#833AB4] to-[#E1306C] hover:brightness-110'
+                  className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-white font-mono text-[11px] font-bold transition-opacity hover:opacity-90 ${
+                    isGearwear
+                      ? 'bg-gradient-to-r from-[#E1306C] to-[#FF5A36]'
+                      : 'bg-gradient-to-r from-[#833AB4] to-[#E1306C]'
                   }`}
                 >
                   <Instagram className="w-3.5 h-3.5 shrink-0" />
                   <span>{isGearwear ? '@safetyline_industries_official' : '@safetylineindustries__official'}</span>
-                  <ExternalLink className="w-3 h-3 opacity-70 ml-0.5" />
+                  <ExternalLink className="w-3 h-3 opacity-70" />
                 </a>
               </div>
             </div>
 
-            {/* Col 2: Category Sections */}
             <div>
               <h4 className="font-display font-bold text-xs text-[#0B3D3B] uppercase tracking-wider mb-3">
-                {isGearwear ? 'Gearwear Sections' : 'Accessories Sections'}
+                {isGearwear ? 'Gearwear' : 'Accessories'}
               </h4>
               <ul className="space-y-2 text-slate-600">
-                <li><button onClick={() => navScroll('items-section')} className="hover:text-[#0B3D3B] cursor-pointer">Browse Catalogue Items</button></li>
-                <li><button onClick={() => navScroll('features-section')} className="hover:text-[#0B3D3B] cursor-pointer">Technical Specifications</button></li>
-                <li><Link to="/about" className="hover:text-[#0B3D3B] cursor-pointer font-medium">Factory Standards &amp; Capabilities</Link></li>
-                <li><Link to="/contact" className="hover:text-[#0B3D3B] cursor-pointer">Request Swatches &amp; Samples</Link></li>
+                <li><button onClick={() => navScroll(windowsSectionId)} className="hover:text-[#0B3D3B] cursor-pointer">Browse Categories</button></li>
+                <li><button onClick={() => navScroll('features-section')} className="hover:text-[#0B3D3B] cursor-pointer">Quality Standards</button></li>
+                <li><Link to="/about" className="hover:text-[#0B3D3B] cursor-pointer">Factory Capabilities</Link></li>
+                <li><Link to="/contact" className="hover:text-[#0B3D3B] cursor-pointer">Request Samples</Link></li>
               </ul>
             </div>
 
-            {/* Col 3: Corporate & Navigation */}
             <div>
               <h4 className="font-display font-bold text-xs text-[#0B3D3B] uppercase tracking-wider mb-3">
-                Corporate &amp; Navigation
+                Company
               </h4>
               <ul className="space-y-2 text-slate-600">
+                <li><Link to="/" className="hover:text-[#0B3D3B] font-semibold">Home</Link></li>
                 <li>
-                  <Link to="/" className="hover:text-[#FF5A36] cursor-pointer font-bold inline-flex items-center gap-1">
-                    <span>← Switch Division / Main Portal</span>
+                  <Link to={isGearwear ? '/accessories' : '/gearwear'} className="hover:text-[#0B3D3B]">
+                    {isGearwear ? 'Accessories Division' : 'Gearwear Division'}
                   </Link>
                 </li>
-                <li>
-                  <Link to={isGearwear ? '/accessories' : '/gearwear'} className="hover:text-[#0B3D3B] cursor-pointer">
-                    {isGearwear ? 'Visit Accessories Division' : 'Visit Gearwear Division'}
-                  </Link>
-                </li>
-                <li><Link to="/blog" className="hover:text-[#0B3D3B] cursor-pointer">Manufacturing &amp; Material Guides</Link></li>
-                <li><Link to="/about" className="hover:text-[#0B3D3B] cursor-pointer">About Safety Line Heritage</Link></li>
-                <li><Link to="/contact" className="hover:text-[#0B3D3B] cursor-pointer">Wholesale &amp; OEM Desk</Link></li>
+                <li><Link to="/blog" className="hover:text-[#0B3D3B]">Buyer Guides</Link></li>
+                <li><Link to="/about" className="hover:text-[#0B3D3B]">About Safety Line</Link></li>
+                <li><Link to="/contact" className="hover:text-[#0B3D3B]">Contact Us</Link></li>
               </ul>
             </div>
 
-            {/* Col 4: Contact & Inquiries */}
             <div className="space-y-3">
               <h4 className="font-display font-bold text-xs text-[#0B3D3B] uppercase tracking-wider mb-3">
-                Direct Contact Desk
+                Contact
               </h4>
               <ul className="space-y-2 text-xs">
                 <li className="flex items-center space-x-2">
@@ -720,10 +510,9 @@ export default function CategoryHub({
                 )}
                 <li className="flex items-center space-x-2">
                   <Mail className="w-3.5 h-3.5 text-amber-600 shrink-0" />
-                  <a 
-                    href={`mailto:${settings.companyPersonalEmail || 'safetylineindustriesofficial@gmail.com'}`} 
+                  <a
+                    href={`mailto:${settings.companyPersonalEmail || 'safetylineindustriesofficial@gmail.com'}`}
                     className="text-slate-700 hover:text-amber-700 font-mono font-medium transition-colors break-all"
-                    title="Company Personal Mail"
                   >
                     {settings.companyPersonalEmail || 'safetylineindustriesofficial@gmail.com'}
                   </a>
@@ -736,36 +525,22 @@ export default function CategoryHub({
                 </li>
                 <li className="flex items-start space-x-2 pt-1 text-[11px] text-slate-500">
                   <MapPin className="w-3.5 h-3.5 text-slate-400 mt-0.5 shrink-0" />
-                  <span>Sialkot Manufacturing Complex, Pakistan</span>
+                  <span>Sialkot, Pakistan</span>
                 </li>
               </ul>
             </div>
-
           </div>
 
           <div className="border-t border-slate-200 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400 font-mono">
-            <span>&copy; {new Date().getFullYear()} <span className="text-[#EA2227] font-bold">SAFETY</span> <span className="text-black font-bold">LINE</span> • {isGearwear ? 'GEARWEAR DIVISION' : 'ACCESSORIES DIVISION'}. ALL RIGHTS RESERVED.</span>
+            <span>&copy; {new Date().getFullYear()} <span className="text-[#EA2227] font-bold">SAFETY</span> <span className="text-black font-bold">LINE</span>. ALL RIGHTS RESERVED.</span>
             <div className="flex items-center gap-2">
-              <Link to="/" className="text-[#FF5A36] hover:underline cursor-pointer font-bold">
-                Main Portal Home
-              </Link>
-              <span>•</span>
+              <Link to="/" className="text-[#0B3D3B] hover:text-[#FF5A36] font-semibold">Home</Link>
+              <span>&middot;</span>
               <span>Sialkot, Pakistan</span>
             </div>
           </div>
         </div>
       </footer>
-
-      {/* Listing Modal for Adding/Editing Product Listings */}
-      <ListingModal
-        isOpen={isListingModalOpen}
-        onClose={() => setIsListingModalOpen(false)}
-        productToEdit={productToEdit}
-        defaultCategory={isGearwear ? 'gearwear' : 'accessories'}
-        defaultSubcategory={selectedWindowForModal}
-        onSave={handleSaveListing}
-        onDelete={onDeleteProduct}
-      />
     </div>
   );
 }

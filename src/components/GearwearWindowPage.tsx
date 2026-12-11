@@ -7,7 +7,6 @@ import {
   ShieldCheck as ShieldCheckIcon,
   CheckCircle2 as CheckCircle2Icon,
   Filter as FilterIcon,
-  Sparkles as SparklesIcon,
   Flame as FlameIcon,
   Zap as ZapIcon,
   Eye as EyeIcon,
@@ -968,9 +967,8 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                 <span className="text-[#EA2227] drop-shadow-[0_0_10px_rgba(234,34,39,0.35)]">SAFETY</span>{' '}
                 <span className="text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.7)]">LINE</span>
               </span>
-              <span className="text-[10px] font-mono tracking-widest text-slate-300 uppercase mt-0.5 flex items-center gap-1.5 font-semibold">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#EA2227] animate-pulse" />
-                <span>Gearwear • {currentWindow.shortTitle}</span>
+              <span className="text-[10px] font-mono tracking-widest text-slate-300 uppercase mt-0.5 font-semibold">
+                Gearwear · {currentWindow.shortTitle}
               </span>
             </div>
           </Link>
@@ -979,7 +977,7 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
           <div className="flex items-center space-x-2 sm:space-x-3">
             <Link
               to="/gearwear"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-mono uppercase tracking-wider transition-all cursor-pointer border border-slate-700 hover:border-slate-500 shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-mono uppercase tracking-wider transition-colors duration-200 cursor-pointer border border-slate-700"
             >
               <ArrowLeftIcon className="w-3.5 h-3.5" />
               <span>All Gearwear</span>
@@ -989,10 +987,9 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                 setInquiryProductTitle(isCarRacing ? 'Car Racing Gloves Series' : `${currentWindow.title} Line`);
                 setIsInquiryModalOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#EA2227] to-[#C91A1E] hover:from-[#f52d32] hover:to-[#EA2227] text-white text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shadow-md shadow-[#EA2227]/30 hover:shadow-[#EA2227]/50 active:scale-95"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#EA2227] hover:bg-[#d0171c] text-white text-xs font-bold uppercase tracking-wider transition-colors duration-200 cursor-pointer"
             >
-              <SparklesIcon className="w-3.5 h-3.5" />
-              <span>Wholesale Inquiry</span>
+              <span>Request Quote</span>
             </button>
           </div>
 
@@ -1002,7 +999,7 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
         <nav aria-label="Gearwear Categories" className="bg-[#05090F] border-t border-slate-800/80 px-4 sm:px-8 py-1.5 overflow-x-auto scrollbar-none">
           <div className="max-w-7xl mx-auto flex items-center gap-1.5 text-xs">
             <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider mr-1 hidden sm:inline">
-              Gearwear Windows:
+              Categories:
             </span>
             {GEARWEAR_WINDOWS.map((win) => {
               const isActive = win.slug === currentWindow.slug;
@@ -1010,14 +1007,13 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                 <Link
                   key={win.id}
                   to={win.routePath}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
+                  className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                     isActive
-                      ? 'bg-[#EA2227] text-white font-bold shadow-sm shadow-[#EA2227]/30'
+                      ? 'bg-[#EA2227] text-white font-bold'
                       : 'text-slate-400 hover:text-white hover:bg-white/10'
                   }`}
                 >
-                  <span>{win.shortTitle}</span>
-                  {isActive && <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />}
+                  {win.shortTitle}
                 </Link>
               );
             })}
@@ -1053,14 +1049,7 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
             </div>
           </div>
 
-          {/* Subtle Safety Line Crest Watermark on the Side Background */}
-          <div className="hidden lg:block absolute left-8 xl:left-12 top-1/2 -translate-y-1/2 w-64 xl:w-72 aspect-square opacity-[0.035] pointer-events-none">
-            <img
-              src={brandLogo}
-              alt=""
-              className="w-full h-full object-contain filter contrast-125"
-            />
-          </div>
+
 
           {/* Studio Ambient Backlight behind Center Glove */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[380px] rounded-full bg-gradient-to-tr from-[#EA2227]/8 via-slate-100 to-cyan-400/8 blur-[100px] pointer-events-none" />
@@ -1158,20 +1147,20 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
               />
             </div>
 
-            {/* Left Chevron Navigation Arrow (Glassmorphism Light Theme) */}
+            {/* Left Chevron Navigation Arrow */}
             <button
               onClick={goToPrevSlide}
-              className="absolute left-2.5 sm:left-6 lg:left-10 z-30 p-2.5 sm:p-3 rounded-xl bg-white/90 hover:bg-[#EA2227] text-slate-700 hover:text-white transition-all duration-300 backdrop-blur-md border border-slate-200/90 hover:border-[#EA2227] shadow-sm hover:shadow-md active:scale-90 cursor-pointer"
-              title="Previous Glove"
+              className="absolute left-2.5 sm:left-6 lg:left-10 z-30 p-2.5 sm:p-3 rounded-xl bg-white/90 hover:bg-[#EA2227] text-slate-700 hover:text-white transition-colors duration-200 backdrop-blur-md border border-slate-200/90 hover:border-[#EA2227] shadow-sm cursor-pointer"
+              title="Previous Model"
             >
               <ChevronLeftIcon className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
             </button>
 
-            {/* Right Chevron Navigation Arrow (Glassmorphism Light Theme) */}
+            {/* Right Chevron Navigation Arrow */}
             <button
               onClick={goToNextSlide}
-              className="absolute right-2.5 sm:right-6 lg:right-10 z-30 p-2.5 sm:p-3 rounded-xl bg-white/90 hover:bg-[#EA2227] text-slate-700 hover:text-white transition-all duration-300 backdrop-blur-md border border-slate-200/90 hover:border-[#EA2227] shadow-sm hover:shadow-md active:scale-90 cursor-pointer"
-              title="Next Glove"
+              className="absolute right-2.5 sm:right-6 lg:right-10 z-30 p-2.5 sm:p-3 rounded-xl bg-white/90 hover:bg-[#EA2227] text-slate-700 hover:text-white transition-colors duration-200 backdrop-blur-md border border-slate-200/90 hover:border-[#EA2227] shadow-sm cursor-pointer"
+              title="Next Model"
             >
               <ChevronRightIcon className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
             </button>
@@ -1236,10 +1225,9 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                       setInquiryProductTitle(`${currentWindow.title} Line`);
                       setIsInquiryModalOpen(true);
                     }}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#EA2227] hover:bg-[#d0171c] text-white text-xs font-mono font-bold uppercase tracking-wider shadow-md shadow-[#EA2227]/30 active:scale-95 transition-all cursor-pointer border border-[#FF5A36]/40"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#EA2227] hover:bg-[#d0171c] text-white text-xs font-mono font-bold uppercase tracking-wider transition-colors duration-200 cursor-pointer"
                   >
-                    <SparklesIcon className="w-3.5 h-3.5" />
-                    <span>Request OEM Quote &amp; Samples</span>
+                    <span>Request Quote &amp; Samples</span>
                   </button>
                 </div>
               </div>
@@ -1473,10 +1461,10 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                           </div>
                         )}
 
-                        {/* Quick View Button on Hover */}
-                        <div className="absolute bottom-3 right-3 bg-slate-900/85 text-white px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold flex items-center gap-1 shadow-md opacity-0 group-hover:opacity-100 transition-opacity">
+                        {/* Quick View Hint on Hover */}
+                        <div className="absolute bottom-3 right-3 bg-slate-900/85 text-white px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold flex items-center gap-1 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                           <EyeIcon className="w-3 h-3 text-[#EA2227]" />
-                          <span>Quick View</span>
+                          <span>View</span>
                         </div>
                       </Link>
 
@@ -1548,10 +1536,9 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                             setInquiryProductTitle(`${product.productCode} - ${product.name}`);
                             setIsInquiryModalOpen(true);
                           }}
-                          className="py-2 px-3 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1 bg-[#EA2227] hover:bg-[#d0171c] text-white shadow-xs transition-colors cursor-pointer"
+                          className="py-2 px-3 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center bg-[#EA2227] hover:bg-[#d0171c] text-white transition-colors duration-200 cursor-pointer"
                         >
-                          <SparklesIcon className="w-3.5 h-3.5" />
-                          <span>Quote</span>
+                          Quote
                         </button>
                       </div>
                     </div>
@@ -1630,20 +1617,11 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                           ) : null}
                         </Link>
 
-                        {/* Livery info */}
+                        {/* Colorways */}
                         {product.colors && product.colors.length > 0 && (
                           <div className="flex items-center gap-1.5 text-xs font-mono text-slate-500">
-                            <span className="font-semibold text-slate-700">Livery:</span>
-                            <div className="flex flex-wrap gap-1">
-                              {product.colors.map(c => (
-                                <span 
-                                  key={c} 
-                                  className="px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-700 border border-slate-200"
-                                >
-                                  {c}
-                                </span>
-                              ))}
-                            </div>
+                            <span className="font-semibold text-slate-700">Colors:</span>
+                            <span className="text-[11px] text-slate-600">{product.colors.join(' · ')}</span>
                           </div>
                         )}
                       </div>
@@ -1683,7 +1661,7 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                               </span>
                             </div>
                             <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-                              <span className="text-[10px] font-mono text-slate-400 uppercase block">Homologation</span>
+                              <span className="text-[10px] font-mono text-slate-400 uppercase block">Standard</span>
                               <span className="font-semibold text-[#EA2227] text-[11px] truncate block">
                                 {isCarProduct 
                                   ? 'FIA 8856-2018 / SFI 3.3/5' 
@@ -1753,10 +1731,9 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                               setInquiryProductTitle(`${product.productCode} - ${product.name}`);
                               setIsInquiryModalOpen(true);
                             }}
-                            className="w-full py-2.5 px-4 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-all bg-[#EA2227] hover:bg-[#d0171c] text-white shadow-xs cursor-pointer"
+                            className="w-full py-2.5 px-4 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center transition-colors duration-200 bg-[#EA2227] hover:bg-[#d0171c] text-white cursor-pointer"
                           >
-                            <SparklesIcon className="w-3.5 h-3.5" />
-                            <span>Request OEM Quote</span>
+                            Request Quote
                           </button>
 
                           <Link
@@ -1767,10 +1744,10 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                                 setInspectGlove(matchingSpec);
                               }
                             }}
-                            className="w-full py-2 px-3 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-all bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer"
+                            className="w-full py-2 px-3 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors duration-200 bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer"
                           >
                             <EyeIcon className="w-3.5 h-3.5" />
-                            <span>Full Data Sheet</span>
+                            <span>View Details</span>
                           </Link>
                         </div>
 
@@ -1932,7 +1909,7 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
 
                   <div className="space-y-3">
                     <span className="text-xs font-mono font-bold text-[#EA2227] uppercase">
-                      Livery / Style: {inspectGlove.livery}
+                      Colorway: {inspectGlove.livery}
                     </span>
                     <h4 className="font-display font-black text-xl text-slate-900 leading-tight">
                       {inspectGlove.name}
@@ -1981,10 +1958,9 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                       setInspectGlove(null);
                       setIsInquiryModalOpen(true);
                     }}
-                    className="flex-1 py-3 px-4 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 bg-[#EA2227] hover:bg-[#d0171c] text-white shadow-md shadow-[#EA2227]/25 cursor-pointer"
+                    className="flex-1 py-3 px-4 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center bg-[#EA2227] hover:bg-[#d0171c] text-white transition-colors duration-200 cursor-pointer"
                   >
-                    <SparklesIcon className="w-4 h-4" />
-                    <span>Request Quotation & OEM Customization</span>
+                    Request Quote
                   </button>
 
                   {(() => {
@@ -1994,9 +1970,9 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                       <Link
                         to={`/product/${targetSlug}`}
                         onClick={() => setInspectGlove(null)}
-                        className="py-3 px-4 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-[#0B3D3B] hover:bg-[#072725] text-white cursor-pointer inline-flex items-center justify-center"
+                        className="py-3 px-4 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-[#0B3D3B] hover:bg-[#072725] text-white transition-colors duration-200 cursor-pointer inline-flex items-center justify-center"
                       >
-                        Full Product Page
+                        Product Page
                       </Link>
                     ) : null;
                   })()}

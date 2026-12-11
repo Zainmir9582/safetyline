@@ -1,34 +1,26 @@
 import React, { useState } from 'react';
-import { 
-  ArrowRight, 
-  Sparkles, 
-  ShieldCheck, 
-  Cpu, 
-  Layers, 
-  Phone, 
-  Mail, 
-  Instagram, 
-  Facebook, 
-  MessageCircle, 
+import {
+  ArrowRight,
+  ShieldCheck,
+  Phone,
+  Mail,
+  Instagram,
+  Facebook,
+  MessageCircle,
   MapPin,
-  ChevronRight,
   Shield,
   Activity,
   Award,
   Globe2,
-  CheckCircle2,
   ExternalLink
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 import { Link } from '../lib/router';
 import { settings } from '../data';
 import SEO from './SEO';
 import { getOrganizationSchema, getWebSiteSchema } from '../lib/seoSchemas';
-import { RotatingText } from './TransitionText';
-import SmoothImage from './SmoothImage';
 import InquiryLoadingModal from './InquiryLoadingModal';
 
-// Visual Assets
 import safetylineLandingLogo from '../assets/images/safetyline_landing.png';
 import factoryBg from '../assets/images/factory.jpeg';
 import tacticalGlovesImg from '../assets/images/blank_tactical_glove_1792247540904.jpg';
@@ -37,46 +29,23 @@ import jacketsCatImg from '../assets/images/blank_tech_jacket_1792247565413.jpg'
 export default function PortalLanding() {
   const [isInquiryModalOpen, setIsInquiryModalOpen] = useState(false);
 
-  const rotatingHeadlines = [
-    'SAFETY PROTECTIVE GLOVES & GARMENTS SINCE 2008',
-    'TACTICAL HAND PROTECTION & MOTORSPORT GLOVES',
-    'PERFORMANCE GYMWEAR, JACKETS & TRACKSUITS',
-    'DIRECT FROM SIALKOT MANUFACTURING COMPLEX',
-    'CUSTOM OEM, PRIVATE LABELING & EMBROIDERY'
-  ];
-
-
   const portalSchemas = [getOrganizationSchema(), getWebSiteSchema()];
 
   return (
     <div id="portal-landing-root" className="min-h-screen bg-[#041615] text-white flex flex-col justify-between font-sans relative selection:bg-[#FF5A36] selection:text-white overflow-x-hidden">
-      
-      {/* Dynamic Ambient Background & Factory Architectural Canvas */}
+      {/* Factory Background with Clean Scrim */}
       <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-        {/* Real Factory Facility with Atmospheric Architectural Scrims */}
         <img
           src={factoryBg}
-          alt="Safety Line Industrial Manufacturing Facility Sialkot"
-          className="w-full h-full object-cover object-[center_25%] scale-100 opacity-60 sm:opacity-65 filter contrast-105 brightness-90 saturate-95 transition-all duration-700"
+          alt="Safety Line Manufacturing Facility in Sialkot"
+          className="w-full h-full object-cover object-[center_25%] opacity-55 filter contrast-105 brightness-90"
           loading="eager"
           decoding="async"
           fetchPriority="high"
           referrerPolicy="no-referrer"
         />
-        
-        {/* Cinematic Multi-Stop Dark Teal Scrims for Flawless Readability & Industrial Mood */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#041615]/85 via-[#041615]/55 via-[#041615]/65 to-[#041615]/95" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_110%_85%_at_50%_30%,transparent_15%,rgba(4,22,21,0.60)_55%,rgba(4,22,21,0.95)_100%)]" />
-        
-        {/* Ambient Subtle Luster Glow */}
-        <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-[850px] h-[550px] bg-[radial-gradient(ellipse_at_top,rgba(94,234,212,0.18)_0%,rgba(255,90,54,0.10)_45%,transparent_70%)] blur-2xl pointer-events-none animate-light-beam" />
-        
-        {/* Soft Background Radial Accents */}
-        <div className="absolute -top-32 -left-32 w-96 h-96 bg-[#FF5A36]/15 rounded-full blur-3xl animate-float-glow pointer-events-none" />
-        <div className="absolute top-1/4 -right-32 w-96 h-96 bg-[#2DD4BF]/15 rounded-full blur-3xl animate-float-glow pointer-events-none" style={{ animationDelay: '-4s' }} />
-        
-        {/* Precision Fine Grid Overlay */}
-        <div className="absolute inset-0 athletic-grid-pattern-dark opacity-15 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#041615]/85 via-[#041615]/60 to-[#041615]/95" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_110%_85%_at_50%_30%,transparent_20%,rgba(4,22,21,0.65)_60%,rgba(4,22,21,0.95)_100%)]" />
       </div>
 
       <SEO
@@ -86,388 +55,272 @@ export default function PortalLanding() {
         schema={portalSchemas}
       />
 
-      {/* ========================================================
-          TOP HEADER SECTION: Brand Mark & Kinetic Heading Transition
-         ======================================================== */}
-      <header className="relative z-10 pt-8 sm:pt-12 pb-6 px-4 sm:px-6 lg:px-8 text-center max-w-5xl mx-auto space-y-6">
-        
-        {/* Top Facility Badge & Live Production Pill */}
-        <motion.div
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-wrap items-center justify-center gap-3 text-xs font-mono"
-        >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-emerald-300 shadow-[0_0_15px_rgba(52,211,153,0.2)]">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-            <span className="tracking-widest uppercase font-semibold text-[11px]">Direct Manufacturing • Sialkot, Pakistan</span>
-          </div>
-          <div className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-slate-200 text-[11px] font-semibold uppercase tracking-wider">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#FF5A36]" />
-            <span>Family-Owned Since 2008</span>
-          </div>
-        </motion.div>
+      {/* Top Header Section */}
+      <header className="relative z-10 pt-8 sm:pt-12 pb-6 px-4 sm:px-6 lg:px-8 text-center max-w-4xl mx-auto space-y-5">
+        <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#A7F3D0]/90">
+          Direct Manufacturing &middot; Sialkot, Pakistan &middot; Est. 2008
+        </p>
 
-        {/* Brand Monogram & Shimmer Brand Title */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
           className="flex flex-col items-center space-y-4"
         >
-          {/* Logo with Multi-Layer Radiant Glow Shine */}
-          <div className="relative group p-3">
-            {/* Ambient radiant disk shine */}
-            <div className="absolute -inset-6 bg-gradient-to-r from-emerald-400/35 via-white/40 via-[#FF5A36]/35 to-emerald-400/35 rounded-full blur-2xl group-hover:scale-115 transition-all duration-700 pointer-events-none animate-pulse" />
-            <div className="absolute -inset-2 bg-white/10 rounded-full blur-md" />
+          <div className="relative p-2">
+            <div className="absolute inset-0 bg-white/15 rounded-full blur-2xl pointer-events-none" />
             <img
               src={safetylineLandingLogo}
-              alt="Safety Line Official Insignia"
-              className="relative h-28 sm:h-36 md:h-44 w-auto object-contain filter drop-shadow-[0_12px_28px_rgba(255,255,255,0.3)] transition-transform duration-500 group-hover:scale-105"
+              alt="Safety Line Logo"
+              className="relative h-28 sm:h-36 md:h-40 w-auto object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.45)]"
               loading="eager"
               decoding="async"
               fetchPriority="high"
             />
           </div>
 
-          {/* Brand Heading without shine on LINE */}
-          <div className="space-y-2 text-center max-w-3xl">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-black tracking-[0.2em] uppercase leading-tight flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-              <span className="text-[#FF5A36] drop-shadow-[0_2px_15px_rgba(255,90,54,0.6)]">SAFETY</span>
-              <span className="text-white drop-shadow-sm font-black">LINE</span>
-              <span className="text-slate-300 text-xl sm:text-2xl font-black tracking-[0.16em] drop-shadow-sm">IND</span>
+          <div className="space-y-2.5 text-center max-w-2xl">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-[0.16em] uppercase leading-tight flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+              <span className="text-[#FF5A36]">SAFETY</span>
+              <span className="text-white">LINE</span>
+              <span className="text-slate-300 text-xl sm:text-2xl font-bold tracking-[0.14em]">IND</span>
             </h1>
 
-            <p className="text-xs sm:text-sm font-mono tracking-[0.22em] text-[#5EEAD4] uppercase font-bold drop-shadow-[0_0_10px_rgba(94,234,212,0.4)]">
+            <p className="text-xs sm:text-sm font-mono tracking-[0.18em] text-[#5EEAD4] uppercase font-semibold">
               Protective Gloves, Sportswear &amp; Apparel Manufacturers
+            </p>
+
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto pt-1">
+              Family-owned OEM manufacturer supplying custom protective gloves, technical sportswear, and private-label apparel to buyers across the USA, UK, and Europe.
             </p>
           </div>
         </motion.div>
 
-        {/* Dynamic Text Transition Box with Crisp Motion */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.25 }}
-          className="pt-1 max-w-2xl mx-auto space-y-3"
-        >
-          <div className="relative p-0.5 rounded-2xl bg-gradient-to-r from-emerald-400/40 via-white/40 via-[#FF5A36]/50 to-emerald-400/40 shadow-2xl shadow-emerald-950/50">
-            <div className="bg-[#072422]/95 backdrop-blur-md px-5 py-3 rounded-2xl flex items-center justify-center gap-2.5 text-center">
-              <Sparkles className="w-4 h-4 text-[#FF5A36] shrink-0" />
-              <div className="text-xs sm:text-sm font-mono font-bold tracking-wider text-slate-100">
-                <RotatingText 
-                  phrases={rotatingHeadlines} 
-                  interval={3600}
-                  className="text-white font-extrabold"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Quick Interactive Button with Shine Sweep */}
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-            <button
-              onClick={() => setIsInquiryModalOpen(true)}
-              className="btn-glow-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FF5A36] to-[#FF7A59] text-white text-xs font-mono font-bold uppercase tracking-wider shadow-lg shadow-[#FF5A36]/30 hover:shadow-[#FF5A36]/50 active:scale-95 transition-all cursor-pointer border border-[#FF7A59]/50"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Direct OEM & Spec Inquiry</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-            <span className="text-xs text-slate-400 font-sans tracking-wide">
-              Custom OEM, private labeling &amp; sample inquiries
-            </span>
-          </div>
-        </motion.div>
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+          <button
+            onClick={() => setIsInquiryModalOpen(true)}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF5A36] hover:bg-[#e44e2b] text-white text-xs font-semibold uppercase tracking-wider shadow-md transition-colors duration-200 cursor-pointer"
+          >
+            <span>Request Quote</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+          <Link
+            to="/about"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold uppercase tracking-wider border border-white/15 transition-colors duration-200 cursor-pointer"
+          >
+            <span>About Us</span>
+          </Link>
+        </div>
       </header>
 
-      {/* ========================================================
-          MAIN DUAL DIVISION CARDS: Stylized, Creative & High-Impact
-         ======================================================== */}
-      <main className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex-grow flex flex-col justify-center space-y-12">
-        
-        {/* Dual Division Showcase Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 w-full">
-          
-          {/* ========================================================
-              DIVISION 01: GEARWEAR DIVISION (Stylized High-Contrast)
-             ======================================================== */}
+      {/* Main Two-Division Showcase */}
+      <main className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex-grow flex flex-col justify-center space-y-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 w-full">
+          {/* Gearwear Division */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="group relative bg-gradient-to-b from-[#0B2E2B]/90 to-[#061F1D]/95 backdrop-blur-xl rounded-3xl overflow-hidden border border-white/15 hover:border-[#FF5A36] transition-all duration-400 hover:shadow-[0_0_40px_rgba(255,90,54,0.25)] shadow-2xl flex flex-col justify-between min-h-[440px]"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.1 }}
+            className="group relative bg-gradient-to-b from-[#0B2E2B]/90 to-[#061F1D]/95 backdrop-blur-md rounded-3xl overflow-hidden border border-white/15 hover:border-[#FF5A36]/80 transition-colors duration-200 shadow-2xl flex flex-col justify-between min-h-[430px]"
           >
-            {/* Visual Preview Image Backdrop with Cinematic Scrim */}
             <div className="absolute inset-0 z-0 overflow-hidden">
               <img
                 src={tacticalGlovesImg}
-                alt="Safety Line Gearwear Division"
-                className="w-full h-full object-cover object-center opacity-30 group-hover:opacity-45 group-hover:scale-105 transition-all duration-700 ease-out filter saturate-125"
+                alt="Safety Line Gearwear Collection"
+                className="w-full h-full object-cover object-center opacity-25 group-hover:opacity-35 group-hover:scale-[1.03] transition-all duration-500 ease-out"
                 loading="eager"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#061F1D] via-[#061F1D]/80 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#061F1D]/90 via-transparent to-transparent" />
             </div>
 
-            {/* Top Division Badges & Department Identifier */}
             <div className="relative z-10 p-6 sm:p-8 flex items-center justify-between">
-              <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-xl bg-[#FF5A36] text-white text-xs font-mono font-bold tracking-wider uppercase shadow-lg shadow-[#FF5A36]/30">
-                <Cpu className="w-3.5 h-3.5" />
-                <span>Division 01</span>
-              </div>
-              <span className="text-[11px] font-mono text-[#FF7A59] uppercase tracking-wider font-bold bg-[#FF5A36]/10 px-3 py-1 rounded-lg border border-[#FF5A36]/30 backdrop-blur-md">
-                Tactical Handwear & Motorsport
+              <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#FF7A59] font-bold">
+                9 Categories
+              </span>
+              <span className="text-[11px] font-mono text-slate-300 uppercase tracking-wider">
+                Gloves &amp; Protective Gear
               </span>
             </div>
 
-            {/* Card Content & Interactive Spec Preview */}
-            <div className="relative z-10 p-6 sm:p-8 space-y-5">
+            <div className="relative z-10 p-6 sm:p-8 pt-2 space-y-5">
               <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono font-bold text-[#FF5A36] uppercase tracking-widest">
-                    Tactical Series
-                  </span>
-                  <span className="text-white/30">•</span>
-                  <span className="text-xs font-mono text-slate-300">9 Active Production Windows</span>
-                </div>
-
                 <h2 className="font-display text-3xl sm:text-4xl font-black text-white tracking-tight">
-                  Gearwear Division
+                  Gearwear
                 </h2>
-                
-                <p className="text-slate-300 font-normal text-xs sm:text-sm leading-relaxed max-w-lg">
-                  Specialized tactical handwear and technical apparel engineered for defense, automotive motorsport, cycling, and weight training.
+                <p className="text-slate-300 text-sm leading-relaxed max-w-lg">
+                  Industrial work gloves, tactical and police handwear, motorsport and cycling gloves, golf gloves, fishing apparel, and weightlifting gear.
                 </p>
               </div>
 
-              {/* Categorized Production Windows Quick Pills */}
-              <div className="space-y-2 pt-1">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold">
-                  Featured Production Windows:
+              <p className="text-xs text-slate-300/90 leading-relaxed">
+                {[
+                  'Golf Gloves',
+                  'Fishing Apparel',
+                  'Work Gloves',
+                  'Mechanics Gloves',
+                  'Tactical & Police',
+                  'Motorcars',
+                  'Cycling Gloves',
+                  'Road & Cycling',
+                  'Weight Lifting'
+                ].join(' · ')}
+              </p>
+
+              <div className="grid grid-cols-3 gap-3 pt-3 border-t border-white/10 text-slate-300 text-[11px] font-mono">
+                <div>
+                  <span className="block text-white font-bold">Cabretta Leather</span>
+                  <span className="text-[10px] text-slate-400">Golf &amp; Driving</span>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {[
-                    'Golf Gloves', 
-                    'Fishing Apparel', 
-                    'Work Gloves', 
-                    'Mechanics Gloves', 
-                    'Tactical Police', 
-                    'Motorcars', 
-                    'Cycling Gloves',
-                    'Road & Cycling',
-                    'Weight Lifting'
-                  ].map((catName) => (
-                    <span 
-                      key={catName}
-                      className="text-[11px] font-mono bg-white/10 hover:bg-white/20 text-slate-200 px-2.5 py-1 rounded-md border border-white/10 transition-colors backdrop-blur-xs font-medium"
-                    >
-                      {catName}
-                    </span>
-                  ))}
+                <div>
+                  <span className="block text-white font-bold">Kevlar® Lining</span>
+                  <span className="text-[10px] text-slate-400">Cut Protection</span>
+                </div>
+                <div>
+                  <span className="block text-white font-bold">TPR Protection</span>
+                  <span className="text-[10px] text-slate-400">Impact Guards</span>
                 </div>
               </div>
 
-              {/* Technical Specifications Highlights */}
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-slate-300 text-[11px] font-mono">
-                <div>
-                  <span className="block text-white font-bold">AAA Cabretta</span>
-                  <span className="text-[10px] text-slate-400">Tour Grade Leather</span>
-                </div>
-                <div>
-                  <span className="block text-white font-bold">Kevlar® Fiber</span>
-                  <span className="text-[10px] text-slate-400">Cut & Puncture Guard</span>
-                </div>
-                <div>
-                  <span className="block text-white font-bold">TPR Knuckle</span>
-                  <span className="text-[10px] text-slate-400">Impact Shielding</span>
-                </div>
-              </div>
-
-              {/* Enter Button CTA with Radiant Shine Sweep */}
               <Link
                 id="enter-gearwear-btn"
                 to="/gearwear"
-                className="btn-glow-shine w-full mt-3 bg-gradient-to-r from-[#FF5A36] to-[#FF7A59] hover:from-[#e44e2b] hover:to-[#FF5A36] text-white font-bold text-xs sm:text-sm tracking-widest uppercase py-4 px-6 rounded-2xl inline-flex items-center justify-center space-x-2 transition-all shadow-xl shadow-[#FF5A36]/30 hover:shadow-[#FF5A36]/50 cursor-pointer active:scale-[0.98] border border-[#FF7A59]/50"
+                className="w-full bg-[#FF5A36] hover:bg-[#e44e2b] text-white font-bold text-xs sm:text-sm tracking-wider uppercase py-3.5 px-6 rounded-xl inline-flex items-center justify-center space-x-2 transition-colors shadow-lg shadow-[#FF5A36]/20 cursor-pointer"
               >
-                <span>Enter Gearwear Showcase</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1.5" />
+                <span>Explore Gearwear</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>
           </motion.div>
 
-          {/* ========================================================
-              DIVISION 02: ACCESSORIES DIVISION (Stylized Emerald Slate)
-             ======================================================== */}
+          {/* Accessories Division */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="group relative bg-gradient-to-b from-[#0B2E2B]/90 to-[#061F1D]/95 backdrop-blur-xl rounded-3xl overflow-hidden border border-white/15 hover:border-[#2DD4BF] transition-all duration-400 hover:shadow-[0_0_40px_rgba(45,212,191,0.2)] shadow-2xl flex flex-col justify-between min-h-[440px]"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.18 }}
+            className="group relative bg-gradient-to-b from-[#0B2E2B]/90 to-[#061F1D]/95 backdrop-blur-md rounded-3xl overflow-hidden border border-white/15 hover:border-[#2DD4BF]/80 transition-colors duration-200 shadow-2xl flex flex-col justify-between min-h-[430px]"
           >
-            {/* Visual Preview Image Backdrop with Cinematic Scrim */}
             <div className="absolute inset-0 z-0 overflow-hidden">
               <img
                 src={jacketsCatImg}
-                alt="Safety Line Accessories Division"
-                className="w-full h-full object-cover object-center opacity-30 group-hover:opacity-45 group-hover:scale-105 transition-all duration-700 ease-out filter saturate-125"
+                alt="Safety Line Accessories Collection"
+                className="w-full h-full object-cover object-center opacity-25 group-hover:opacity-35 group-hover:scale-[1.03] transition-all duration-500 ease-out"
                 loading="eager"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#061F1D] via-[#061F1D]/80 to-transparent" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#061F1D]/90 via-transparent to-transparent" />
             </div>
 
-            {/* Top Division Badges & Department Identifier */}
             <div className="relative z-10 p-6 sm:p-8 flex items-center justify-between">
-              <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-xl bg-[#0F534F] text-emerald-200 text-xs font-mono font-bold tracking-wider uppercase shadow-lg border border-emerald-500/30">
-                <Layers className="w-3.5 h-3.5" />
-                <span>Division 02</span>
-              </div>
-              <span className="text-[11px] font-mono text-[#5EEAD4] uppercase tracking-wider font-bold bg-[#0F534F]/30 px-3 py-1 rounded-lg border border-[#2DD4BF]/30 backdrop-blur-md">
-                Technical Apparel & Activewear
+              <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#5EEAD4] font-bold">
+                6 Categories
+              </span>
+              <span className="text-[11px] font-mono text-slate-300 uppercase tracking-wider">
+                Activewear &amp; Apparel
               </span>
             </div>
 
-            {/* Card Content & Interactive Spec Preview */}
-            <div className="relative z-10 p-6 sm:p-8 space-y-5">
+            <div className="relative z-10 p-6 sm:p-8 pt-2 space-y-5">
               <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono font-bold text-[#5EEAD4] uppercase tracking-widest">
-                    Performance Knits
-                  </span>
-                  <span className="text-white/30">•</span>
-                  <span className="text-xs font-mono text-slate-300">6 Active Production Windows</span>
-                </div>
-
                 <h2 className="font-display text-3xl sm:text-4xl font-black text-white tracking-tight">
-                  Accessories Division
+                  Accessories
                 </h2>
-                
-                <p className="text-slate-300 font-normal text-xs sm:text-sm leading-relaxed max-w-lg">
-                  Precision athletic gymwear, technical high-filament t-shirts, weather-resistant jackets, warm-up hoodies, and dual-season tracksuits.
+                <p className="text-slate-300 text-sm leading-relaxed max-w-lg">
+                  Custom-stitched gymwear, fitness apparel, athletic t-shirts, weather-resistant jackets, fleece hoodies, and summer or winter tracksuits.
                 </p>
               </div>
 
-              {/* Categorized Production Windows Quick Pills */}
-              <div className="space-y-2 pt-1">
-                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold">
-                  Featured Production Windows:
+              <p className="text-xs text-slate-300/90 leading-relaxed">
+                {[
+                  'GymWear',
+                  'Fitness Apparel',
+                  'T-Shirts',
+                  'Jackets',
+                  'Hoodies',
+                  'Tracksuits'
+                ].join(' · ')}
+              </p>
+
+              <div className="grid grid-cols-3 gap-3 pt-3 border-t border-white/10 text-slate-300 text-[11px] font-mono">
+                <div>
+                  <span className="block text-white font-bold">4-Way Stretch</span>
+                  <span className="text-[10px] text-slate-400">Breathable Knits</span>
                 </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {[
-                    'GymWear', 
-                    'Fitness Apparel',
-                    'T-shirts', 
-                    'Jackets', 
-                    'Hoodies', 
-                    'Tracksuits (Summer & Winter)'
-                  ].map((catName) => (
-                    <span 
-                      key={catName}
-                      className="text-[11px] font-mono bg-white/10 hover:bg-white/20 text-slate-200 px-2.5 py-1 rounded-md border border-white/10 transition-colors backdrop-blur-xs font-medium"
-                    >
-                      {catName}
-                    </span>
-                  ))}
+                <div>
+                  <span className="block text-white font-bold">Brushed Fleece</span>
+                  <span className="text-[10px] text-slate-400">Hoodies &amp; Warm-Ups</span>
+                </div>
+                <div>
+                  <span className="block text-white font-bold">Moisture-Wicking</span>
+                  <span className="text-[10px] text-slate-400">Quick-Dry Fabrics</span>
                 </div>
               </div>
 
-              {/* Technical Specifications Highlights */}
-              <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-slate-300 text-[11px] font-mono">
-                <div>
-                  <span className="block text-white font-bold">High-Gauge Knit</span>
-                  <span className="text-[10px] text-slate-400">Micro-Mesh Breathability</span>
-                </div>
-                <div>
-                  <span className="block text-white font-bold">Thermal Fleece</span>
-                  <span className="text-[10px] text-slate-400">Brushed Cold-Shield</span>
-                </div>
-                <div>
-                  <span className="block text-white font-bold">Capillary Tech</span>
-                  <span className="text-[10px] text-slate-400">Moisture-Wicking Matrix</span>
-                </div>
-              </div>
-
-              {/* Enter Button CTA with Radiant Shine Sweep */}
               <Link
                 id="enter-accessories-btn"
                 to="/accessories"
-                className="btn-glow-shine w-full mt-3 bg-gradient-to-r from-[#0E4D48] to-[#146B64] hover:from-[#115E58] hover:to-[#0E4D48] text-emerald-100 font-bold text-xs sm:text-sm tracking-widest uppercase py-4 px-6 rounded-2xl inline-flex items-center justify-center space-x-2 transition-all shadow-xl shadow-black/40 hover:shadow-emerald-900/50 cursor-pointer active:scale-[0.98] border border-[#2DD4BF]/50"
+                className="w-full bg-[#115E58] hover:bg-[#15726b] text-white font-bold text-xs sm:text-sm tracking-wider uppercase py-3.5 px-6 rounded-xl inline-flex items-center justify-center space-x-2 transition-colors border border-[#2DD4BF]/40 cursor-pointer"
               >
-                <span>Enter Accessories Showcase</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1.5 text-[#5EEAD4]" />
+                <span>Explore Accessories</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 text-[#5EEAD4]" />
               </Link>
             </div>
           </motion.div>
-
         </div>
 
-
-
-        {/* ========================================================
-            FACILITY HIGHLIGHTS STRIP
-           ======================================================== */}
+        {/* Factory Highlights Strip */}
         <section className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2">
-          <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
+          <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
             <div className="flex items-center gap-2 text-[#FF5A36] mb-1">
               <Globe2 className="w-4 h-4" />
-              <span className="text-xs font-mono uppercase tracking-widest text-slate-400">Global Export</span>
+              <span className="text-xs font-mono uppercase tracking-wider text-slate-400">Global Export</span>
             </div>
             <div className="text-2xl font-display font-black text-white">Since 2008</div>
-            <div className="text-[11px] text-slate-400 mt-1">Exporting protective gloves &amp; garments worldwide</div>
+            <div className="text-[11px] text-slate-400 mt-1">Exporting gloves &amp; garments worldwide</div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
+          <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
             <div className="flex items-center gap-2 text-emerald-400 mb-1">
               <Shield className="w-4 h-4" />
-              <span className="text-xs font-mono uppercase tracking-widest text-slate-400">Production Unit</span>
+              <span className="text-xs font-mono uppercase tracking-wider text-slate-400">Production Unit</span>
             </div>
             <div className="text-2xl font-display font-black text-white">90 Craftsmen</div>
             <div className="text-[11px] text-slate-400 mt-1">70 stitching machines &amp; press-cutting facility</div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
+          <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
             <div className="flex items-center gap-2 text-[#FF5A36] mb-1">
               <Activity className="w-4 h-4" />
-              <span className="text-xs font-mono uppercase tracking-widest text-slate-400">Product Lines</span>
+              <span className="text-xs font-mono uppercase tracking-wider text-slate-400">Product Lines</span>
             </div>
             <div className="text-2xl font-display font-black text-white">15 Categories</div>
-            <div className="text-[11px] text-slate-400 mt-1">9 Gearwear lines &amp; 6 Apparel categories</div>
+            <div className="text-[11px] text-slate-400 mt-1">9 Gearwear &amp; 6 Apparel categories</div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
+          <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
             <div className="flex items-center gap-2 text-emerald-400 mb-1">
               <Award className="w-4 h-4" />
-              <span className="text-xs font-mono uppercase tracking-widest text-slate-400">Solutions</span>
+              <span className="text-xs font-mono uppercase tracking-wider text-slate-400">Custom OEM</span>
             </div>
-            <div className="text-2xl font-display font-black text-white">Custom OEM</div>
-            <div className="text-[11px] text-slate-400 mt-1">Private labels, logos, embroidery &amp; custom packing</div>
+            <div className="text-2xl font-display font-black text-white">Private Label</div>
+            <div className="text-[11px] text-slate-400 mt-1">Custom logos, embroidery &amp; retail packing</div>
           </div>
         </section>
-
       </main>
 
-      {/* ========================================================
-          BOTTOM INFORMATION FOOTER: Luxury Industrial Form
-         ======================================================== */}
+      {/* Bottom Footer */}
       <footer className="relative z-10 py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-        <div className="bg-[#061F1D]/90 backdrop-blur-xl border border-white/15 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl">
-          
-          {/* Top row: Direct Contacts and Social Links */}
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-6 pb-6 border-b border-white/10 text-xs font-mono">
-            
-            {/* Direct Contact Details */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 text-slate-300">
-              <a 
-                href={`tel:${settings.contactPhone.replace(/\s+/g, '')}`} 
+        <div className="bg-[#061F1D]/90 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-5 pb-5 border-b border-white/10 text-xs font-mono">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-5 text-slate-300">
+              <a
+                href={`tel:${settings.contactPhone.replace(/\s+/g, '')}`}
                 className="inline-flex items-center gap-2 hover:text-[#FF5A36] font-semibold transition-colors"
               >
                 <Phone className="w-4 h-4 text-[#FF5A36]" />
                 <span>{settings.contactPhone}</span>
               </a>
-              <span className="text-white/20 hidden sm:inline">•</span>
-              <a 
-                href={`mailto:${settings.contactEmail}`} 
+              <span className="text-white/20 hidden sm:inline">&middot;</span>
+              <a
+                href={`mailto:${settings.contactEmail}`}
                 className="inline-flex items-center gap-2 hover:text-[#FF5A36] transition-colors"
               >
                 <Mail className="w-4 h-4 text-[#FF5A36]" />
@@ -475,9 +328,9 @@ export default function PortalLanding() {
               </a>
               {settings.salesEmail && (
                 <>
-                  <span className="text-white/20 hidden sm:inline">•</span>
-                  <a 
-                    href={`mailto:${settings.salesEmail}`} 
+                  <span className="text-white/20 hidden sm:inline">&middot;</span>
+                  <a
+                    href={`mailto:${settings.salesEmail}`}
                     className="inline-flex items-center gap-2 hover:text-emerald-400 transition-colors"
                   >
                     <Mail className="w-4 h-4 text-emerald-400" />
@@ -485,42 +338,40 @@ export default function PortalLanding() {
                   </a>
                 </>
               )}
-              <span className="text-white/20 hidden sm:inline">•</span>
-              <a 
-                href={`mailto:${settings.companyPersonalEmail || 'safetylineindustriesofficial@gmail.com'}`} 
+              <span className="text-white/20 hidden sm:inline">&middot;</span>
+              <a
+                href={`mailto:${settings.companyPersonalEmail || 'safetylineindustriesofficial@gmail.com'}`}
                 className="inline-flex items-center gap-2 hover:text-amber-300 transition-colors"
-                title="Company Personal Mail"
+                title="Direct Email"
               >
                 <Mail className="w-4 h-4 text-amber-400" />
                 <span>{settings.companyPersonalEmail || 'safetylineindustriesofficial@gmail.com'}</span>
               </a>
               {settings.googleMapsUrl && (
                 <>
-                  <span className="text-white/20 hidden sm:inline">•</span>
-                  <a 
-                    href={settings.googleMapsUrl} 
-                    target="_blank" 
-                    referrerPolicy="no-referrer" 
-                    className="inline-flex items-center gap-2 text-emerald-300 hover:text-[#FF5A36] font-semibold transition-colors"
+                  <span className="text-white/20 hidden sm:inline">&middot;</span>
+                  <a
+                    href={settings.googleMapsUrl}
+                    target="_blank"
+                    referrerPolicy="no-referrer"
+                    className="inline-flex items-center gap-1.5 text-emerald-300 hover:text-[#FF5A36] font-semibold transition-colors"
                   >
                     <MapPin className="w-4 h-4 text-[#FF5A36]" />
-                    <span>Sialkot Factory on Google Maps</span>
+                    <span>Sialkot Factory Map</span>
                     <ExternalLink className="w-3 h-3 opacity-60" />
                   </a>
                 </>
               )}
             </div>
 
-            {/* Social Media Links & WhatsApp */}
-            <div className="flex items-center gap-3">
-              <span className="text-[11px] text-slate-400 font-sans mr-1 hidden sm:inline">Connect Direct:</span>
+            <div className="flex items-center gap-2.5">
               {settings.instagramGearwear && (
                 <a
                   href={settings.instagramGearwear}
                   target="_blank"
                   referrerPolicy="no-referrer"
                   title="Instagram: Gearwear"
-                  className="w-9 h-9 rounded-xl bg-white/5 hover:bg-[#E1306C] hover:text-white text-slate-300 flex items-center justify-center transition-all border border-white/10 shadow-sm"
+                  className="w-9 h-9 rounded-xl bg-white/5 hover:bg-[#E1306C] hover:text-white text-slate-300 flex items-center justify-center transition-colors border border-white/10"
                 >
                   <Instagram className="w-4 h-4" />
                 </a>
@@ -531,7 +382,7 @@ export default function PortalLanding() {
                   target="_blank"
                   referrerPolicy="no-referrer"
                   title="Instagram: Accessories"
-                  className="w-9 h-9 rounded-xl bg-white/5 hover:bg-[#833AB4] hover:text-white text-slate-300 flex items-center justify-center transition-all border border-white/10 shadow-sm"
+                  className="w-9 h-9 rounded-xl bg-white/5 hover:bg-[#833AB4] hover:text-white text-slate-300 flex items-center justify-center transition-colors border border-white/10"
                 >
                   <Instagram className="w-4 h-4" />
                 </a>
@@ -542,7 +393,7 @@ export default function PortalLanding() {
                   target="_blank"
                   referrerPolicy="no-referrer"
                   title="Facebook: Safety Line"
-                  className="w-9 h-9 rounded-xl bg-white/5 hover:bg-[#1877F2] hover:text-white text-slate-300 flex items-center justify-center transition-all border border-white/10 shadow-sm"
+                  className="w-9 h-9 rounded-xl bg-white/5 hover:bg-[#1877F2] hover:text-white text-slate-300 flex items-center justify-center transition-colors border border-white/10"
                 >
                   <Facebook className="w-4 h-4" />
                 </a>
@@ -551,46 +402,40 @@ export default function PortalLanding() {
                 href={`https://wa.me/${settings.whatsappNumber.replace(/[^0-9]/g, '')}`}
                 target="_blank"
                 referrerPolicy="no-referrer"
-                title="Direct WhatsApp Advisory"
-                className="w-9 h-9 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white flex items-center justify-center transition-all shadow-md"
+                title="WhatsApp"
+                className="w-9 h-9 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white flex items-center justify-center transition-colors"
               >
                 <MessageCircle className="w-4 h-4 fill-white" />
               </a>
               <Link
                 to="/contact"
-                className="btn-glow-shine ml-2 text-xs font-mono font-bold uppercase tracking-wider px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#FF5A36] to-[#FF7A59] hover:from-[#e44e2b] hover:to-[#FF5A36] text-white transition-all cursor-pointer shadow-md shadow-[#FF5A36]/30 active:scale-95 border border-[#FF7A59]/40"
+                className="ml-1 text-xs font-bold uppercase tracking-wider px-5 py-2.5 rounded-xl bg-[#FF5A36] hover:bg-[#e44e2b] text-white transition-colors cursor-pointer"
               >
                 Contact Us
               </Link>
             </div>
           </div>
 
-          {/* Bottom Row: Facility Certification Notice */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 font-mono">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[#FF5A36]" />
-              <span>Safety Line • Sialkot, Pakistan • Est. 2008 • Exporting to USA, UK &amp; Europe</span>
+              <span>Safety Line &middot; Sialkot, Pakistan &middot; Est. 2008</span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-[11px] text-[#A7F3D0]">
-              <Link to="/about" className="hover:text-white transition-colors">Company Profile</Link>
-              <Link to="/blog" className="hover:text-white transition-colors">Guides</Link>
-              <div className="flex items-center gap-2">
-                <Sparkles className="w-3.5 h-3.5 text-[#FF5A36]" />
-                <span>Direct Manufacturer Product &amp; OEM Catalogue</span>
-              </div>
+            <div className="flex flex-wrap items-center gap-5 text-xs text-[#A7F3D0]">
+              <Link to="/about" className="hover:text-white transition-colors">About Us</Link>
+              <Link to="/blog" className="hover:text-white transition-colors">Buyer Guides</Link>
+              <Link to="/contact" className="hover:text-white transition-colors">Contact</Link>
             </div>
           </div>
         </div>
       </footer>
 
-      {/* Interactive Multi-Stage Animated Spec & OEM Loading Form Modal */}
       <InquiryLoadingModal
         isOpen={isInquiryModalOpen}
         onClose={() => setIsInquiryModalOpen(false)}
         settings={settings}
       />
-
     </div>
   );
 }

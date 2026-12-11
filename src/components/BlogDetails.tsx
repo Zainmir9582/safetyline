@@ -259,53 +259,39 @@ export default function BlogDetails({ slug }: BlogDetailsProps) {
 
   return (
     <div id="blog-details-page" className="bg-[#FAFCFB] min-h-screen pt-20 pb-24 font-sans text-[#1A1A1A]">
-      {/* Category-Specific Top Navigation Bar */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B3D3B] text-white py-3.5 px-4 sm:px-8 border-b border-white/10 shadow-lg shadow-[#0B3D3B]/20">
+      {/* Top Navigation Bar */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B3D3B] text-white py-3.5 px-4 sm:px-8 border-b border-white/10 shadow-sm">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-          <Link to="/" className="flex items-center space-x-3 group">
-            <div
-              className={`w-8 h-8 rounded-lg flex items-center justify-center font-display font-black text-sm ${
-                !isAccessoriesGuide ? 'bg-[#FF5A36] text-white' : 'bg-[#D9F0EC] text-[#0B3D3B]'
-              }`}
-            >
-              {!isAccessoriesGuide ? 'G' : 'A'}
-            </div>
-            <div>
-              <div className="flex items-baseline space-x-1.5">
-                <span className="font-display font-extrabold text-sm uppercase">
-                  <span className="text-[#EA2227]">SAFETY</span> <span className="text-white">LINE</span>
-                </span>
-                <span className="text-[9px] font-mono uppercase px-1.5 py-0.5 rounded bg-white/10 text-white font-bold">
-                  {categoryHubLabel}
-                </span>
-              </div>
-            </div>
+          <Link to="/" className="flex items-center">
+            <span className="font-display font-extrabold text-sm uppercase tracking-wider">
+              <span className="text-[#EA2227]">SAFETY</span> <span className="text-white">LINE</span>
+            </span>
           </Link>
 
           <nav aria-label="Article navigation" className="flex items-center space-x-2 sm:space-x-3">
             <Link
               to="/"
-              className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-mono uppercase tracking-wider transition-colors"
+              className="px-2.5 py-1.5 rounded-lg hover:bg-white/10 text-white/90 hover:text-white text-xs font-mono uppercase tracking-wider transition-colors duration-200"
             >
-              Portal
+              Home
             </Link>
             <Link
               to="/blog"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-mono uppercase tracking-wider transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-white/10 text-white/90 hover:text-white text-xs font-mono uppercase tracking-wider transition-colors duration-200"
             >
               <BookOpen className="w-3.5 h-3.5" />
-              <span>All Guides</span>
+              <span>Guides</span>
             </Link>
             <Link
               to={categoryHubPath}
-              className={`px-3.5 py-1.5 rounded-lg font-bold text-xs uppercase tracking-wider transition-colors inline-flex items-center gap-1.5 ${
+              className={`px-3.5 py-1.5 rounded-lg font-bold text-xs uppercase tracking-wider transition-colors duration-200 inline-flex items-center gap-1.5 ${
                 !isAccessoriesGuide
                   ? 'bg-[#FF5A36] text-white hover:bg-[#e44e2b]'
                   : 'bg-[#D9F0EC] text-[#0B3D3B] hover:bg-white'
               }`}
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>{categoryHubLabel} Hub</span>
+              <span>{categoryHubLabel}</span>
             </Link>
           </nav>
         </div>
@@ -324,11 +310,11 @@ export default function BlogDetails({ slug }: BlogDetailsProps) {
         {/* Navigation Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500">
           <Link to="/" className="hover:text-[#0B3D3B] transition-colors">
-            Portal
+            Home
           </Link>
           <span>/</span>
           <Link to="/blog" className="hover:text-[#0B3D3B] transition-colors">
-            Guides &amp; Insights
+            Guides
           </Link>
           <span>/</span>
           <Link to={categoryHubPath} className="hover:text-[#0B3D3B] transition-colors">
@@ -344,7 +330,7 @@ export default function BlogDetails({ slug }: BlogDetailsProps) {
           className="inline-flex items-center space-x-2 text-xs font-mono font-bold tracking-wider text-slate-500 hover:text-[#0B3D3B] uppercase transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>Back to All Manufacturing Guides</span>
+          <span>Back to All Guides</span>
         </Link>
 
         {/* Article Header */}
@@ -401,7 +387,7 @@ export default function BlogDetails({ slug }: BlogDetailsProps) {
 
         {/* Article Body */}
         <article className="bg-white p-7 sm:p-10 rounded-2xl border border-slate-200 shadow-xs space-y-7">
-          <p className="text-base sm:text-lg font-normal text-slate-800 leading-relaxed italic border-l-4 border-[#FF5A36] pl-4 bg-[#FAFCFB] py-3 rounded-r-lg">
+          <p className="text-base sm:text-lg font-normal text-slate-700 leading-relaxed border border-slate-200 bg-[#FAFCFB] p-5 rounded-xl">
             {article.excerpt}
           </p>
 
@@ -409,21 +395,14 @@ export default function BlogDetails({ slug }: BlogDetailsProps) {
             {renderArticleBlocks(article.content)}
           </div>
 
-          {/* Tags */}
-          <div className="pt-6 border-t border-slate-100 space-y-2">
+          {/* Topics */}
+          <div className="pt-6 border-t border-slate-100 space-y-1.5">
             <span className="text-xs font-mono uppercase tracking-wider text-slate-400 block font-semibold">
-              Topics &amp; Product Keywords
+              Topics
             </span>
-            <div className="flex flex-wrap gap-2">
-              {article.tags.map(tag => (
-                <span
-                  key={tag}
-                  className="bg-[#D9F0EC] text-[#0B3D3B] text-xs px-2.5 py-1 rounded-md font-mono font-medium"
-                >
-                  #{tag}
-                </span>
-              ))}
-            </div>
+            <p className="text-xs font-mono text-slate-600 leading-relaxed">
+              {article.tags.join(' · ')}
+            </p>
           </div>
 
           {/* Social Share Bar */}

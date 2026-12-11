@@ -18,7 +18,7 @@ const BlogDetails = lazy(() => import('./components/BlogDetails'));
 const AboutUs = lazy(() => import('./components/AboutUs'));
 const ContactUs = lazy(() => import('./components/ContactUs'));
 
-const LOCAL_STORAGE_PRODUCTS_KEY = 'safetyline_catalogue_v34';
+const LOCAL_STORAGE_PRODUCTS_KEY = 'safetyline_catalogue_v35';
 
 export default function App() {
   const currentPath = usePath();
@@ -27,6 +27,7 @@ export default function App() {
   const [products, setProducts] = useState<Product[]>(() => {
     try {
       // Clear legacy storage keys that may have cached previous products
+      localStorage.removeItem('safetyline_catalogue_v34');
       localStorage.removeItem('safetyline_catalogue_v33');
       localStorage.removeItem('safetyline_catalogue_v32');
       localStorage.removeItem('safetyline_catalogue_v31');
@@ -339,15 +340,15 @@ export default function App() {
         <div className="w-16 h-16 bg-[#0B3D3B] rounded-2xl flex items-center justify-center shadow-xl mb-6">
           <Award className="w-8 h-8 text-[#FF5A36]" />
         </div>
-        <h1 className="font-display text-2xl font-extrabold text-[#0B3D3B] tracking-tight">404 - Coordinate Not Found</h1>
+        <h1 className="font-display text-2xl font-extrabold text-[#0B3D3B] tracking-tight">Page Not Found</h1>
         <p className="text-slate-500 font-normal text-sm max-w-sm mt-2">
-          The requested coordinate lies outside Safety Line's digital catalogue routes.
+          The page you are looking for could not be found.
         </p>
         <Link
           to="/"
-          className="mt-6 bg-[#0B3D3B] hover:bg-[#072725] text-white px-8 py-3.5 rounded-xl text-xs font-bold tracking-widest uppercase transition-all shadow-md shadow-[#0B3D3B]/20 inline-flex items-center gap-2 cursor-pointer"
+          className="mt-6 bg-[#0B3D3B] hover:bg-[#072725] text-white px-7 py-3 rounded-xl text-xs font-bold tracking-wider uppercase transition-colors inline-flex items-center gap-2 cursor-pointer"
         >
-          <span>Return to Division Selector</span>
+          <span>Back to Home</span>
           <ArrowRight className="w-4 h-4" />
         </Link>
       </div>

@@ -6,7 +6,6 @@ import {
   ChevronLeft,
   CheckCircle2,
   Filter,
-  Sparkles,
   Eye,
   LayoutGrid,
   List,
@@ -405,9 +404,8 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                   <span className="text-[#EA2227] drop-shadow-[0_0_10px_rgba(234,34,39,0.35)]">SAFETY</span>{' '}
                   <span className="text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.7)]">LINE</span>
                 </span>
-                <span className="text-[10px] font-mono tracking-widest text-slate-300 uppercase mt-0.5 flex items-center gap-1.5 font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#EA2227] animate-pulse" />
-                  <span>Accessories • {currentWindow.shortTitle}</span>
+                <span className="text-[10px] font-mono tracking-widest text-slate-300 uppercase mt-0.5 font-semibold">
+                  Accessories · {currentWindow.shortTitle}
                 </span>
               </div>
             </Link>
@@ -416,7 +414,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
             <div className="flex items-center space-x-2 sm:space-x-3">
               <Link
                 to="/accessories"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-mono uppercase tracking-wider transition-all cursor-pointer border border-slate-700 hover:border-slate-500 shadow-sm"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-mono uppercase tracking-wider transition-colors duration-200 cursor-pointer border border-slate-700"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>All Accessories</span>
@@ -426,10 +424,9 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                   setInquiryProductTitle('Fitness Apparel Series');
                   setIsInquiryModalOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 rounded-lg bg-gradient-to-r from-[#EA2227] to-[#C91A1E] hover:from-[#f52d32] hover:to-[#EA2227] text-white text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shadow-md shadow-[#EA2227]/30 hover:shadow-[#EA2227]/50 active:scale-95"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-[#EA2227] hover:bg-[#d0171c] text-white text-xs font-bold uppercase tracking-wider transition-colors duration-200 cursor-pointer"
               >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Wholesale Inquiry</span>
+                <span>Request Quote</span>
               </button>
             </div>
           </div>
@@ -438,7 +435,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
           <nav aria-label="Apparel Categories" className="bg-[#05090F] border-t border-slate-800/80 px-4 sm:px-8 py-1.5 overflow-x-auto scrollbar-none">
             <div className="max-w-7xl mx-auto flex items-center gap-1.5 text-xs">
               <span className="text-[10px] font-mono text-slate-400 uppercase tracking-wider mr-1 hidden sm:inline">
-                Accessories Windows:
+                Categories:
               </span>
               {ACCESSORIES_WINDOWS.map((win) => {
                 const isActive = win.slug === currentWindow.slug;
@@ -446,14 +443,13 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                   <Link
                     key={win.id}
                     to={win.routePath}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
+                    className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                       isActive
-                        ? 'bg-[#EA2227] text-white font-bold shadow-sm shadow-[#EA2227]/30'
+                        ? 'bg-[#EA2227] text-white font-bold'
                         : 'text-slate-400 hover:text-white hover:bg-white/10'
                     }`}
                   >
-                    <span>{win.shortTitle}</span>
-                    {isActive && <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />}
+                    {win.shortTitle}
                   </Link>
                 );
               })}
@@ -488,14 +484,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
             </div>
           </div>
 
-          {/* Subtle Safety Line Crest Watermark */}
-          <div className="hidden lg:block absolute left-8 xl:left-12 top-1/2 -translate-y-1/2 w-64 xl:w-72 aspect-square opacity-[0.035] pointer-events-none">
-            <img
-              src={brandLogo}
-              alt=""
-              className="w-full h-full object-contain filter contrast-125"
-            />
-          </div>
+
 
           {/* Studio Ambient Backlight behind Center Cutout */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[380px] rounded-full bg-gradient-to-tr from-[#EA2227]/8 via-slate-100 to-cyan-400/8 blur-[100px] pointer-events-none" />
@@ -593,7 +582,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
             {/* Left Chevron Arrow */}
             <button
               onClick={goToPrevSlide}
-              className="absolute left-2.5 sm:left-6 lg:left-10 z-30 p-2.5 sm:p-3 rounded-xl bg-white/90 hover:bg-[#EA2227] text-slate-700 hover:text-white transition-all duration-300 backdrop-blur-md border border-slate-200/90 hover:border-[#EA2227] shadow-sm hover:shadow-md active:scale-90 cursor-pointer"
+              className="absolute left-2.5 sm:left-6 lg:left-10 z-30 p-2.5 sm:p-3 rounded-xl bg-white/90 hover:bg-[#EA2227] text-slate-700 hover:text-white transition-colors duration-200 backdrop-blur-md border border-slate-200/90 hover:border-[#EA2227] shadow-sm cursor-pointer"
               title="Previous Model"
             >
               <ChevronLeft className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
@@ -602,7 +591,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
             {/* Right Chevron Arrow */}
             <button
               onClick={goToNextSlide}
-              className="absolute right-2.5 sm:right-6 lg:right-10 z-30 p-2.5 sm:p-3 rounded-xl bg-white/90 hover:bg-[#EA2227] text-slate-700 hover:text-white transition-all duration-300 backdrop-blur-md border border-slate-200/90 hover:border-[#EA2227] shadow-sm hover:shadow-md active:scale-90 cursor-pointer"
+              className="absolute right-2.5 sm:right-6 lg:right-10 z-30 p-2.5 sm:p-3 rounded-xl bg-white/90 hover:bg-[#EA2227] text-slate-700 hover:text-white transition-colors duration-200 backdrop-blur-md border border-slate-200/90 hover:border-[#EA2227] shadow-sm cursor-pointer"
               title="Next Model"
             >
               <ChevronRight className="w-4.5 h-4.5 sm:w-5 sm:h-5" />
@@ -775,10 +764,10 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                             {matchingSpec?.badge || 'Activewear'}
                           </div>
 
-                          {/* Quick View Button on Hover */}
-                          <div className="absolute bottom-3 right-3 bg-slate-900/85 text-white px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold flex items-center gap-1 shadow-md opacity-0 group-hover:opacity-100 transition-opacity">
+                          {/* Quick View Hint on Hover */}
+                          <div className="absolute bottom-3 right-3 bg-slate-900/85 text-white px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold flex items-center gap-1 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                             <Eye className="w-3 h-3 text-[#EA2227]" />
-                            <span>Quick View</span>
+                            <span>View</span>
                           </div>
                         </Link>
 
@@ -850,10 +839,9 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                               setInquiryProductTitle(`${product.productCode} - ${product.name}`);
                               setIsInquiryModalOpen(true);
                             }}
-                            className="py-2 px-3 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1 bg-[#EA2227] hover:bg-[#d0171c] text-white shadow-xs transition-colors cursor-pointer"
+                            className="py-2 px-3 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center bg-[#EA2227] hover:bg-[#d0171c] text-white transition-colors duration-200 cursor-pointer"
                           >
-                            <Sparkles className="w-3.5 h-3.5" />
-                            <span>Quote</span>
+                            Quote
                           </button>
                         </div>
                       </div>
@@ -915,17 +903,8 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
 
                           {product.colors && product.colors.length > 0 && (
                             <div className="flex items-center gap-1.5 text-xs font-mono text-slate-500">
-                              <span className="font-semibold text-slate-700">Colorway:</span>
-                              <div className="flex flex-wrap gap-1">
-                                {product.colors.map(c => (
-                                  <span
-                                    key={c}
-                                    className="px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-700 border border-slate-200"
-                                  >
-                                    {c}
-                                  </span>
-                                ))}
-                              </div>
+                              <span className="font-semibold text-slate-700">Colors:</span>
+                              <span className="text-[11px] text-slate-600">{product.colors.join(' · ')}</span>
                             </div>
                           )}
                         </div>
@@ -1020,10 +999,9 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                                 setInquiryProductTitle(`${product.productCode} - ${product.name}`);
                                 setIsInquiryModalOpen(true);
                               }}
-                              className="w-full py-2.5 px-4 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-all bg-[#EA2227] hover:bg-[#d0171c] text-white shadow-xs cursor-pointer"
+                              className="w-full py-2.5 px-4 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center transition-colors duration-200 bg-[#EA2227] hover:bg-[#d0171c] text-white cursor-pointer"
                             >
-                              <Sparkles className="w-3.5 h-3.5" />
-                              <span>Request OEM Quote</span>
+                              Request Quote
                             </button>
 
                             <Link
@@ -1034,10 +1012,10 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                                   setInspectItem(matchingSpec);
                                 }
                               }}
-                              className="w-full py-2 px-3 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-all bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer"
+                              className="w-full py-2 px-3 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors duration-200 bg-slate-100 hover:bg-slate-200 text-slate-800 cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" />
-                              <span>Full Data Sheet</span>
+                              <span>View Details</span>
                             </Link>
                           </div>
                         </div>
@@ -1195,18 +1173,17 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                         setInspectItem(null);
                         setIsInquiryModalOpen(true);
                       }}
-                      className="flex-1 py-3 px-4 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 bg-[#EA2227] hover:bg-[#d0171c] text-white shadow-md shadow-[#EA2227]/25 cursor-pointer"
+                      className="flex-1 py-3 px-4 rounded-xl font-mono font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center bg-[#EA2227] hover:bg-[#d0171c] text-white transition-colors duration-200 cursor-pointer"
                     >
-                      <Sparkles className="w-4 h-4" />
-                      <span>Request Quotation &amp; OEM Customization</span>
+                      Request Quote
                     </button>
 
                     <Link
                       to={`/product/${inspectItem.slug}`}
                       onClick={() => setInspectItem(null)}
-                      className="py-3 px-4 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-[#0B3D3B] hover:bg-[#072725] text-white cursor-pointer inline-flex items-center justify-center"
+                      className="py-3 px-4 rounded-xl text-xs font-mono font-bold uppercase tracking-wider bg-[#0B3D3B] hover:bg-[#072725] text-white transition-colors duration-200 cursor-pointer inline-flex items-center justify-center"
                     >
-                      Full Product Page
+                      Product Page
                     </Link>
 
                     <button
@@ -1326,7 +1303,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
           
           {/* Breadcrumb Trail */}
           <div className="flex items-center space-x-2 text-xs font-mono text-[#D9F0EC]">
-            <Link to="/" className="hover:text-white transition-colors">Portal</Link>
+            <Link to="/" className="hover:text-white transition-colors">Home</Link>
             <span>/</span>
             <Link to="/accessories" className="hover:text-white transition-colors">Accessories</Link>
             <span>/</span>
@@ -1337,10 +1314,8 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
             
             {/* Left Content */}
             <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[#D9F0EC] text-[11px] font-mono font-semibold uppercase tracking-wider">
-                <span>{currentWindow.badge}</span>
-                <span>•</span>
-                <span>{currentWindow.codePrefix} Series</span>
+              <div className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#D9F0EC]">
+                {currentWindow.badge} · {currentWindow.codePrefix} Series
               </div>
 
               <h1 className="font-display font-black text-3xl sm:text-4xl text-white tracking-tight">
@@ -1354,10 +1329,9 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
               <div className="pt-2">
                 <button
                   onClick={() => setIsInquiryModalOpen(true)}
-                  className="btn-glow-shine inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#0E4D48] to-[#146B64] text-emerald-100 text-xs font-mono font-bold uppercase tracking-wider shadow-md shadow-black/40 active:scale-95 transition-all cursor-pointer border border-[#2DD4BF]/40"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#FF5A36] hover:bg-[#e44e2b] text-white text-xs font-bold uppercase tracking-wider transition-colors duration-200 cursor-pointer"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-[#5EEAD4]" />
-                  <span>Request OEM Quote &amp; Samples</span>
+                  <span>Request Quote &amp; Samples</span>
                 </button>
               </div>
             </div>
