@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import {
   ShieldCheck, Activity, Layers, Award, FileCheck2,
-  ChevronRight, ArrowUpRight, Menu, X,
+  ArrowUpRight, Menu, X,
   Instagram, ExternalLink, MapPin, PhoneCall, Mail, Scissors
 } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -305,43 +305,6 @@ export default function CategoryHub({
                 ? 'Manufactured in Sialkot with press-cut leatherwork and reinforced stitching across golf, fishing, work, mechanics, tactical, motorsport, cycling, and weightlifting categories.'
                 : 'Manufactured in Sialkot for international brands and athletic clubs, covering gymwear, fitness apparel, combed cotton t-shirts, weather-resistant jackets, fleece hoodies, and summer or winter tracksuits.'}
             </p>
-
-            <div className="flex flex-wrap gap-3 pt-2">
-              <button
-                onClick={() => navScroll(windowsSectionId)}
-                className={`px-7 py-3.5 rounded-xl font-bold text-xs sm:text-sm tracking-wider uppercase inline-flex items-center space-x-2 transition-colors cursor-pointer ${
-                  isGearwear
-                    ? 'bg-[#FF5A36] hover:bg-[#e44e2b] text-white'
-                    : 'bg-[#D9F0EC] hover:bg-white text-[#0B3D3B]'
-                }`}
-              >
-                <span>Browse Categories</span>
-                <ChevronRight className="w-4 h-4" />
-              </button>
-
-              <Link
-                to="/contact"
-                className="px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm tracking-wider uppercase inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-colors cursor-pointer"
-              >
-                <span>Request Quote</span>
-                <ArrowUpRight className="w-4 h-4 text-[#D9F0EC]" />
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-xl">
-              <div>
-                <span className="block font-display font-black text-2xl text-white">Since 2008</span>
-                <span className="text-[10px] font-mono text-[#D9F0EC] uppercase">Family-Owned Export</span>
-              </div>
-              <div>
-                <span className="block font-display font-black text-2xl text-white">90+</span>
-                <span className="text-[10px] font-mono text-[#D9F0EC] uppercase">Skilled Craftsmen</span>
-              </div>
-              <div>
-                <span className="block font-display font-black text-2xl text-white">OEM Ready</span>
-                <span className="text-[10px] font-mono text-[#D9F0EC] uppercase">Private Label</span>
-              </div>
-            </div>
           </div>
 
           <div className="lg:col-span-5">

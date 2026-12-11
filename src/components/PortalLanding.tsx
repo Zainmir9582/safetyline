@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   ArrowRight,
   ShieldCheck,
@@ -19,7 +19,6 @@ import { Link } from '../lib/router';
 import { settings } from '../data';
 import SEO from './SEO';
 import { getOrganizationSchema, getWebSiteSchema } from '../lib/seoSchemas';
-import InquiryLoadingModal from './InquiryLoadingModal';
 
 import safetylineLandingLogo from '../assets/images/safetyline_landing.png';
 import factoryBg from '../assets/images/factory.jpeg';
@@ -27,8 +26,6 @@ import tacticalGlovesImg from '../assets/images/blank_tactical_glove_17922475409
 import jacketsCatImg from '../assets/images/blank_tech_jacket_1792247565413.jpg';
 
 export default function PortalLanding() {
-  const [isInquiryModalOpen, setIsInquiryModalOpen] = useState(false);
-
   const portalSchemas = [getOrganizationSchema(), getWebSiteSchema()];
 
   return (
@@ -95,22 +92,6 @@ export default function PortalLanding() {
             </p>
           </div>
         </motion.div>
-
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-          <button
-            onClick={() => setIsInquiryModalOpen(true)}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#FF5A36] hover:bg-[#e44e2b] text-white text-xs font-semibold uppercase tracking-wider shadow-md transition-colors duration-200 cursor-pointer"
-          >
-            <span>Request Quote</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-          <Link
-            to="/about"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold uppercase tracking-wider border border-white/15 transition-colors duration-200 cursor-pointer"
-          >
-            <span>About Us</span>
-          </Link>
-        </div>
       </header>
 
       {/* Main Two-Division Showcase */}
@@ -430,12 +411,6 @@ export default function PortalLanding() {
           </div>
         </div>
       </footer>
-
-      <InquiryLoadingModal
-        isOpen={isInquiryModalOpen}
-        onClose={() => setIsInquiryModalOpen(false)}
-        settings={settings}
-      />
     </div>
   );
 }
