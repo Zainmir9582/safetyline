@@ -249,7 +249,7 @@ export default function PortalLanding() {
                 <div className="flex flex-wrap gap-1.5">
                   {[
                     'Golf Gloves', 
-                    'Fish Gloves', 
+                    'Fishing Apparel', 
                     'Work Gloves', 
                     'Mechanics Gloves', 
                     'Tactical Police', 

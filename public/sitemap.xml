@@ -44,8 +44,8 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://safetyline-ind.com/gearwear/fish-gloves</loc>
-    <lastmod>2026-12-10</lastmod>
+    <loc>https://safetyline-ind.com/gearwear/fishing-apparel</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -346,6 +346,60 @@
   <url>
     <loc>https://safetyline-ind.com/product/safety-line-7mm-high-density-scr-neoprene-knee-sleeves</loc>
     <lastmod>2026-03-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/product/safety-line-ocean-marlin-long-sleeve-fishing-jersey</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/product/safety-line-shadow-camo-scale-grip-fishing-gloves</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/product/safety-line-sketch-camo-fingerless-fishing-gloves</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/product/safety-line-blue-wave-convertible-fishing-gloves</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/product/safety-line-lakefront-trout-fishing-polo-shirt</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/product/safety-line-all-weather-insulated-fishing-gloves</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/product/safety-line-raglan-wave-camo-fishing-shirt</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/product/safety-line-stealth-cyan-wave-fishing-shirt</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://safetyline-ind.com/product/safety-line-electric-blue-marlin-fishing-polo</loc>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

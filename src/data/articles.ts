@@ -61,7 +61,7 @@ Selecting the right palm hide and dorsal fabric determines grip control, dexteri
 1. **Grade-AAA Cabretta Leather (Golf):** Ultra-thin supple sheepskin leather offering close club-handle feedback and micro-perforated airflow across our [Golf Gloves](/gearwear/golf-gloves) line.
 2. **Goat Leather & Split Cowhide (Work & Tactical):** High abrasion tolerance and tear strength for logistics, rigging, construction, and duty wear across [Work Gloves](/gearwear/work-gloves) and [Tactical Police Gloves](/gearwear/tactical-police-gloves).
 3. **Double-Layer Aramid & Fire-Treated Suede (Motorsport):** Flame-resistant knit backing paired with external reverse seams and steering grip palms across [Car Racing Gloves](/gearwear/motorcars-gloves).
-4. **Kevlar® & Silicone Hex Matrices (Fishing & Mechanics):** Puncture resistance and wet or oily tool traction in [Fish Gloves](/gearwear/fish-gloves) and [Mechanics Gloves](/gearwear/mechanics-gloves).
+4. **Kevlar® & Silicone Hex Matrices (Fishing & Mechanics):** Puncture resistance and wet or oily tool traction in [Fishing Apparel](/gearwear/fishing-apparel) and [Mechanics Gloves](/gearwear/mechanics-gloves).
 
 ---
 

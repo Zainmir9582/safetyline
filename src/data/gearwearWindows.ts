@@ -1,5 +1,5 @@
 import golfGlovesImg from '../assets/images/golf_glove_1.png';
-import fishGlovesImg from '../assets/images/fish_glove_1.png';
+import fishingApparelImg from '../assets/images/fishing_apparel_9.png';
 import workGlovesImg from '../assets/images/work_glove_1.png';
 import mechanicsGlovesImg from '../assets/images/mechanics_glove_1.png';
 import tacticalPoliceGlovesImg from '../assets/images/blank_police_glove_1792247591145.jpg';
@@ -67,30 +67,30 @@ export const GEARWEAR_WINDOWS: GearwearWindow[] = [
     iconName: 'Compass'
   },
   {
-    id: 'fish-gloves',
-    slug: 'fish-gloves',
+    id: 'fishing-apparel',
+    slug: 'fishing-apparel',
     group: 'tactical',
     groupLabel: 'Tacticals Series',
-    title: 'Fish Gloves',
-    shortTitle: 'Fish Gloves',
+    title: 'Fishing Apparel',
+    shortTitle: 'Fishing Apparel',
     badge: 'Marine Kevlar®',
-    minorDetail: 'Puncture-resistant marine & fishing protective gloves with wet-grip palms.',
-    tagline: 'Marine & Offshore Protective Fishing Gloves Manufacturer',
-    description: 'Sports gloves manufacturer producing cut- and puncture-resistant marine fishing gloves for offshore angling, leader handling, and wet-deck workwear in North American and European coastal markets.',
-    image: fishGlovesImg,
+    minorDetail: 'Puncture-resistant marine & fishing apparel and protective gloves with wet-grip palms.',
+    tagline: 'Marine & Offshore Fishing Apparel & Protective Gloves Manufacturer',
+    description: 'Sports gear and apparel manufacturer producing cut- and puncture-resistant marine fishing apparel and gloves for offshore angling, leader handling, and wet-deck performance in North American and European coastal markets.',
+    image: fishingApparelImg,
     features: [
-      'Puncture-resistant Kevlar® weave guarding against dorsal spines and wire cuts',
-      'Hexagonal high-traction silicone wet-palm texture for slime and slippery catches',
-      'UPF 50+ ultraviolet solar blocking fabric with quick-drain finger ports',
-      'Extended neoprene safety wrist cuff with heavy-duty pull tab'
+      'Sublimated quick-dry fishing jerseys & collared polos with custom OEM artwork',
+      'Puncture-resistant Kevlar® & silicone scale-grip marine fishing gloves',
+      'Breathable long-sleeve, raglan thumbhole, and fingerless sun-protection styles',
+      'All-weather insulated and convertible 2-finger gloves for cold-water angling'
     ],
     specs: [
-      { label: 'Cut Resistance', value: 'ANSI Level 3 / EN 388' },
-      { label: 'Grip Matrix', value: 'High-Vis Hydrophobic Silicone' },
-      { label: 'Sun Shield', value: 'UPF 50+ Certified' }
+      { label: 'Apparel Knit', value: 'Breathable Sublimated Poly' },
+      { label: 'Grip Matrix', value: 'Silicone Scale & Anti-Slip' },
+      { label: 'OEM Options', value: 'Custom Prints & Private Label' }
     ],
-    routePath: '/gearwear/fish-gloves',
-    codePrefix: 'GW-FG',
+    routePath: '/gearwear/fishing-apparel',
+    codePrefix: 'GW-FA',
     themeColor: '#0A4B54',
     iconName: 'Fish'
   },
@@ -313,8 +313,8 @@ export function getGearwearWindowBySlug(slug: string): GearwearWindow | undefine
   if (normalized === 'golf' || normalized === 'golf-glove') {
     return GEARWEAR_WINDOWS.find(w => w.slug === 'golf-gloves');
   }
-  if (normalized === 'fish' || normalized === 'fishing' || normalized === 'fishing-gloves') {
-    return GEARWEAR_WINDOWS.find(w => w.slug === 'fish-gloves');
+  if (normalized === 'fish' || normalized === 'fishing' || normalized === 'fish-gloves' || normalized === 'fishing-gloves' || normalized === 'fishing-apparel') {
+    return GEARWEAR_WINDOWS.find(w => w.slug === 'fishing-apparel');
   }
   if (normalized === 'work' || normalized === 'working-gloves' || normalized === 'work-glove') {
     return GEARWEAR_WINDOWS.find(w => w.slug === 'work-gloves');

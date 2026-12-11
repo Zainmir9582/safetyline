@@ -32,7 +32,7 @@ export const GearwearWindowsSection: React.FC<GearwearWindowsSectionProps> = ({
   const getWindowProductCount = (slug: string) => {
     return products.filter(p => {
       const matchCat = p.categoryId === 'cat-gearwear';
-      const matchSub = p.subcategory === slug;
+      const matchSub = p.subcategory === slug || (slug === 'fishing-apparel' && p.subcategory === 'fish-gloves');
       return matchCat && matchSub;
     }).length;
   };

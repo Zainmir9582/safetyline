@@ -18,7 +18,7 @@ const BlogDetails = lazy(() => import('./components/BlogDetails'));
 const AboutUs = lazy(() => import('./components/AboutUs'));
 const ContactUs = lazy(() => import('./components/ContactUs'));
 
-const LOCAL_STORAGE_PRODUCTS_KEY = 'safetyline_catalogue_v31';
+const LOCAL_STORAGE_PRODUCTS_KEY = 'safetyline_catalogue_v32';
 
 export default function App() {
   const currentPath = usePath();
@@ -27,6 +27,7 @@ export default function App() {
   const [products, setProducts] = useState<Product[]>(() => {
     try {
       // Clear legacy storage keys that may have cached previous products
+      localStorage.removeItem('safetyline_catalogue_v31');
       localStorage.removeItem('safetyline_catalogue_v30');
       localStorage.removeItem('safetyline_catalogue_v29');
       localStorage.removeItem('safetyline_catalogue_v28');
@@ -193,8 +194,8 @@ export default function App() {
       windowSlugMatch = cleanPath.substring('/gearwear/'.length);
     } else if (cleanPath === '/golf-gloves' || cleanPath === '/products/golf-gloves') {
       windowSlugMatch = 'golf-gloves';
-    } else if (cleanPath === '/fish-gloves' || cleanPath === '/fishing-gloves' || cleanPath === '/products/fish-gloves') {
-      windowSlugMatch = 'fish-gloves';
+    } else if (cleanPath === '/fishing-apparel' || cleanPath === '/products/fishing-apparel' || cleanPath === '/fish-gloves' || cleanPath === '/fishing-gloves' || cleanPath === '/products/fish-gloves') {
+      windowSlugMatch = 'fishing-apparel';
     } else if (cleanPath === '/work-gloves' || cleanPath === '/products/work-gloves') {
       windowSlugMatch = 'work-gloves';
     } else if (cleanPath === '/mechanics-gloves' || cleanPath === '/mechanic-gloves' || cleanPath === '/products/mechanics-gloves') {

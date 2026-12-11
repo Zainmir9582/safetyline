@@ -32,10 +32,10 @@ const GEARWEAR_SEO_MAP: Record<string, { title: string; description: string; key
     description: 'Direct golf gloves manufacturer in Sialkot producing AAA Cabretta leather and synthetic golf gloves for USA, UK, and European brands.',
     keywords: 'golf gloves manufacturer, sports gloves manufacturer, cabretta leather golf gloves, wholesale golf gloves, Safety Line',
   },
-  'fish-gloves': {
-    title: 'Marine & Fishing Gloves Manufacturer | Protective Handwear',
-    description: 'Sports gloves manufacturer producing cut-resistant marine and fishing gloves engineered for wet grip and cold-weather durability.',
-    keywords: 'fishing gloves manufacturer, marine gloves, protective work gloves, sports gloves manufacturer, Safety Line',
+  'fishing-apparel': {
+    title: 'Fishing Apparel & Marine Protective Gloves Manufacturer',
+    description: 'Manufacturer producing cut-resistant marine fishing apparel and protective gloves engineered for wet grip and offshore durability.',
+    keywords: 'fishing apparel manufacturer, marine fishing gear, protective work gloves, sports gloves manufacturer, Safety Line',
   },
   'work-gloves': {
     title: 'Industrial Work Gloves & Protective Handwear Manufacturer',
@@ -104,10 +104,19 @@ import gg6Img from '../assets/images/golf_glove_6.png';
 import gg7Img from '../assets/images/golf_glove_7.png';
 import gg8Img from '../assets/images/golf_glove_8.png';
 
-// Fish Gloves Assets
+// Fishing Apparel Assets
 import fg1Img from '../assets/images/fish_glove_1.png';
 import fg2Img from '../assets/images/fish_glove_2.png';
 import fg3Img from '../assets/images/fish_glove_3.png';
+import fa1Img from '../assets/images/fishing_apparel_1.png';
+import fa2Img from '../assets/images/fishing_apparel_2.png';
+import fa3Img from '../assets/images/fishing_apparel_3.png';
+import fa4Img from '../assets/images/fishing_apparel_4.png';
+import fa5Img from '../assets/images/fishing_apparel_5.png';
+import fa6Img from '../assets/images/fishing_apparel_6.png';
+import fa7Img from '../assets/images/fishing_apparel_7.png';
+import fa8Img from '../assets/images/fishing_apparel_8.png';
+import fa9Img from '../assets/images/fishing_apparel_9.png';
 
 // Work Gloves Assets
 import wg1Img from '../assets/images/work_glove_1.png';
@@ -400,8 +409,144 @@ export const GOLF_GLOVE_MODELS: CarRacingGloveSpec[] = [
 
 export const FISH_GLOVE_MODELS: CarRacingGloveSpec[] = [
   {
+    code: 'GW-FA-01',
+    name: 'Safety Line Ocean Marlin Long-Sleeve Performance Fishing Jersey',
+    slug: 'safety-line-ocean-marlin-long-sleeve-fishing-jersey',
+    livery: 'Ocean Sky Blue / Deep Navy',
+    image: fa1Img,
+    slideImage: fa1Img,
+    badge: 'Sublimated Jersey',
+    flameRating: 'Lightweight Moisture-Wicking Knit',
+    palmMatrix: 'Full-Dye Sublimated Marlin & Back Print',
+    seamType: 'Flat-Feel Athletic Crew-Neck Construction',
+    knuckleArmor: 'Long-Sleeve Sun Coverage Fit',
+    targetDiscipline: 'Offshore Angling, Charters & Coastal Fishing',
+    summary: 'Long-sleeve crew-neck fishing jersey with full-dye ocean blue marlin front graphic, patterned sleeves, and breathable quick-dry performance fabric.'
+  },
+  {
+    code: 'GW-FA-02',
+    name: 'Safety Line Shadow Camo Scale-Grip Neoprene Fishing Gloves',
+    slug: 'safety-line-shadow-camo-scale-grip-fishing-gloves',
+    livery: 'Charcoal Camo / Matte Black / High-Vis Orange',
+    image: fa2Img,
+    slideImage: fa2Img,
+    badge: 'Scale-Grip Marine',
+    flameRating: 'Water-Resistant Neoprene Shell',
+    palmMatrix: 'Raised High-Vis Orange Silicone Fish-Scale Palm',
+    seamType: 'Extended Slip-On Wrist Cuff',
+    knuckleArmor: 'Monochrome Camo Flexible Backhand',
+    targetDiscipline: 'Wet-Deck Rod Control & All-Season Angling',
+    summary: 'Full-finger marine fishing gloves pairing a dark monochrome camo backhand with high-contrast orange silicone fish-scale palm grip and slip-on cuff.'
+  },
+  {
+    code: 'GW-FA-03',
+    name: 'Safety Line Sketch Camo Fingerless Sun-Protection Fishing Gloves',
+    slug: 'safety-line-sketch-camo-fingerless-fishing-gloves',
+    livery: 'Ice White / Slate Grey Fish Sketch',
+    image: fa3Img,
+    slideImage: fa3Img,
+    badge: 'Fingerless Sun-Shield',
+    flameRating: '4-Way Stretch Breathable Knit',
+    palmMatrix: 'Reinforced Light-Grey Microfiber Palm Pads',
+    seamType: 'Open-Tip Dexterity Cut with Wrist Pull Tab',
+    knuckleArmor: 'Extended Cuff Backhand Coverage',
+    targetDiscipline: 'Warm-Weather Casting, Flats & Knot Tying',
+    summary: 'Half-finger breathable fishing gloves with all-over monochrome fish sketch print, reinforced grey microfiber palm overlays, and wrist pull tab.'
+  },
+  {
+    code: 'GW-FA-04',
+    name: 'Safety Line Blue Wave Convertible 2-Finger Fishing Gloves',
+    slug: 'safety-line-blue-wave-convertible-fishing-gloves',
+    livery: 'Ocean Blue Wave Camo / Charcoal / Black',
+    image: fa4Img,
+    slideImage: fa4Img,
+    badge: '2-Finger Flip-Back',
+    flameRating: 'Stretch Neoprene Cold-Spray Guard',
+    palmMatrix: 'Textured Raised-Dot Anti-Slip Synthetic Palm',
+    seamType: 'Adjustable Velcro Wrist Strap & Pairing Buckle',
+    knuckleArmor: 'Convertible Thumb & Index Flip Caps',
+    targetDiscipline: 'Cool-Morning Angling, Baiting & Tackle Work',
+    summary: 'Convertible fishing gloves featuring flip-back thumb and index fingertips, dotted non-slip grey palm, blue water-camo backhand, and Safety Line Velcro cuff.'
+  },
+  {
+    code: 'GW-FA-05',
+    name: 'Safety Line Lakefront Trout Short-Sleeve Fishing Polo Shirt',
+    slug: 'safety-line-lakefront-trout-fishing-polo-shirt',
+    livery: 'Olive Camo / Charcoal / Stone Grey',
+    image: fa5Img,
+    slideImage: fa5Img,
+    badge: 'Sublimated Polo',
+    flameRating: 'Breathable Polyester Pique Knit',
+    palmMatrix: 'Fade-Resistant Full-Bleed Sublimation',
+    seamType: '3-Button Placket with Structured Fold Collar',
+    knuckleArmor: 'Relaxed Casting Shoulder Cut',
+    targetDiscipline: 'Freshwater Angling, Fishing Clubs & Casual Wear',
+    summary: 'Short-sleeve 3-button collared fishing polo in olive-grey camo and charcoal with sublimated lakefront silhouette, trout artwork, and moisture-wicking comfort.'
+  },
+  {
+    code: 'GW-FA-06',
+    name: 'Safety Line All-Weather Insulated Marine Fishing Gloves',
+    slug: 'safety-line-all-weather-insulated-fishing-gloves',
+    livery: 'Black / Charcoal Grey / Safety Orange',
+    image: fa6Img,
+    slideImage: fa6Img,
+    badge: 'Cold-Water Insulated',
+    flameRating: 'Insulated Weather-Resistant Softshell',
+    palmMatrix: 'Reinforced Abrasion Palm & High-Vis Fingertips',
+    seamType: 'Bound Extended Cuff with Safety Line Wrist Mark',
+    knuckleArmor: 'Structured Dorsal Knuckle Reinforcement',
+    targetDiscipline: 'Cold-Water Offshore Runs & Winter Fishing',
+    summary: 'Cold-water full-finger fishing gloves combining black and charcoal weather-resistant panels, high-visibility orange fingertip reinforcements, and extended cuff.'
+  },
+  {
+    code: 'GW-FA-07',
+    name: 'Safety Line Raglan Wave Camo Performance Fishing Shirt',
+    slug: 'safety-line-raglan-wave-camo-fishing-shirt',
+    livery: 'Crisp White / Ocean Blue Wave Camo / Patriotic Back',
+    image: fa7Img,
+    slideImage: fa7Img,
+    badge: 'Raglan Thumbhole',
+    flameRating: 'Featherlight Polyester-Spandex Knit',
+    palmMatrix: 'Quick-Dry Stretch Body & Sublimated Sleeves',
+    seamType: 'Ergonomic Raglan Sleeves with Thumbhole Cuffs',
+    knuckleArmor: 'Extended Back-of-Hand Cuff Coverage',
+    targetDiscipline: 'Tournament Bass Angling & Offshore Sun Wear',
+    summary: 'Long-sleeve raglan fishing shirt featuring a clean white torso, blue watercolor wave-camo sleeves with thumbhole cuffs, chest logo, and full-back bass artwork.'
+  },
+  {
+    code: 'GW-FA-08',
+    name: 'Safety Line Stealth Cyan Wave Long-Sleeve Fishing Shirt',
+    slug: 'safety-line-stealth-cyan-wave-fishing-shirt',
+    livery: 'Stealth Black / Cyan Wave / Slate Grey',
+    image: fa8Img,
+    slideImage: fa8Img,
+    badge: 'Stealth Wave Series',
+    flameRating: 'Quick-Dry Performance Polyester Knit',
+    palmMatrix: 'Sublimated Cyan & Slate Wave Camo Panels',
+    seamType: 'Crew-Neck Athletic Cut with Vertical Back Stripe',
+    knuckleArmor: 'Full-Length Breathable Sleeves',
+    targetDiscipline: 'Coastal, Charter & Team Tournament Fishing',
+    summary: 'Sleek black crew-neck long-sleeve fishing shirt accented with cyan and slate wave camo panels, chest Safety Line emblem, and vertical cyan back stripe.'
+  },
+  {
+    code: 'GW-FA-09',
+    name: 'Safety Line Electric Blue Marlin Long-Sleeve Fishing Polo',
+    slug: 'safety-line-electric-blue-marlin-fishing-polo',
+    livery: 'Electric Ocean Blue / Jet Black',
+    image: fa9Img,
+    slideImage: fa9Img,
+    badge: 'Tournament Polo',
+    flameRating: 'Breathable Sublimated Performance Knit',
+    palmMatrix: 'Front & Back Marlin Artwork with Black Side Panels',
+    seamType: '3-Button Collared Long-Sleeve Construction',
+    knuckleArmor: 'Structured Collar Neck Sun Shade',
+    targetDiscipline: 'Offshore Tournament Teams & Charter Crews',
+    summary: 'Long-sleeve 3-button collared tournament fishing polo in electric ocean blue and black with leaping marlin artwork on front and back and chest Safety Line logo.'
+  },
+  {
     code: 'GW-FG-01',
     name: 'Safety Line Marine Kevlar® Anti-Puncture Fishing Gloves',
+    slug: 'safety-line-marine-kevlar-anti-puncture-fishing-gloves',
     livery: 'Ocean Blue / Slate Grey',
     image: fg1Img,
     slideImage: fg1Img,
@@ -416,6 +561,7 @@ export const FISH_GLOVE_MODELS: CarRacingGloveSpec[] = [
   {
     code: 'GW-FG-02',
     name: 'Safety Line Steel-Core Fillet & Cut-Resistant Gloves',
+    slug: 'safety-line-steel-core-fillet-cut-resistant-gloves',
     livery: 'Silver-Grey Knit / Navy Blue Dipped',
     image: fg2Img,
     slideImage: fg2Img,
@@ -430,6 +576,7 @@ export const FISH_GLOVE_MODELS: CarRacingGloveSpec[] = [
   {
     code: 'GW-FG-03',
     name: 'Safety Line Offshore Big Game Leadering Gloves',
+    slug: 'safety-line-offshore-big-game-leadering-gloves',
     livery: 'Cyan Teal / Stealth Black',
     image: fg3Img,
     slideImage: fg3Img,
@@ -600,7 +747,7 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
   const isCarRacing = currentWindow.slug === 'motorcars-gloves' || currentWindow.slug === 'car-racing';
   const isCycling = currentWindow.slug === 'cycling-gloves';
   const isGolf = currentWindow.slug === 'golf-gloves';
-  const isFish = currentWindow.slug === 'fish-gloves';
+  const isFish = currentWindow.slug === 'fishing-apparel' || currentWindow.slug === 'fish-gloves';
   const isWork = currentWindow.slug === 'work-gloves';
   const isMechanics = currentWindow.slug === 'mechanics-gloves';
   const isWeightLifting = currentWindow.slug === 'weight-lifting';
@@ -632,7 +779,7 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
     isCarRacing ? 'Car Racing Gloves Series' 
     : isCycling ? 'Cycling Gloves Series' 
     : isGolf ? 'Golf Gloves Series' 
-    : isFish ? 'Fish Gloves Series'
+    : isFish ? 'Fishing Apparel Series'
     : isWork ? 'Work Gloves Series'
     : isMechanics ? 'Mechanics Gloves Series'
     : isWeightLifting ? 'Weight Lifting Equipment Series'
@@ -689,8 +836,8 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
 
       if (slug === 'golf-gloves') {
         isKeywordMatch = pName.includes('golf') || pCode.includes('gg');
-      } else if (slug === 'fish-gloves') {
-        isKeywordMatch = pName.includes('fish') || pName.includes('marine') || pName.includes('angling') || pCode.includes('fg');
+      } else if (slug === 'fishing-apparel' || slug === 'fish-gloves') {
+        isKeywordMatch = sub === 'fish-gloves' || sub === 'fishing-apparel' || pName.includes('fish') || pName.includes('marine') || pName.includes('angling') || pCode.includes('fg') || pCode.includes('fa');
       } else if (slug === 'work-gloves') {
         isKeywordMatch = pName.includes('work') || pName.includes('rigg') || pName.includes('construct') || pCode.includes('wg');
       } else if (slug === 'mechanics-gloves') {
@@ -901,7 +1048,7 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                 <span className="text-[#EA2227]">SAFETY</span> <span className="text-slate-900">LINE</span>
               </span>
               <span className="text-[9px] font-mono tracking-wider text-slate-500 uppercase mt-0.5 font-bold">
-                {isCarRacing ? 'Motorsport Handwear' : isGolf ? 'Tour Precision Golf' : isCycling ? 'Aero Cycling Series' : isFish ? 'Marine Kevlar® Series' : isWork ? 'Industrial Safety Line' : isMechanics ? 'Workshop Mechanics Series' : isWeightLifting ? 'Strength & Conditioning' : currentWindow.badge}
+                {isCarRacing ? 'Motorsport Handwear' : isGolf ? 'Tour Precision Golf' : isCycling ? 'Aero Cycling Series' : isFish ? 'Fishing Apparel Series' : isWork ? 'Industrial Safety Line' : isMechanics ? 'Workshop Mechanics Series' : isWeightLifting ? 'Strength & Conditioning' : currentWindow.badge}
               </span>
             </div>
           </div>
@@ -1151,7 +1298,7 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                     : isCycling 
                     ? 'Official Safety Line Aero Cycling Gloves' 
                     : isFish 
-                    ? 'Official Safety Line Marine Fish Gloves' 
+                    ? 'Official Safety Line Fishing Apparel' 
                     : isWork 
                     ? 'Official Safety Line Industrial Work Gloves' 
                     : isMechanics 
@@ -1301,6 +1448,10 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                         ) : product.productCode?.startsWith('GW-GG') ? (
                           <div className="absolute top-3 right-3 bg-[#0B3D3B]/90 backdrop-blur-xs text-white border border-[#0B3D3B] px-2 py-0.5 rounded text-[9px] font-mono font-semibold uppercase">
                             AAA Cabretta
+                          </div>
+                        ) : product.productCode?.startsWith('GW-FA') ? (
+                          <div className="absolute top-3 right-3 bg-[#0A4B54]/90 backdrop-blur-xs text-white border border-[#0A4B54] px-2 py-0.5 rounded text-[9px] font-mono font-semibold uppercase">
+                            Marine Series
                           </div>
                         ) : null}
 
@@ -1472,6 +1623,10 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                             <div className="absolute top-2.5 right-2.5 bg-[#0B3D3B]/90 text-white border border-[#0B3D3B] px-2 py-0.5 rounded text-[9px] font-mono font-semibold uppercase">
                               AAA Cabretta
                             </div>
+                          ) : product.productCode?.startsWith('GW-FA') ? (
+                            <div className="absolute top-2.5 right-2.5 bg-[#0A4B54]/90 text-white border border-[#0A4B54] px-2 py-0.5 rounded text-[9px] font-mono font-semibold uppercase">
+                              Marine Series
+                            </div>
                           ) : null}
                         </Link>
 
@@ -1537,7 +1692,7 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                                   : isCycling 
                                   ? 'UCI Aero Pro Certified' 
                                   : isFish
-                                  ? 'ANSI A3 / EN 388 Marine Cut'
+                                  ? (product.productCode?.startsWith('GW-FA') ? 'Marine Fishing Performance Series' : 'ANSI A3 / EN 388 Marine Cut')
                                   : isWork
                                   ? 'EN 388 Industrial Heavy-Duty'
                                   : isMechanics
@@ -1713,7 +1868,19 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                     {inspectGlove.code}
                   </span>
                   <span className="text-xs font-mono text-slate-300">
-                    {inspectGlove.code.startsWith('GW-CR') ? 'Motorsport Specification Sheet' : inspectGlove.code.startsWith('GW-CG') ? 'Aero Cycling Specification Sheet' : 'Tour Golf Specification Sheet'}
+                    {inspectGlove.code.startsWith('GW-CR')
+                      ? 'Motorsport Specification Sheet'
+                      : inspectGlove.code.startsWith('GW-CG')
+                      ? 'Aero Cycling Specification Sheet'
+                      : inspectGlove.code.startsWith('GW-FA') || inspectGlove.code.startsWith('GW-FG')
+                      ? 'Fishing Apparel Specification Sheet'
+                      : inspectGlove.code.startsWith('GW-WG')
+                      ? 'Industrial Work Specification Sheet'
+                      : inspectGlove.code.startsWith('GW-MG')
+                      ? 'Mechanics Specification Sheet'
+                      : inspectGlove.code.startsWith('GW-WL')
+                      ? 'Weight Lifting Specification Sheet'
+                      : 'Tour Golf Specification Sheet'}
                   </span>
                 </div>
                 <button
@@ -1774,23 +1941,33 @@ export const GearwearWindowPage: React.FC<GearwearWindowPageProps> = ({
                       {inspectGlove.summary}
                     </p>
                     <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
-                      <div className="flex justify-between">
-                        <span className="text-slate-500">
-                          {inspectGlove.code.startsWith('GW-CR') ? 'Flame Rating:' : inspectGlove.code.startsWith('GW-CG') ? 'Protection Rating:' : 'Leather & Rating:'}
+                      <div className="flex justify-between gap-3">
+                        <span className="text-slate-500 shrink-0">
+                          {inspectGlove.code.startsWith('GW-CR')
+                            ? 'Flame Rating:'
+                            : inspectGlove.code.startsWith('GW-CG')
+                            ? 'Protection Rating:'
+                            : inspectGlove.code.startsWith('GW-FA') || inspectGlove.code.startsWith('GW-FG')
+                            ? 'Material / Protection:'
+                            : 'Leather & Rating:'}
                         </span>
-                        <span className="font-mono font-bold text-[#EA2227]">{inspectGlove.flameRating}</span>
+                        <span className="font-mono font-bold text-[#EA2227] text-right">{inspectGlove.flameRating}</span>
                       </div>
-                      <div className="flex justify-between">
-                        <span className="text-slate-500">Seam Type:</span>
-                        <span className="font-semibold text-slate-800">{inspectGlove.seamType}</span>
+                      <div className="flex justify-between gap-3">
+                        <span className="text-slate-500 shrink-0">
+                          {inspectGlove.code.startsWith('GW-FA') ? 'Construction:' : 'Seam Type:'}
+                        </span>
+                        <span className="font-semibold text-slate-800 text-right">{inspectGlove.seamType}</span>
                       </div>
-                      <div className="flex justify-between">
-                        <span className="text-slate-500">Knuckle Armor:</span>
-                        <span className="font-semibold text-slate-800">{inspectGlove.knuckleArmor}</span>
+                      <div className="flex justify-between gap-3">
+                        <span className="text-slate-500 shrink-0">
+                          {inspectGlove.code.startsWith('GW-FA') ? 'Fit & Coverage:' : 'Knuckle Armor:'}
+                        </span>
+                        <span className="font-semibold text-slate-800 text-right">{inspectGlove.knuckleArmor}</span>
                       </div>
-                      <div className="flex justify-between">
-                        <span className="text-slate-500">Primary Discipline:</span>
-                        <span className="font-semibold text-slate-800">{inspectGlove.targetDiscipline}</span>
+                      <div className="flex justify-between gap-3">
+                        <span className="text-slate-500 shrink-0">Primary Discipline:</span>
+                        <span className="font-semibold text-slate-800 text-right">{inspectGlove.targetDiscipline}</span>
                       </div>
                     </div>
                   </div>

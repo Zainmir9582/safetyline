@@ -75,7 +75,7 @@ export default function ListingModal({
       let codePrefix = 'GW-';
       if (defaultCategory === 'gearwear') {
         if (resolvedSub === 'golf-gloves') codePrefix = 'GW-GG-';
-        else if (resolvedSub === 'fish-gloves') codePrefix = 'GW-FG-';
+        else if (resolvedSub === 'fishing-apparel' || resolvedSub === 'fish-gloves') codePrefix = 'GW-FG-';
         else if (resolvedSub === 'work-gloves') codePrefix = 'GW-WG-';
         else if (resolvedSub === 'mechanics-gloves') codePrefix = 'GW-MG-';
         else if (resolvedSub === 'tactical-police-gloves' || resolvedSub === 'tactical-gloves') codePrefix = 'GW-TP-';
@@ -309,7 +309,7 @@ export default function ListingModal({
                       if (!productToEdit) {
                         let prefix = 'GW-TP-';
                         if (newSub === 'golf-gloves') prefix = 'GW-GG-';
-                        else if (newSub === 'fish-gloves') prefix = 'GW-FG-';
+                        else if (newSub === 'fishing-apparel' || newSub === 'fish-gloves') prefix = 'GW-FG-';
                         else if (newSub === 'work-gloves') prefix = 'GW-WG-';
                         else if (newSub === 'mechanics-gloves') prefix = 'GW-MG-';
                         else if (newSub === 'tactical-police-gloves' || newSub === 'tactical-gloves') prefix = 'GW-TP-';
@@ -324,7 +324,7 @@ export default function ListingModal({
                   >
                     <optgroup label="Tacticals Categories">
                       <option value="golf-gloves">⛳ Golf Gloves</option>
-                      <option value="fish-gloves">🐟 Fish Gloves</option>
+                      <option value="fishing-apparel">🐟 Fishing Apparel</option>
                       <option value="work-gloves">🔨 Work Gloves</option>
                       <option value="mechanics-gloves">🔧 Mechanics Gloves</option>
                       <option value="tactical-police-gloves">🛡️ Tactical Police Gloves</option>

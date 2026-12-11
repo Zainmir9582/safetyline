@@ -33,10 +33,19 @@ import gg6Img from '../assets/images/golf_glove_6.png';
 import gg7Img from '../assets/images/golf_glove_7.png';
 import gg8Img from '../assets/images/golf_glove_8.png';
 
-// Fish Gloves Assets
+// Fishing Apparel Assets (Transparent PNGs)
 import fg1Img from '../assets/images/fish_glove_1.png';
 import fg2Img from '../assets/images/fish_glove_2.png';
 import fg3Img from '../assets/images/fish_glove_3.png';
+import fa1Img from '../assets/images/fishing_apparel_1.png';
+import fa2Img from '../assets/images/fishing_apparel_2.png';
+import fa3Img from '../assets/images/fishing_apparel_3.png';
+import fa4Img from '../assets/images/fishing_apparel_4.png';
+import fa5Img from '../assets/images/fishing_apparel_5.png';
+import fa6Img from '../assets/images/fishing_apparel_6.png';
+import fa7Img from '../assets/images/fishing_apparel_7.png';
+import fa8Img from '../assets/images/fishing_apparel_8.png';
+import fa9Img from '../assets/images/fishing_apparel_9.png';
 
 // Work Gloves Assets
 import wg1Img from '../assets/images/work_glove_1.png';
@@ -799,14 +808,257 @@ export const gearwearProducts: Product[] = [
     createdAt: '2026-03-22T08:00:00.000Z'
   },
 
-  // 5. Fish Gloves Category (GW-FG)
+  // 5. Fishing Apparel Category (GW-FA & GW-FG)
+  {
+    id: 'prod-fa-01',
+    name: 'Safety Line Ocean Marlin Long-Sleeve Performance Fishing Jersey',
+    slug: 'safety-line-ocean-marlin-long-sleeve-fishing-jersey',
+    categoryId: 'cat-gearwear',
+    categoryName: 'Gearwear',
+    subcategory: 'fishing-apparel',
+    shortDescription: 'Long-sleeve crew-neck fishing jersey with full-dye ocean blue marlin front graphic, patterned sleeves, and breathable quick-dry performance fabric.',
+    longDescription: 'Engineered for offshore angling, coastal charters, and warm-weather tournament wear. Constructed from lightweight moisture-wicking polyester knit with vibrant full-bleed dye sublimation featuring an ocean-blue gradient, leaping marlin front artwork, and "Gone Fishing" back print.',
+    material: 'Lightweight Breathable Polyester Knit (Sublimated Performance Finish)',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Ocean Sky Blue / Deep Navy'],
+    features: [
+      'Full-coverage dye-sublimated ocean blue gradient with leaping marlin front artwork and "Gone Fishing" back graphic',
+      'Lightweight moisture-wicking polyester knit engineered for hot-weather coastal and offshore comfort',
+      'Long-sleeve crew-neck cut providing full-arm coverage under direct sunlight',
+      'Available for custom OEM sublimation artwork, club branding, and private-label neck tags'
+    ],
+    productCode: 'GW-FA-01',
+    status: 'Active',
+    displayOrder: 1,
+    coverImage: fa1Img,
+    galleryImages: [fa1Img],
+    seoTitle: 'Ocean Marlin Long-Sleeve Fishing Jersey | Safety Line',
+    seoDescription: 'Sublimated long-sleeve ocean blue marlin performance fishing jersey made with quick-dry breathable polyester knit for wholesale OEM buyers by Safety Line.',
+    createdAt: '2026-12-11T10:00:00.000Z'
+  },
+  {
+    id: 'prod-fa-02',
+    name: 'Safety Line Shadow Camo Scale-Grip Neoprene Fishing Gloves',
+    slug: 'safety-line-shadow-camo-scale-grip-fishing-gloves',
+    categoryId: 'cat-gearwear',
+    categoryName: 'Gearwear',
+    subcategory: 'fishing-apparel',
+    shortDescription: 'Full-finger marine fishing gloves pairing a dark monochrome camo backhand with high-contrast orange silicone fish-scale palm grip and slip-on cuff.',
+    longDescription: 'Built for wet-deck rod handling, cold spray protection, and non-slip control in offshore and freshwater conditions. Features a sleek dark grey and black camo backhand paired with a matte black palm overlaid with raised orange silicone fish-scale traction zones.',
+    material: 'Water-Resistant Neoprene Backhand & Silicone Fish-Scale Grip Palm',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Charcoal Camo / Matte Black / High-Vis Orange'],
+    features: [
+      'Raised orange fish-scale silicone grip pattern across thumb, index finger, and palm for wet line control',
+      'Smooth water-resistant neoprene shell helping shield hands against cold wind and spray',
+      'Ergonomic full-finger contour with extended slip-on cuff for a snug, snag-free fit',
+      'Custom camo patterns, silicone grip colors, and private-label OEM branding available'
+    ],
+    productCode: 'GW-FA-02',
+    status: 'Active',
+    displayOrder: 2,
+    coverImage: fa2Img,
+    galleryImages: [fa2Img],
+    seoTitle: 'Shadow Camo Scale-Grip Fishing Gloves | Safety Line',
+    seoDescription: 'Full-finger dark camo neoprene fishing gloves with high-visibility orange silicone fish-scale grip palm manufactured by Safety Line.',
+    createdAt: '2026-12-11T10:05:00.000Z'
+  },
+  {
+    id: 'prod-fa-03',
+    name: 'Safety Line Sketch Camo Fingerless Sun-Protection Fishing Gloves',
+    slug: 'safety-line-sketch-camo-fingerless-fishing-gloves',
+    categoryId: 'cat-gearwear',
+    categoryName: 'Gearwear',
+    subcategory: 'fishing-apparel',
+    shortDescription: 'Half-finger breathable fishing gloves with all-over monochrome fish sketch print, reinforced grey microfiber palm overlays, and wrist pull tab.',
+    longDescription: 'Designed for warm-weather casting, flats angling, and high-dexterity tackle work. Combines a lightweight stretch monochrome fish-illustration fabric with durable grey synthetic suede palm and thumb pads plus an integrated wrist pull tab.',
+    material: '4-Way Stretch Sun-Shield Knit & Reinforced Microfiber Suede Palm Pads',
+    sizes: ['S', 'M', 'L', 'XL'],
+    colors: ['Ice White / Slate Grey Fish Sketch'],
+    features: [
+      'Open-fingertip cut preserving bare-finger sensitivity for knot tying, baiting, and reel control',
+      'Reinforced light-grey microfiber palm and thumb overlays guarding against line burn and rod friction',
+      'Lightweight breathable stretch backhand with extended cuff for prolonged sun coverage',
+      'Integrated woven wrist pull tab for fast removal when hands are wet'
+    ],
+    productCode: 'GW-FA-03',
+    status: 'Active',
+    displayOrder: 3,
+    coverImage: fa3Img,
+    galleryImages: [fa3Img],
+    seoTitle: 'Sketch Camo Fingerless Fishing Gloves | Safety Line',
+    seoDescription: 'Breathable half-finger sun-protection fishing gloves with fish sketch print, reinforced microfiber palm pads, and wrist pull tab by Safety Line.',
+    createdAt: '2026-12-11T10:10:00.000Z'
+  },
+  {
+    id: 'prod-fa-04',
+    name: 'Safety Line Blue Wave Convertible 2-Finger Fishing Gloves',
+    slug: 'safety-line-blue-wave-convertible-fishing-gloves',
+    categoryId: 'cat-gearwear',
+    categoryName: 'Gearwear',
+    subcategory: 'fishing-apparel',
+    shortDescription: 'Convertible fishing gloves featuring flip-back thumb and index fingertips, dotted non-slip grey palm, blue water-camo backhand, and Safety Line Velcro cuff.',
+    longDescription: 'Versatile cold-morning and all-season angling gloves engineered for instant transition between warmth and fine tackle work. Flip-back thumb and index finger caps expose fingertips on demand while the raised-dot grey palm and adjustable Velcro wrist strap secure every cast.',
+    material: 'Water-Camo Stretch Neoprene, Textured Anti-Slip Palm & Hook-and-Loop Cuff',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Ocean Blue Wave Camo / Charcoal / Black'],
+    features: [
+      'Flip-back thumb and index fingertip caps for effortless knot tying and lure changes without removing gloves',
+      'High-traction raised-dot grip zones across grey synthetic palm and thumb base',
+      'Adjustable black Velcro wrist strap with Safety Line SL logo and side pairing clip buckle',
+      'Flexible ocean-blue water-camo neoprene upper ideal for windy decks and cool mornings'
+    ],
+    productCode: 'GW-FA-04',
+    status: 'Active',
+    displayOrder: 4,
+    coverImage: fa4Img,
+    galleryImages: [fa4Img],
+    seoTitle: 'Blue Wave Convertible 2-Finger Fishing Gloves | Safety Line',
+    seoDescription: 'Convertible blue camo fishing gloves with flip-back thumb and index tips, anti-slip dotted palm, and Velcro wrist strap by Safety Line.',
+    createdAt: '2026-12-11T10:15:00.000Z'
+  },
+  {
+    id: 'prod-fa-05',
+    name: 'Safety Line Lakefront Trout Short-Sleeve Fishing Polo Shirt',
+    slug: 'safety-line-lakefront-trout-fishing-polo-shirt',
+    categoryId: 'cat-gearwear',
+    categoryName: 'Gearwear',
+    subcategory: 'fishing-apparel',
+    shortDescription: 'Short-sleeve 3-button collared fishing polo in olive-grey camo and charcoal with sublimated lakefront silhouette, trout artwork, and moisture-wicking comfort.',
+    longDescription: 'Crafted for casual freshwater angling, fishing clubs, and retail gift collections. Cut from breathable polyester pique with a structured 3-button collar and crisp full-bleed dye sublimation depicting woodland lake scenery and leaping trout graphics.',
+    material: 'Breathable Sublimated Polyester Pique Knit',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Olive Camo / Charcoal / Stone Grey'],
+    features: [
+      'Classic 3-button front placket and fold-over collar crafted in quick-drying polyester pique',
+      'Full-bleed dye-sublimated graphics that resist cracking, peeling, and fading over repeated washes',
+      'Relaxed athletic cut allowing full shoulder mobility during casting and boat handling',
+      'Customizable OEM graphic layouts, club crests, and private-label packaging available'
+    ],
+    productCode: 'GW-FA-05',
+    status: 'Active',
+    displayOrder: 5,
+    coverImage: fa5Img,
+    galleryImages: [fa5Img],
+    seoTitle: 'Lakefront Trout Short-Sleeve Fishing Polo | Safety Line',
+    seoDescription: 'Short-sleeve sublimated fishing polo shirt with 3-button collar, olive camo woodland trout artwork, and breathable knit by Safety Line.',
+    createdAt: '2026-12-11T10:20:00.000Z'
+  },
+  {
+    id: 'prod-fa-06',
+    name: 'Safety Line All-Weather Insulated Marine Fishing Gloves',
+    slug: 'safety-line-all-weather-insulated-fishing-gloves',
+    categoryId: 'cat-gearwear',
+    categoryName: 'Gearwear',
+    subcategory: 'fishing-apparel',
+    shortDescription: 'Cold-water full-finger fishing gloves combining black and charcoal weather-resistant panels, high-visibility orange fingertip reinforcements, and extended cuff.',
+    longDescription: 'Built for brisk offshore runs, winter river fishing, and damp marine conditions. Multi-panel insulated black and charcoal softshell construction pairs with high-visibility orange fingertip and thumb reinforcements and a snug bound cuff bearing the Safety Line wrist mark.',
+    material: 'Insulated Weather-Resistant Softshell, Neoprene Cuff & Reinforced Palm',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Black / Charcoal Grey / Safety Orange'],
+    features: [
+      'Insulated weather-resistant multi-panel shell engineered for cold-water angling and windy decks',
+      'High-visibility safety-orange reinforced fingertips and thumb for abrasion resistance and low-light visibility',
+      'Structured dorsal knuckle panel and bound extended wrist cuff helping block wind and splash',
+      'Safety Line wrist branding with full OEM private-label color and logo customization'
+    ],
+    productCode: 'GW-FA-06',
+    status: 'Active',
+    displayOrder: 6,
+    coverImage: fa6Img,
+    galleryImages: [fa6Img],
+    seoTitle: 'All-Weather Insulated Marine Fishing Gloves | Safety Line',
+    seoDescription: 'Cold-water insulated fishing gloves in black, charcoal, and high-visibility orange with reinforced fingertips and extended cuff by Safety Line.',
+    createdAt: '2026-12-11T10:25:00.000Z'
+  },
+  {
+    id: 'prod-fa-07',
+    name: 'Safety Line Raglan Wave Camo Performance Fishing Shirt',
+    slug: 'safety-line-raglan-wave-camo-fishing-shirt',
+    categoryId: 'cat-gearwear',
+    categoryName: 'Gearwear',
+    subcategory: 'fishing-apparel',
+    shortDescription: 'Long-sleeve raglan fishing shirt featuring a clean white torso, blue watercolor wave-camo sleeves with thumbhole cuffs, chest logo, and full-back bass artwork.',
+    longDescription: 'Performance tournament fishing jersey combining a crisp heat-reflecting white body with ergonomic blue wave-camo raglan sleeves, integrated thumbhole cuffs, subtle Safety Line SL chest branding, and full-color patriotic bass artwork across the back.',
+    material: 'Featherlight Moisture-Wicking Polyester Spandex Knit',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Crisp White / Ocean Blue Wave Camo / Red-White-Blue Back'],
+    features: [
+      'Ergonomic raglan sleeve construction delivering unrestricted shoulder motion for overhead casting',
+      'Integrated thumbhole cuffs keeping sleeves locked in place for extra back-of-hand sun protection',
+      'Breathable quick-dry stretch knit keeping anglers cool during humid tournament days',
+      'Full OEM customization for sleeve camo, front chest emblems, and custom back illustrations'
+    ],
+    productCode: 'GW-FA-07',
+    status: 'Active',
+    displayOrder: 7,
+    coverImage: fa7Img,
+    galleryImages: [fa7Img],
+    seoTitle: 'Raglan Wave Camo Performance Fishing Shirt | Safety Line',
+    seoDescription: 'White raglan long-sleeve fishing shirt with blue wave camo sleeves, thumbhole cuffs, and sublimated bass back graphic by Safety Line.',
+    createdAt: '2026-12-11T10:30:00.000Z'
+  },
+  {
+    id: 'prod-fa-08',
+    name: 'Safety Line Stealth Cyan Wave Long-Sleeve Fishing Shirt',
+    slug: 'safety-line-stealth-cyan-wave-fishing-shirt',
+    categoryId: 'cat-gearwear',
+    categoryName: 'Gearwear',
+    subcategory: 'fishing-apparel',
+    shortDescription: 'Sleek black crew-neck long-sleeve fishing shirt accented with cyan and slate wave camo panels, chest Safety Line emblem, and vertical cyan back stripe.',
+    longDescription: 'Modern performance long-sleeve fishing top finished in stealth matte black with bold cyan and slate-grey wave camo accents wrapping the lower torso and forearms, complemented by a clean Safety Line SL chest emblem and vertical cyan upper-back stripe.',
+    material: 'Quick-Dry Breathable Performance Polyester Knit',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Stealth Black / Cyan Wave / Slate Grey'],
+    features: [
+      'Stealth black silhouette accented with high-contrast cyan and slate-grey wave camo graphics',
+      'Smooth moisture-wicking performance polyester engineered for breathable all-day comfort',
+      'Minimalist vertical cyan back stripe leaving generous space for custom team or sponsor prints',
+      'Wholesale export size runs with custom sublimation palettes and woven private labels'
+    ],
+    productCode: 'GW-FA-08',
+    status: 'Active',
+    displayOrder: 8,
+    coverImage: fa8Img,
+    galleryImages: [fa8Img],
+    seoTitle: 'Stealth Cyan Wave Long-Sleeve Fishing Shirt | Safety Line',
+    seoDescription: 'Black and cyan wave camo long-sleeve performance fishing shirt with quick-dry polyester knit and custom OEM branding by Safety Line.',
+    createdAt: '2026-12-11T10:35:00.000Z'
+  },
+  {
+    id: 'prod-fa-09',
+    name: 'Safety Line Electric Blue Marlin Long-Sleeve Fishing Polo',
+    slug: 'safety-line-electric-blue-marlin-fishing-polo',
+    categoryId: 'cat-gearwear',
+    categoryName: 'Gearwear',
+    subcategory: 'fishing-apparel',
+    shortDescription: 'Long-sleeve 3-button collared tournament fishing polo in electric ocean blue and black with leaping marlin artwork on front and back and chest Safety Line logo.',
+    longDescription: 'Signature offshore tournament collared fishing polo combining electric ocean-blue moisture-wicking knit, jet-black side and hem panels, a 3-button sun-protective collar, chest Safety Line SL insignia, and matching leaping marlin illustrations on both front and back.',
+    material: 'Breathable Sublimated Performance Polyester Knit (3-Button Polo)',
+    sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+    colors: ['Electric Ocean Blue / Jet Black'],
+    features: [
+      'Structured 3-button polo collar providing added neck shade and a crisp tournament look',
+      'High-definition leaping marlin artwork sublimated across both front and back lower panels',
+      'Contrasting jet-black side panels in lightweight quick-dry fabric for offshore breathability',
+      'Engineered for custom charter fleets, tournament teams, and private-label OEM export orders'
+    ],
+    productCode: 'GW-FA-09',
+    status: 'Active',
+    displayOrder: 9,
+    coverImage: fa9Img,
+    galleryImages: [fa9Img],
+    seoTitle: 'Electric Blue Marlin Long-Sleeve Fishing Polo | Safety Line',
+    seoDescription: 'Electric blue and black collared long-sleeve tournament fishing polo with front and back marlin graphics by Safety Line.',
+    createdAt: '2026-12-11T10:40:00.000Z'
+  },
   {
     id: 'prod-fg-01',
     name: 'Safety Line Marine Kevlar® Anti-Puncture Fishing Gloves',
     slug: 'safety-line-marine-kevlar-anti-puncture-fishing-gloves',
     categoryId: 'cat-gearwear',
     categoryName: 'Gearwear',
-    subcategory: 'fish-gloves',
+    subcategory: 'fishing-apparel',
     shortDescription: 'Heavy-duty marine fishing gloves equipped with puncture-resistant Kevlar® palmar lining, textured silicone fish-scale grip, and water-repellent neoprene.',
     longDescription: 'Engineered for big game angling, deck handling, and saltwater wire leadering. Built with puncture-resistant Kevlar® thread shielding against sharp dorsal spines and hooks, high-friction silicone fish-scale grip palm, quick-dry neoprene, and a safety wrist pull tab.',
     material: 'Puncture-Resistant Kevlar® Stitching, Neoprene & Silicone Fish-Scale Palm',
@@ -820,7 +1072,7 @@ export const gearwearProducts: Product[] = [
     ],
     productCode: 'GW-FG-01',
     status: 'Active',
-    displayOrder: 1,
+    displayOrder: 10,
     coverImage: fg1Img,
     galleryImages: [fg1Img],
     seoTitle: 'Safety Line Marine Kevlar Fishing Gloves',
@@ -833,7 +1085,7 @@ export const gearwearProducts: Product[] = [
     slug: 'safety-line-steel-core-fillet-cut-resistant-gloves',
     categoryId: 'cat-gearwear',
     categoryName: 'Gearwear',
-    subcategory: 'fish-gloves',
+    subcategory: 'fishing-apparel',
     shortDescription: 'ANSI Level 5 cut-resistant fish filleting gloves woven with stainless steel core fibers and crinkle nitrile dipped palm for knife safety.',
     longDescription: 'Engineered for commercial fish processing, offshore filleting, and razor-sharp knife work. Combines high-gauge stainless steel micro-wire core fibers with textured navy blue crinkle nitrile dipping that locks onto slippery fish skin.',
     material: 'Stainless Steel Wire Core, HPPE Fiber Knit & Crinkle Nitrile Dipped Palm',
@@ -847,7 +1099,7 @@ export const gearwearProducts: Product[] = [
     ],
     productCode: 'GW-FG-02',
     status: 'Active',
-    displayOrder: 2,
+    displayOrder: 11,
     coverImage: fg2Img,
     galleryImages: [fg2Img],
     seoTitle: 'Safety Line Steel-Core Fillet Cut-Resistant Gloves',
@@ -860,7 +1112,7 @@ export const gearwearProducts: Product[] = [
     slug: 'safety-line-offshore-big-game-leadering-gloves',
     categoryId: 'cat-gearwear',
     categoryName: 'Gearwear',
-    subcategory: 'fish-gloves',
+    subcategory: 'fishing-apparel',
     shortDescription: 'Heavy-duty offshore leadering fishing gloves featuring reinforced double-layer Kevlar® palm pads, cyan flex webbing, and grommet pull tab.',
     longDescription: 'Crafted for extreme offshore tournament angling, marlin wire leadering, and gaff handling. Features thick Kevlar® palmar armor that stops monofilament and fluorocarbon leader cuts, reinforced finger gussets, and quick-drying marine neoprene.',
     material: 'Double-Layer Kevlar® Palmar Armor, Marine Neoprene & Cyan Grip Webbing',
@@ -874,7 +1126,7 @@ export const gearwearProducts: Product[] = [
     ],
     productCode: 'GW-FG-03',
     status: 'Active',
-    displayOrder: 3,
+    displayOrder: 12,
     coverImage: fg3Img,
     galleryImages: [fg3Img],
     seoTitle: 'Safety Line Offshore Big Game Leadering Gloves',
