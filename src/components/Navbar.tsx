@@ -46,15 +46,15 @@ export default function Navbar() {
             to="/"
             className="flex items-center space-x-3 cursor-pointer group"
           >
-            <div className="inline-flex items-center gap-2 bg-white/95 px-2.5 py-1.5 rounded-xl shadow-xs border border-white/80 transition-transform duration-200 group-hover:scale-105">
+            <div className="inline-flex items-center gap-2 transition-transform duration-200 group-hover:scale-105">
               <img
                 src={brandLogo}
                 alt="Safety Line Logo"
-                className="h-7 sm:h-8 w-auto object-contain"
+                className="h-8 sm:h-9 w-auto object-contain"
               />
               <span className="font-display font-black text-sm uppercase tracking-wider leading-none whitespace-nowrap">
                 <span className="text-[#EA2227]">SAFETY</span>{' '}
-                <span className="text-black">LINE</span>
+                <span className="text-black [text-shadow:0_0_1px_rgba(255,255,255,0.45)]">LINE</span>
               </span>
             </div>
             <span className="hidden sm:block text-[9px] text-[#D9F0EC]/90 font-mono tracking-[0.18em] uppercase font-bold">

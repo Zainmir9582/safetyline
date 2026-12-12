@@ -379,15 +379,15 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
             
             {/* Logo & Category Identification */}
             <Link to="/" className="flex items-center space-x-3 cursor-pointer group">
-              <div className="inline-flex items-center gap-2 bg-white/95 px-2.5 py-1 rounded-xl shadow-xs border border-white/80 transition-transform duration-300 group-hover:scale-105">
+              <div className="inline-flex items-center gap-2 transition-transform duration-300 group-hover:scale-105">
                 <img
                   src={brandLogo}
                   alt="Safety Line"
-                  className="h-7 sm:h-8 w-auto object-contain"
+                  className="h-8 sm:h-9 w-auto object-contain"
                 />
                 <span className="font-display font-black text-sm sm:text-base tracking-[0.16em] uppercase leading-none whitespace-nowrap">
                   <span className="text-[#EA2227]">SAFETY</span>{' '}
-                  <span className="text-black">LINE</span>
+                  <span className="text-black [text-shadow:0_0_1px_rgba(255,255,255,0.45)]">LINE</span>
                 </span>
               </div>
               <span className="hidden sm:inline text-[10px] font-mono tracking-widest text-[#D9F0EC] uppercase font-semibold">
@@ -451,12 +451,12 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
           <div className="absolute inset-0 bg-[radial-gradient(#0B3D3B_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.04] pointer-events-none" />
           
           {/* Safety Line Brand Logo Badge on the Side */}
-          <div className="absolute top-3.5 left-3.5 sm:top-5 sm:left-6 z-30 flex items-center space-x-2.5 bg-white/95 backdrop-blur-md px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-slate-200/90 shadow-sm hover:shadow-md transition-all duration-300 group">
-            <div className="relative shrink-0 flex items-center justify-center p-1 rounded-lg bg-[#FAFCFB] border border-slate-200/80">
+          <div className="absolute top-3.5 left-3.5 sm:top-5 sm:left-6 z-30 flex items-center space-x-2.5 group">
+            <div className="relative shrink-0 flex items-center justify-center">
               <img
                 src={brandLogo}
                 alt="Safety Line"
-                className="h-7 sm:h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                className="h-8 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
             </div>
             <div className="flex flex-col">
@@ -1184,14 +1184,14 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
           
           {/* Logo & Category Identification */}
           <Link to="/" className="flex items-center space-x-3 cursor-pointer group">
-            <div className="inline-flex items-center gap-2 bg-white/95 px-2.5 py-1 rounded-xl shadow-xs border border-white/80 transition-transform duration-300 group-hover:scale-105">
+            <div className="inline-flex items-center gap-2 transition-transform duration-300 group-hover:scale-105">
               <img
                 src={brandLogo}
                 alt="Safety Line"
-                className="h-7 sm:h-8 w-auto object-contain"
+                className="h-8 sm:h-9 w-auto object-contain"
               />
               <span className="font-display font-black text-sm sm:text-base tracking-[0.16em] uppercase leading-none whitespace-nowrap">
-                <span className="text-[#EA2227]">SAFETY</span> <span className="text-black">LINE</span>
+                <span className="text-[#EA2227]">SAFETY</span> <span className="text-black [text-shadow:0_0_1px_rgba(255,255,255,0.45)]">LINE</span>
               </span>
             </div>
             <span className="hidden sm:inline text-[10px] font-mono tracking-widest text-[#D9F0EC] uppercase font-semibold">

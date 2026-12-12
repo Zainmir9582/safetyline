@@ -82,8 +82,8 @@ export default function InquiryLoadingModal({
 
         <div className="p-6 sm:p-8 pb-4 border-b border-white/10">
           <p className="text-[11px] font-mono text-slate-300 uppercase tracking-wider mb-1.5 flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 bg-white/95 px-2 py-0.5 rounded font-black">
-              <span className="text-[#EA2227]">SAFETY</span> <span className="text-black">LINE</span>
+            <span className="inline-flex items-center gap-1 font-black">
+              <span className="text-[#EA2227]">SAFETY</span> <span className="text-black [text-shadow:0_0_1px_rgba(255,255,255,0.45)]">LINE</span>
             </span>
             <span>· Sialkot, Pakistan</span>
           </p>

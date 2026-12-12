@@ -232,8 +232,8 @@ export default function ProductDetails({ slug, products }: ProductDetailsProps) 
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B3D3B] text-white py-3.5 px-4 sm:px-8 border-b border-white/10 shadow-sm">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link to="/" className="flex items-center cursor-pointer">
-            <span className="inline-flex items-center gap-1.5 bg-white/95 px-2.5 py-1 rounded-lg shadow-xs border border-white/80 font-display font-black text-sm uppercase tracking-wider leading-none">
-              <span className="text-[#EA2227]">SAFETY</span> <span className="text-black">LINE</span>
+            <span className="inline-flex items-center gap-1.5 font-display font-black text-sm uppercase tracking-wider leading-none">
+              <span className="text-[#EA2227]">SAFETY</span> <span className="text-black [text-shadow:0_0_1px_rgba(255,255,255,0.45)]">LINE</span>
             </span>
           </Link>
 

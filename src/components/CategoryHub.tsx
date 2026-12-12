@@ -146,14 +146,14 @@ export default function CategoryHub({
         className="fixed top-0 left-0 right-0 z-50 bg-[#0B3D3B] text-white py-3.5 px-4 sm:px-8 border-b border-white/10 shadow-md"
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <Link to="/" className="inline-flex items-center space-x-2.5 bg-white/95 px-3 py-1.5 rounded-xl shadow-xs border border-white/80 cursor-pointer group shrink-0 transition-transform duration-200 hover:scale-105">
+          <Link to="/" className="inline-flex items-center space-x-2.5 cursor-pointer group shrink-0 transition-transform duration-200 hover:scale-105">
             <img
               src={brandLogo}
               alt="Safety Line Logo"
-              className="h-7 sm:h-8 w-auto object-contain"
+              className="h-8 sm:h-9 w-auto object-contain"
             />
             <span className="font-display font-black text-sm uppercase tracking-wider leading-none whitespace-nowrap">
-              <span className="text-[#EA2227]">SAFETY</span> <span className="text-black">LINE</span>
+              <span className="text-[#EA2227]">SAFETY</span> <span className="text-black [text-shadow:0_0_1px_rgba(255,255,255,0.45)]">LINE</span>
             </span>
           </Link>
 
@@ -291,8 +291,8 @@ export default function CategoryHub({
         <div className="max-w-7xl mx-auto relative z-10">
           <div className="max-w-3xl space-y-2.5">
             <p className="text-xs font-mono font-bold tracking-[0.18em] uppercase text-[#D9F0EC] flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 bg-white/95 px-2 py-0.5 rounded font-black">
-                <span className="text-[#EA2227]">SAFETY</span> <span className="text-black">LINE</span>
+              <span className="inline-flex items-center gap-1 font-black">
+                <span className="text-[#EA2227]">SAFETY</span> <span className="text-black [text-shadow:0_0_1px_rgba(255,255,255,0.45)]">LINE</span>
               </span>
               <span>· {isGearwear ? 'Gearwear' : 'Accessories'}</span>
             </p>

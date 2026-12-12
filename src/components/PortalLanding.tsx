@@ -64,11 +64,11 @@ export default function PortalLanding() {
           transition={{ duration: 0.45 }}
           className="flex flex-col items-center space-y-3"
         >
-          <div className="relative p-2.5 sm:p-3 rounded-3xl bg-white/95 shadow-2xl border border-white/85">
+          <div className="relative">
             <img
               src={safetylineLandingLogo}
               alt="Safety Line Logo"
-              className="relative h-20 sm:h-24 md:h-28 w-auto object-contain"
+              className="relative h-24 sm:h-28 md:h-32 w-auto object-contain drop-shadow-[0_4px_14px_rgba(255,255,255,0.2)]"
               loading="eager"
               decoding="async"
               fetchPriority="high"
@@ -77,9 +77,9 @@ export default function PortalLanding() {
 
           <div className="space-y-2 text-center max-w-2xl flex flex-col items-center">
             <div className="flex flex-col items-center space-y-1.5">
-              <h1 className="inline-flex items-center justify-center gap-x-3.5 px-6 sm:px-8 py-2 sm:py-2.5 rounded-2xl bg-white/95 shadow-xl border border-white/85 text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-[0.16em] uppercase leading-none">
+              <h1 className="inline-flex items-center justify-center gap-x-3.5 text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-[0.16em] uppercase leading-none">
                 <span className="text-[#EA2227]">SAFETY</span>
-                <span className="text-black">LINE</span>
+                <span className="text-black [text-shadow:0_0_2px_rgba(255,255,255,0.45)]">LINE</span>
               </h1>
               <p className="text-sm sm:text-base md:text-lg font-display font-bold tracking-[0.38em] text-white uppercase">
                 INDUSTRIES
@@ -403,9 +403,9 @@ export default function PortalLanding() {
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-300 font-mono">
             <div className="flex items-center gap-2.5">
               <ShieldCheck className="w-4 h-4 text-[#FF5A36]" />
-              <span className="inline-flex items-center gap-1.5 bg-white/95 px-2.5 py-0.5 rounded-md font-bold tracking-wider uppercase text-xs">
+              <span className="inline-flex items-center gap-1.5 font-bold tracking-wider uppercase text-xs">
                 <span className="text-[#EA2227]">SAFETY</span>
-                <span className="text-black">LINE</span>
+                <span className="text-black [text-shadow:0_0_1px_rgba(255,255,255,0.45)]">LINE</span>
               </span>
               <span>&middot; Sialkot, Pakistan &middot; Est. 2008</span>
             </div>
