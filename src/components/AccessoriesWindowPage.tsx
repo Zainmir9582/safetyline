@@ -207,9 +207,8 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
 }) => {
   const isFitnessApparel = currentWindow.slug === 'fitness-apparel';
 
-  // Search, size and view filter states
+  // Search and view filter states
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedSize, setSelectedSize] = useState('All');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [isInquiryModalOpen, setIsInquiryModalOpen] = useState(false);
   const [inquiryProductTitle, setInquiryProductTitle] = useState<string>(
@@ -228,7 +227,6 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
     setActiveSlideIdx(0);
     setInspectItem(null);
     setSearchQuery('');
-    setSelectedSize('All');
     setInquiryProductTitle(
       currentWindow.slug === 'fitness-apparel'
         ? 'Fitness Apparel Series'
@@ -295,16 +293,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
     });
   }, [products, currentWindow.slug]);
 
-  // Extract available sizes in this category
-  const availableSizes = useMemo(() => {
-    const sizeSet = new Set<string>();
-    windowProducts.forEach(p => {
-      p.sizes?.forEach(s => sizeSet.add(s));
-    });
-    return ['All', ...Array.from(sizeSet)];
-  }, [windowProducts]);
-
-  // Filter products by search and size
+  // Filter products by search
   const filteredProducts = useMemo(() => {
     return windowProducts.filter(p => {
       const q = searchQuery.toLowerCase().trim();
@@ -314,11 +303,9 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
         p.material.toLowerCase().includes(q) ||
         p.shortDescription.toLowerCase().includes(q);
 
-      const matchSize = selectedSize === 'All' || (p.sizes && p.sizes.includes(selectedSize));
-
-      return matchSearch && matchSize;
+      return matchSearch;
     });
-  }, [windowProducts, searchQuery, selectedSize]);
+  }, [windowProducts, searchQuery]);
 
   // Other windows for quick switcher
   const otherWindows = useMemo(() => {
@@ -376,7 +363,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
         exit={{ opacity: 0 }}
         transition={{ duration: 0.25 }}
         id="accessories-category-page"
-        className="min-h-screen font-sans bg-[#FAFCFB] text-[#1A1A1A] pb-24"
+        className="min-h-screen font-sans bg-[#FAFCFB] text-[#1A1A1A] pb-12"
       >
         <SEO
           title={activeSeo.title}
@@ -392,20 +379,20 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
             
             {/* Logo & Category Identification */}
             <Link to="/" className="flex items-center space-x-3 cursor-pointer group">
-              <img
-                src={brandLogo}
-                alt="Safety Line"
-                className="h-10 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-              />
-              <div className="flex flex-col">
-                <span className="font-display font-black text-sm sm:text-base tracking-[0.16em] uppercase leading-none">
+              <div className="inline-flex items-center gap-2 bg-white/95 px-2.5 py-1 rounded-xl shadow-xs border border-white/80 transition-transform duration-300 group-hover:scale-105">
+                <img
+                  src={brandLogo}
+                  alt="Safety Line"
+                  className="h-7 sm:h-8 w-auto object-contain"
+                />
+                <span className="font-display font-black text-sm sm:text-base tracking-[0.16em] uppercase leading-none whitespace-nowrap">
                   <span className="text-[#EA2227]">SAFETY</span>{' '}
-                  <span className="text-white">LINE</span>
-                </span>
-                <span className="text-[10px] font-mono tracking-widest text-[#D9F0EC] uppercase mt-0.5 font-semibold">
-                  Accessories · {currentWindow.shortTitle}
+                  <span className="text-black">LINE</span>
                 </span>
               </div>
+              <span className="hidden sm:inline text-[10px] font-mono tracking-widest text-[#D9F0EC] uppercase font-semibold">
+                Accessories · {currentWindow.shortTitle}
+              </span>
             </Link>
 
             {/* Top Actions */}
@@ -458,7 +445,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
         {/* =====================================================================
             FULL HEADER BANNER (WHITE STUDIO SHOWCASE & 3D AUTO-SLIDING CAROUSEL)
             ===================================================================== */}
-        <section className="relative w-full h-[340px] sm:h-[400px] lg:h-[450px] bg-white border-b border-slate-200 overflow-hidden flex items-center justify-center select-none">
+        <section className="relative w-full h-[270px] sm:h-[320px] lg:h-[360px] bg-white border-b border-slate-200 overflow-hidden flex items-center justify-center select-none">
           
           {/* Subtle Dynamic Light Grid Ambience */}
           <div className="absolute inset-0 bg-[radial-gradient(#0B3D3B_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.04] pointer-events-none" />
@@ -474,7 +461,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
             </div>
             <div className="flex flex-col">
               <span className="font-display font-black text-xs sm:text-sm tracking-[0.15em] uppercase leading-none">
-                <span className="text-[#EA2227]">SAFETY</span> <span className="text-[#0B3D3B]">LINE</span>
+                <span className="text-[#EA2227]">SAFETY</span> <span className="text-black">LINE</span>
               </span>
               <span className="text-[9px] font-mono tracking-wider text-[#0B3D3B]/75 uppercase mt-0.5 font-bold">
                 Fitness Apparel Series
@@ -618,7 +605,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
         {/* =====================================================================
             PRODUCT CATALOGUE & FILTERS
             ===================================================================== */}
-        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 space-y-8">
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 space-y-5">
           
           {/* Breadcrumb Trail */}
           <div className="flex items-center space-x-2 text-xs font-mono text-slate-500">
@@ -633,7 +620,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
           <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center space-x-3">
               <h1 className="font-display font-extrabold text-lg text-[#0B3D3B]">
-                Official Safety Line Fitness Apparel
+                Official <span className="text-[#EA2227]">Safety</span> <span className="text-black">Line</span> Fitness Apparel
               </h1>
               <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-[#D9F0EC] text-[#0B3D3B]">
                 {filteredProducts.length} {filteredProducts.length === 1 ? 'Model' : 'Models'}
@@ -690,22 +677,6 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                   </button>
                 )}
               </div>
-
-              {/* Size Filter Dropdown */}
-              {availableSizes.length > 1 && (
-                <div className="flex items-center gap-1.5 text-xs font-mono text-slate-600">
-                  <span className="hidden lg:inline text-slate-400">Size:</span>
-                  <select
-                    value={selectedSize}
-                    onChange={(e) => setSelectedSize(e.target.value)}
-                    className="rounded-xl py-1.5 px-2.5 text-xs bg-[#FAFCFB] border border-slate-200 focus:border-[#0B3D3B] text-[#0B3D3B] outline-none cursor-pointer"
-                  >
-                    {availableSizes.map(s => (
-                      <option key={s} value={s}>{s === 'All' ? 'All Sizes' : `Size ${s}`}</option>
-                    ))}
-                  </select>
-                </div>
-              )}
             </div>
           </div>
 
@@ -713,7 +684,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
           {viewMode === 'grid' && (
             <motion.div
               layout
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
             >
               <AnimatePresence mode="popLayout">
                 {filteredProducts.map((product, idx) => {
@@ -773,11 +744,6 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                             <span className="text-[10px] font-mono uppercase tracking-wider text-[#FF5A36] font-bold truncate">
                               {product.material ? product.material.split(',')[0] : currentWindow.title}
                             </span>
-                            {product.sizes && product.sizes.length > 0 && (
-                              <span className="text-[10px] font-mono text-slate-400 shrink-0">
-                                {product.sizes.length} Sizes Available
-                              </span>
-                            )}
                           </div>
 
                           <h3 className="font-display font-bold text-base text-[#0B3D3B] group-hover:text-[#FF5A36] transition-colors leading-snug line-clamp-1" title={product.name}>
@@ -946,21 +912,6 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                                 </span>
                               </div>
                             </div>
-
-                            {/* Available sizes */}
-                            {product.sizes && product.sizes.length > 0 && (
-                              <div className="pt-1 flex items-center gap-1.5 flex-wrap">
-                                <span className="text-[10px] font-mono text-slate-400 uppercase">Available Sizes:</span>
-                                {product.sizes.map(s => (
-                                  <span
-                                    key={s}
-                                    className="px-1.5 h-6 rounded border border-slate-200 bg-[#FAFCFB] text-[#0B3D3B] font-mono text-[10px] font-bold flex items-center justify-center"
-                                  >
-                                    {s}
-                                  </span>
-                                ))}
-                              </div>
-                            )}
                           </div>
 
                           {/* Key Features */}
@@ -1035,16 +986,16 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                 Try adjusting your search terms or clearing active filters.
               </p>
               <button
-                onClick={() => { setSearchQuery(''); setSelectedSize('All'); }}
+                onClick={() => setSearchQuery('')}
                 className="mt-2 bg-[#0B3D3B] hover:bg-[#072725] text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider cursor-pointer shadow-xs transition-colors"
               >
-                Reset Filters
+                Reset Search
               </button>
             </div>
           )}
 
           {/* Other Accessories Categories Switcher */}
-          <section className="pt-12 border-t border-slate-200/80 space-y-4">
+          <section className="pt-7 border-t border-slate-200/80 space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="font-display font-bold text-lg text-[#0B3D3B]">
                 Explore Other Accessories Collections
@@ -1217,7 +1168,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
       id="accessories-category-page" 
-      className="min-h-screen bg-[#FAFCFB] text-[#1A1A1A] font-sans pb-24"
+      className="min-h-screen bg-[#FAFCFB] text-[#1A1A1A] font-sans pb-12"
     >
       <SEO
         title={activeSeo.title}
@@ -1233,19 +1184,19 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
           
           {/* Logo & Category Identification */}
           <Link to="/" className="flex items-center space-x-3 cursor-pointer group">
-            <img
-              src={brandLogo}
-              alt="Safety Line"
-              className="h-10 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-            />
-            <div className="flex flex-col">
-              <span className="font-display font-black text-sm sm:text-base tracking-[0.16em] uppercase leading-none">
-                <span className="text-[#EA2227]">SAFETY</span> <span className="text-white">LINE</span>
-              </span>
-              <span className="text-[9px] font-mono tracking-widest text-[#D9F0EC] uppercase">
-                Accessories • {currentWindow.shortTitle}
+            <div className="inline-flex items-center gap-2 bg-white/95 px-2.5 py-1 rounded-xl shadow-xs border border-white/80 transition-transform duration-300 group-hover:scale-105">
+              <img
+                src={brandLogo}
+                alt="Safety Line"
+                className="h-7 sm:h-8 w-auto object-contain"
+              />
+              <span className="font-display font-black text-sm sm:text-base tracking-[0.16em] uppercase leading-none whitespace-nowrap">
+                <span className="text-[#EA2227]">SAFETY</span> <span className="text-black">LINE</span>
               </span>
             </div>
+            <span className="hidden sm:inline text-[10px] font-mono tracking-widest text-[#D9F0EC] uppercase font-semibold">
+              Accessories • {currentWindow.shortTitle}
+            </span>
           </Link>
 
           {/* Navigation links */}
@@ -1294,8 +1245,8 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
       </header>
 
       {/* Category Hero Banner */}
-      <section className="bg-gradient-to-b from-[#0B3D3B] to-[#082D2B] text-white py-10 sm:py-12 border-b border-white/10 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 relative z-10">
+      <section className="bg-gradient-to-b from-[#0B3D3B] to-[#082D2B] text-white py-6 sm:py-8 border-b border-white/10 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 relative z-10">
           
           {/* Breadcrumb Trail */}
           <div className="flex items-center space-x-2 text-xs font-mono text-[#D9F0EC]">
@@ -1349,7 +1300,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
       </section>
 
       {/* Product Listing Main Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 space-y-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 space-y-5">
         
         {/* Filter and Search Bar */}
         <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -1379,25 +1330,9 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
               />
             </div>
 
-            {/* Size Filter Dropdown */}
-            {availableSizes.length > 2 && (
-              <div className="flex items-center space-x-1.5">
-                <span className="text-[11px] font-mono text-slate-400 uppercase">Size:</span>
-                <select
-                  value={selectedSize}
-                  onChange={(e) => setSelectedSize(e.target.value)}
-                  className="bg-[#FAFCFB] border border-slate-200 rounded-lg px-2.5 py-1.5 text-xs font-mono text-[#0B3D3B] outline-none cursor-pointer"
-                >
-                  {availableSizes.map(s => (
-                    <option key={s} value={s}>{s}</option>
-                  ))}
-                </select>
-              </div>
-            )}
-
-            {(searchQuery || selectedSize !== 'All') && (
+            {searchQuery && (
               <button
-                onClick={() => { setSearchQuery(''); setSelectedSize('All'); }}
+                onClick={() => setSearchQuery('')}
                 className="text-[11px] font-mono text-[#FF5A36] hover:underline uppercase font-bold cursor-pointer"
               >
                 Reset ×
@@ -1411,7 +1346,7 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
         {/* Product Listing Grid with Transitions */}
         <motion.div 
           layout
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
         >
           <AnimatePresence mode="popLayout">
             {filteredProducts.map((product, idx) => (
@@ -1441,13 +1376,6 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
                       <div className="absolute top-3 left-3 bg-[#0B3D3B] text-white px-2.5 py-1 rounded-md text-[10px] font-mono font-bold uppercase shadow-xs">
                         {product.productCode}
                       </div>
-
-                      {/* Sizing Indicator */}
-                      {product.sizes && product.sizes.length > 0 && (
-                        <div className="absolute bottom-2.5 right-2.5 bg-white/90 backdrop-blur-xs text-[#0B3D3B] px-2 py-0.5 rounded text-[9px] font-mono font-bold uppercase shadow-xs">
-                          {product.sizes.length} Sizes
-                        </div>
-                      )}
                     </div>
 
                     {/* Card Content */}
@@ -1500,16 +1428,16 @@ export const AccessoriesWindowPage: React.FC<AccessoriesWindowPageProps> = ({
               Try adjusting your search terms or clearing active filters.
             </p>
             <button
-              onClick={() => { setSearchQuery(''); setSelectedSize('All'); }}
+              onClick={() => setSearchQuery('')}
               className="mt-2 bg-[#0B3D3B] text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider cursor-pointer shadow-xs"
             >
-              Reset Filters
+              Reset Search
             </button>
           </div>
         )}
 
         {/* Switch Category Strip */}
-        <section className="pt-12 border-t border-slate-200/80 space-y-4">
+        <section className="pt-7 border-t border-slate-200/80 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="font-display font-bold text-lg text-[#0B3D3B]">
               Explore Other Categories

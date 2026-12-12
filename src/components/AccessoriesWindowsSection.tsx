@@ -22,10 +22,10 @@ export const AccessoriesWindowsSection: React.FC<AccessoriesWindowsSectionProps>
   };
 
   return (
-    <section id="accessories-windows-section" className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <section id="accessories-windows-section" className="py-7 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
       
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200/80 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-slate-200/80 pb-4">
         <div className="space-y-1.5">
           <p className="text-xs font-mono uppercase tracking-wider text-slate-500">
             Apparel &amp; Activewear · {ACCESSORIES_WINDOWS.length} Categories

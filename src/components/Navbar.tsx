@@ -46,20 +46,20 @@ export default function Navbar() {
             to="/"
             className="flex items-center space-x-3 cursor-pointer group"
           >
-            <img
-              src={brandLogo}
-              alt="Safety Line Logo"
-              className="h-8 sm:h-9 w-auto object-contain filter drop-shadow-sm transition-transform duration-200 group-hover:scale-105"
-            />
-            <div>
-              <span className="font-display font-black text-sm uppercase tracking-wider block leading-none">
-                <span className="text-[#EA2227] drop-shadow-sm">SAFETY</span>{' '}
-                <span className="text-white font-black tracking-widest drop-shadow-[0_0_12px_rgba(255,255,255,0.9)] inline-block">LINE</span>
-              </span>
-              <span className="block text-[9px] text-[#D9F0EC]/90 font-mono tracking-[0.18em] uppercase font-bold mt-1">
-                Gloves &amp; Apparel Manufacturing
+            <div className="inline-flex items-center gap-2 bg-white/95 px-2.5 py-1.5 rounded-xl shadow-xs border border-white/80 transition-transform duration-200 group-hover:scale-105">
+              <img
+                src={brandLogo}
+                alt="Safety Line Logo"
+                className="h-7 sm:h-8 w-auto object-contain"
+              />
+              <span className="font-display font-black text-sm uppercase tracking-wider leading-none whitespace-nowrap">
+                <span className="text-[#EA2227]">SAFETY</span>{' '}
+                <span className="text-black">LINE</span>
               </span>
             </div>
+            <span className="hidden sm:block text-[9px] text-[#D9F0EC]/90 font-mono tracking-[0.18em] uppercase font-bold">
+              Gloves &amp; Apparel Manufacturing
+            </span>
           </Link>
 
           {/* Desktop Nav Links */}

@@ -53,7 +53,7 @@ export default function PortalLanding() {
       />
 
       {/* Top Header Section */}
-      <header className="relative z-10 pt-8 sm:pt-12 pb-6 px-4 sm:px-6 lg:px-8 text-center max-w-4xl mx-auto space-y-5">
+      <header className="relative z-10 pt-5 sm:pt-7 pb-3 px-4 sm:px-6 lg:px-8 text-center max-w-4xl mx-auto space-y-3">
         <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#A7F3D0]/90">
           Direct Manufacturing &middot; Sialkot, Pakistan &middot; Est. 2008
         </p>
@@ -62,32 +62,35 @@ export default function PortalLanding() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="flex flex-col items-center space-y-4"
+          className="flex flex-col items-center space-y-3"
         >
-          <div className="relative p-2">
-            <div className="absolute inset-0 bg-white/15 rounded-full blur-2xl pointer-events-none" />
+          <div className="relative p-2.5 sm:p-3 rounded-3xl bg-white/95 shadow-2xl border border-white/85">
             <img
               src={safetylineLandingLogo}
               alt="Safety Line Logo"
-              className="relative h-28 sm:h-36 md:h-40 w-auto object-contain drop-shadow-[0_10px_24px_rgba(0,0,0,0.45)]"
+              className="relative h-20 sm:h-24 md:h-28 w-auto object-contain"
               loading="eager"
               decoding="async"
               fetchPriority="high"
             />
           </div>
 
-          <div className="space-y-2.5 text-center max-w-2xl">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-[0.16em] uppercase leading-tight flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-              <span className="text-[#FF5A36]">SAFETY</span>
-              <span className="text-white">LINE</span>
-              <span className="text-slate-300 text-xl sm:text-2xl font-bold tracking-[0.14em]">IND</span>
-            </h1>
+          <div className="space-y-2 text-center max-w-2xl flex flex-col items-center">
+            <div className="flex flex-col items-center space-y-1.5">
+              <h1 className="inline-flex items-center justify-center gap-x-3.5 px-6 sm:px-8 py-2 sm:py-2.5 rounded-2xl bg-white/95 shadow-xl border border-white/85 text-3xl sm:text-4xl md:text-5xl font-display font-black tracking-[0.16em] uppercase leading-none">
+                <span className="text-[#EA2227]">SAFETY</span>
+                <span className="text-black">LINE</span>
+              </h1>
+              <p className="text-sm sm:text-base md:text-lg font-display font-bold tracking-[0.38em] text-white uppercase">
+                INDUSTRIES
+              </p>
+            </div>
 
             <p className="text-xs sm:text-sm font-mono tracking-[0.18em] text-[#5EEAD4] uppercase font-semibold">
               Protective Gloves, Sportswear &amp; Apparel Manufacturers
             </p>
 
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto pt-1">
+            <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto">
               Family-owned OEM manufacturer supplying custom protective gloves, technical sportswear, and private-label apparel to buyers across the USA, UK, and Europe.
             </p>
           </div>
@@ -95,14 +98,14 @@ export default function PortalLanding() {
       </header>
 
       {/* Main Two-Division Showcase */}
-      <main className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex-grow flex flex-col justify-center space-y-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 w-full">
+      <main className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 flex-grow flex flex-col justify-center space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 w-full">
           {/* Gearwear Division */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.1 }}
-            className="group relative bg-gradient-to-b from-[#0B2E2B]/90 to-[#061F1D]/95 backdrop-blur-md rounded-3xl overflow-hidden border border-white/15 hover:border-[#FF5A36]/80 transition-colors duration-200 shadow-2xl flex flex-col justify-between min-h-[430px]"
+            className="group relative bg-gradient-to-b from-[#0B2E2B]/90 to-[#061F1D]/95 backdrop-blur-md rounded-3xl overflow-hidden border border-white/15 hover:border-[#FF5A36]/80 transition-colors duration-200 shadow-2xl flex flex-col justify-between min-h-[340px]"
           >
             <div className="absolute inset-0 z-0 overflow-hidden">
               <img
@@ -114,7 +117,7 @@ export default function PortalLanding() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#061F1D] via-[#061F1D]/80 to-transparent" />
             </div>
 
-            <div className="relative z-10 p-6 sm:p-8 flex items-center justify-between">
+            <div className="relative z-10 p-5 sm:p-6 flex items-center justify-between">
               <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#FF7A59] font-bold">
                 9 Categories
               </span>
@@ -123,7 +126,7 @@ export default function PortalLanding() {
               </span>
             </div>
 
-            <div className="relative z-10 p-6 sm:p-8 pt-2 space-y-5">
+            <div className="relative z-10 p-5 sm:p-6 pt-1 space-y-3.5">
               <div className="space-y-2">
                 <h2 className="font-display text-3xl sm:text-4xl font-black text-white tracking-tight">
                   Gearwear
@@ -178,7 +181,7 @@ export default function PortalLanding() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.18 }}
-            className="group relative bg-gradient-to-b from-[#0B2E2B]/90 to-[#061F1D]/95 backdrop-blur-md rounded-3xl overflow-hidden border border-white/15 hover:border-[#2DD4BF]/80 transition-colors duration-200 shadow-2xl flex flex-col justify-between min-h-[430px]"
+            className="group relative bg-gradient-to-b from-[#0B2E2B]/90 to-[#061F1D]/95 backdrop-blur-md rounded-3xl overflow-hidden border border-white/15 hover:border-[#2DD4BF]/80 transition-colors duration-200 shadow-2xl flex flex-col justify-between min-h-[340px]"
           >
             <div className="absolute inset-0 z-0 overflow-hidden">
               <img
@@ -190,7 +193,7 @@ export default function PortalLanding() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#061F1D] via-[#061F1D]/80 to-transparent" />
             </div>
 
-            <div className="relative z-10 p-6 sm:p-8 flex items-center justify-between">
+            <div className="relative z-10 p-5 sm:p-6 flex items-center justify-between">
               <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#5EEAD4] font-bold">
                 6 Categories
               </span>
@@ -199,7 +202,7 @@ export default function PortalLanding() {
               </span>
             </div>
 
-            <div className="relative z-10 p-6 sm:p-8 pt-2 space-y-5">
+            <div className="relative z-10 p-5 sm:p-6 pt-1 space-y-3.5">
               <div className="space-y-2">
                 <h2 className="font-display text-3xl sm:text-4xl font-black text-white tracking-tight">
                   Accessories
@@ -248,8 +251,8 @@ export default function PortalLanding() {
         </div>
 
         {/* Factory Highlights Strip */}
-        <section className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-2">
-          <div className="p-4 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
+        <section className="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+          <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm">
             <div className="flex items-center gap-2 text-[#FF5A36] mb-1">
               <Globe2 className="w-4 h-4" />
               <span className="text-xs font-mono uppercase tracking-wider text-slate-400">Global Export</span>
@@ -288,9 +291,9 @@ export default function PortalLanding() {
       </main>
 
       {/* Bottom Footer */}
-      <footer className="relative z-10 py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-        <div className="bg-[#061F1D]/90 backdrop-blur-md border border-white/15 rounded-3xl p-6 sm:p-8 space-y-5 shadow-2xl">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-5 pb-5 border-b border-white/10 text-xs font-mono">
+      <footer className="relative z-10 py-5 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+        <div className="bg-[#061F1D]/90 backdrop-blur-md border border-white/15 rounded-3xl p-5 sm:p-6 space-y-4 shadow-2xl">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-4 pb-4 border-b border-white/10 text-sm font-mono">
             <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-5 text-slate-300">
               <a
                 href={`tel:${settings.contactPhone.replace(/\s+/g, '')}`}
@@ -397,13 +400,17 @@ export default function PortalLanding() {
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400 font-mono">
-            <div className="flex items-center gap-2">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-300 font-mono">
+            <div className="flex items-center gap-2.5">
               <ShieldCheck className="w-4 h-4 text-[#FF5A36]" />
-              <span>Safety Line &middot; Sialkot, Pakistan &middot; Est. 2008</span>
+              <span className="inline-flex items-center gap-1.5 bg-white/95 px-2.5 py-0.5 rounded-md font-bold tracking-wider uppercase text-xs">
+                <span className="text-[#EA2227]">SAFETY</span>
+                <span className="text-black">LINE</span>
+              </span>
+              <span>&middot; Sialkot, Pakistan &middot; Est. 2008</span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-5 text-xs text-[#A7F3D0]">
+            <div className="flex flex-wrap items-center gap-5 text-sm text-[#A7F3D0]">
               <Link to="/about" className="hover:text-white transition-colors">About Us</Link>
               <Link to="/blog" className="hover:text-white transition-colors">Buyer Guides</Link>
               <Link to="/contact" className="hover:text-white transition-colors">Contact</Link>

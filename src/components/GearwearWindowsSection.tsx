@@ -55,10 +55,10 @@ export const GearwearWindowsSection: React.FC<GearwearWindowsSectionProps> = ({
   };
 
   return (
-    <section id="gearwear-windows-section" className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <section id="gearwear-windows-section" className="py-7 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
       
       {/* Section Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-200/80 pb-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200/80 pb-4">
         <div className="space-y-1.5 max-w-2xl">
           <p className="text-xs font-mono uppercase tracking-wider text-slate-500">
             Product Categories · {GEARWEAR_WINDOWS.length} Lines
@@ -118,10 +118,10 @@ export const GearwearWindowsSection: React.FC<GearwearWindowsSectionProps> = ({
 
       {/* Categorized View */}
       {activeTab === 'all' ? (
-        <div className="space-y-12">
+        <div className="space-y-7">
           
           {/* Section 1: Work, Outdoor & Tactical */}
-          <div className="space-y-5">
+          <div className="space-y-3.5">
             <div className="space-y-1">
               <div className="flex items-baseline gap-2.5">
                 <h3 className="font-display font-bold text-xl text-[#0B3D3B]">
@@ -150,7 +150,7 @@ export const GearwearWindowsSection: React.FC<GearwearWindowsSectionProps> = ({
           </div>
 
           {/* Section 2: Motorsport & Cycling Gloves */}
-          <div className="space-y-5 pt-6 border-t border-slate-200/80">
+          <div className="space-y-3.5 pt-5 border-t border-slate-200/80">
             <div className="space-y-1">
               <div className="flex items-baseline gap-2.5">
                 <h3 className="font-display font-bold text-xl text-[#0B3D3B]">
@@ -180,7 +180,7 @@ export const GearwearWindowsSection: React.FC<GearwearWindowsSectionProps> = ({
           </div>
 
           {/* Section 3: Athletic & Strength */}
-          <div className="space-y-5 pt-6 border-t border-slate-200/80">
+          <div className="space-y-3.5 pt-5 border-t border-slate-200/80">
             <div className="space-y-1">
               <div className="flex items-baseline gap-2.5">
                 <h3 className="font-display font-bold text-xl text-[#0B3D3B]">

@@ -63,13 +63,13 @@ export default function AboutUs({ settings }: AboutUsProps) {
   ];
 
   return (
-    <div id="about-us-container" className="bg-[#FAFCFB] min-h-screen pt-20 pb-24 font-sans text-[#1A1A1A]">
+    <div id="about-us-container" className="bg-[#FAFCFB] min-h-screen pt-18 pb-12 font-sans text-[#1A1A1A]">
       {/* Top Navigation Bar */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B3D3B] text-white py-3.5 px-4 sm:px-8 border-b border-white/10 shadow-sm print:hidden">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link to="/" className="flex items-center cursor-pointer">
-            <span className="font-display font-black text-sm uppercase tracking-wider">
-              <span className="text-[#EA2227]">SAFETY</span> <span className="text-white">LINE</span>
+            <span className="inline-flex items-center gap-1.5 bg-white/95 px-2.5 py-1 rounded-lg shadow-xs border border-white/80 font-display font-black text-sm uppercase tracking-wider leading-none">
+              <span className="text-[#EA2227]">SAFETY</span> <span className="text-black">LINE</span>
             </span>
           </Link>
 
@@ -128,7 +128,7 @@ export default function AboutUs({ settings }: AboutUsProps) {
         ]}
       />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 pt-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7 pt-4">
         {/* Breadcrumbs */}
         <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-xs font-mono text-slate-500 print:hidden">
           <Link to="/" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">
@@ -178,10 +178,13 @@ export default function AboutUs({ settings }: AboutUsProps) {
         {/* Complete Company Profile Document */}
         <main id="company-profile-main" className="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden divide-y divide-slate-100">
           {/* Header Banner */}
-          <div className="bg-[#0B3D3B] text-white p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div className="bg-[#0B3D3B] text-white p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
             <div className="space-y-2 max-w-2xl">
-              <p className="text-[11px] font-mono uppercase tracking-widest text-[#D9F0EC] font-bold">
-                Safety Line · Sialkot, Pakistan
+              <p className="text-[11px] font-mono uppercase tracking-widest text-[#D9F0EC] font-bold flex items-center gap-2 flex-wrap">
+                <span className="inline-flex items-center gap-1 bg-white/95 px-2 py-0.5 rounded font-black tracking-wider">
+                  <span className="text-[#EA2227]">SAFETY</span> <span className="text-black">LINE</span>
+                </span>
+                <span>· Sialkot, Pakistan</span>
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
                 Direct Manufacturing &amp; Global Export
@@ -201,7 +204,7 @@ export default function AboutUs({ settings }: AboutUsProps) {
           </div>
 
           {/* Section 1: Introduction */}
-          <section className="p-6 sm:p-10 space-y-4">
+          <section className="p-5 sm:p-7 space-y-3">
             <div className="flex items-center space-x-3">
               <span className="w-8 h-8 rounded-lg bg-[#D9F0EC] text-[#0B3D3B] flex items-center justify-center font-mono font-bold text-xs">
                 01
@@ -211,12 +214,12 @@ export default function AboutUs({ settings }: AboutUsProps) {
               </h3>
             </div>
             <p className="text-slate-700 text-base sm:text-lg leading-relaxed font-normal pl-0 sm:pl-11">
-              We here at Safety Line are pleased to introduce ourselves as one of the leading international manufacturers and exporters of safety protective gloves of all types and garments. As a family-owned business since 2008, we have been committed to providing dependable workmanship to our customers, employing experienced craftsmen who excel in leathercraft and technical stitching.
+              We here at <span className="text-[#EA2227] font-semibold">Safety</span> <span className="text-black font-semibold">Line</span> are pleased to introduce ourselves as one of the leading international manufacturers and exporters of safety protective gloves of all types and garments. As a family-owned business since 2008, we have been committed to providing dependable workmanship to our customers, employing experienced craftsmen who excel in leathercraft and technical stitching.
             </p>
           </section>
 
           {/* Section 2: Meeting Our Challenge */}
-          <section className="p-6 sm:p-10 space-y-4 bg-slate-50/60">
+          <section className="p-5 sm:p-7 space-y-3 bg-slate-50/60">
             <div className="flex items-center space-x-3">
               <span className="w-8 h-8 rounded-lg bg-[#D9F0EC] text-[#0B3D3B] flex items-center justify-center font-mono font-bold text-xs">
                 02
@@ -225,7 +228,7 @@ export default function AboutUs({ settings }: AboutUsProps) {
                 Meeting Our Challenge
               </h3>
             </div>
-            <div className="space-y-4 text-slate-700 text-base sm:text-lg leading-relaxed font-normal pl-0 sm:pl-11">
+            <div className="space-y-3 text-slate-700 text-base sm:text-lg leading-relaxed font-normal pl-0 sm:pl-11">
               <p>
                 Quality products, reliable service, and customer satisfaction are our first priority. Our commitment to quality enables us to ship orders and make deliveries on schedule. Our products are constructed from carefully selected materials and assembled by experienced leather workers to meet demands for performance, comfort, and value across a wide variety of styles and colors.
               </p>
@@ -236,7 +239,7 @@ export default function AboutUs({ settings }: AboutUsProps) {
           </section>
 
           {/* Section 3: Your Own Designs & Brand Name */}
-          <section className="p-6 sm:p-10 space-y-4">
+          <section className="p-5 sm:p-7 space-y-3">
             <div className="flex items-center space-x-3">
               <span className="w-8 h-8 rounded-lg bg-[#D9F0EC] text-[#0B3D3B] flex items-center justify-center font-mono font-bold text-xs">
                 03
@@ -245,7 +248,7 @@ export default function AboutUs({ settings }: AboutUsProps) {
                 Your Own Designs &amp; Brand Name
               </h3>
             </div>
-            <div className="space-y-4 text-slate-700 text-base sm:text-lg leading-relaxed font-normal pl-0 sm:pl-11">
+            <div className="space-y-3 text-slate-700 text-base sm:text-lg leading-relaxed font-normal pl-0 sm:pl-11">
               <p>
                 We serve an international client base with full private-label support, including custom logo printing and embroidery, because we understand that brands rely on their own trademarked artwork and product identity.
               </p>
@@ -256,7 +259,7 @@ export default function AboutUs({ settings }: AboutUsProps) {
           </section>
 
           {/* Section 4: Our Production Unit */}
-          <section className="p-6 sm:p-10 space-y-4 bg-slate-50/60">
+          <section className="p-5 sm:p-7 space-y-3 bg-slate-50/60">
             <div className="flex items-center space-x-3">
               <span className="w-8 h-8 rounded-lg bg-[#D9F0EC] text-[#0B3D3B] flex items-center justify-center font-mono font-bold text-xs">
                 04
@@ -265,7 +268,7 @@ export default function AboutUs({ settings }: AboutUsProps) {
                 Our Production Unit
               </h3>
             </div>
-            <div className="space-y-4 text-slate-700 text-base sm:text-lg leading-relaxed font-normal pl-0 sm:pl-11">
+            <div className="space-y-3 text-slate-700 text-base sm:text-lg leading-relaxed font-normal pl-0 sm:pl-11">
               <p>
                 In our facility in Pakistan, our company employs <strong className="text-[#0B3D3B] font-bold">ninety (90) experienced craftsmen</strong> working full-time. We operate <strong className="text-[#0B3D3B] font-bold">70 stitching machines</strong> alongside a broad inventory of protective fabrics and leather materials, supported by a modern press-cutting system for consistent fit across every unit.
               </p>
@@ -276,7 +279,7 @@ export default function AboutUs({ settings }: AboutUsProps) {
           </section>
 
           {/* Section 5: Closing Note */}
-          <section className="p-6 sm:p-10 bg-white">
+          <section className="p-5 sm:p-7 bg-white">
             <div className="p-6 rounded-2xl bg-[#FAFCFB] border border-slate-200 space-y-4">
               <p className="text-slate-700 text-base leading-relaxed font-normal">
                 Thank you for reviewing our company profile. We welcome your inquiries for samples, custom production, or bulk wholesale orders and look forward to supporting your buying needs.
@@ -287,7 +290,7 @@ export default function AboutUs({ settings }: AboutUsProps) {
                     Muhammad Mujassam Maqsood
                   </span>
                   <span className="text-xs text-slate-500 font-mono block">
-                    Owner &amp; Managing Director · Safety Line
+                    Owner &amp; Managing Director · <span className="text-[#EA2227] font-bold">Safety</span> <span className="text-black font-bold">Line</span>
                   </span>
                 </div>
                 <button
@@ -326,7 +329,10 @@ export default function AboutUs({ settings }: AboutUsProps) {
                 Owner &amp; Managing Director
               </p>
               <p className="text-xs font-mono text-[#D9F0EC]/80">
-                Safety Line Industries · Sialkot, Punjab, Pakistan
+                <span className="inline-flex items-center gap-1 bg-white/95 px-2 py-0.5 rounded font-bold mr-1">
+                  <span className="text-[#EA2227]">Safety</span> <span className="text-black">Line</span>
+                </span>
+                Industries · Sialkot, Punjab, Pakistan
               </p>
             </div>
 
@@ -397,13 +403,16 @@ export default function AboutUs({ settings }: AboutUsProps) {
               Manufacturing Facility
             </span>
             <span className="text-sm sm:text-base font-semibold">
-              Safety Line Industrial Complex, Sialkot, Pakistan
+              <span className="inline-flex items-center gap-1 bg-white/95 px-2 py-0.5 rounded font-bold text-xs sm:text-sm mr-1">
+                <span className="text-[#EA2227]">Safety</span> <span className="text-black">Line</span>
+              </span>
+              Industrial Complex, Sialkot, Pakistan
             </span>
           </div>
         </div>
 
         {/* Contact CTA */}
-        <div className="bg-[#0B3D3B] text-white p-8 sm:p-12 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-8 print:hidden">
+        <div className="bg-[#0B3D3B] text-white p-6 sm:p-9 rounded-3xl flex flex-col md:flex-row items-center justify-between gap-6 print:hidden">
           <div className="space-y-2 text-center md:text-left max-w-xl">
             <span className="text-[11px] font-mono uppercase tracking-widest text-[#D9F0EC] font-bold">
               Wholesale &amp; OEM Inquiries
@@ -438,11 +447,11 @@ export default function AboutUs({ settings }: AboutUsProps) {
       </div>
 
       {/* Footer */}
-      <footer className="mt-20 border-t border-slate-200 bg-white py-8 px-4 sm:px-8 print:hidden">
-        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-slate-500">
+      <footer className="mt-10 border-t border-slate-200 bg-white py-6 px-4 sm:px-8 print:hidden">
+        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4 text-sm font-mono text-slate-600">
           <div className="flex items-center space-x-2">
             <ShieldCheck className="w-4 h-4 text-[#FF5A36]" />
-            <span>Safety Line · Sialkot, Pakistan</span>
+            <span><span className="text-[#EA2227] font-bold">Safety</span> <span className="text-black font-bold">Line</span> · Sialkot, Pakistan</span>
           </div>
           <div className="flex flex-wrap items-center gap-5 uppercase font-bold">
             <Link to="/" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Home</Link>

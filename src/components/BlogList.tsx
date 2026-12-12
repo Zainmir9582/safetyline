@@ -57,7 +57,7 @@ export default function BlogList() {
   ];
 
   return (
-    <div id="blog-list-page" className="bg-[#FAFCFB] min-h-screen pt-24 pb-24 font-sans text-[#1A1A1A]">
+    <div id="blog-list-page" className="bg-[#FAFCFB] min-h-screen pt-20 pb-12 font-sans text-[#1A1A1A]">
       <SEO
         title="Buyer Guides & Manufacturing Insights | Safety Line"
         description="Read manufacturing and buyer guides covering industrial workwear, protective work gloves, cycling gloves, golf gloves, gymwear, apparel materials, and garment care."
@@ -68,14 +68,14 @@ export default function BlogList() {
       {/* Top Navigation Bar */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B3D3B] text-white py-3 px-4 sm:px-8 border-b border-white/10 shadow-sm">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <Link to="/" className="flex items-center space-x-2.5 group">
+          <Link to="/" className="inline-flex items-center space-x-2.5 bg-white/95 px-2.5 py-1 rounded-xl shadow-xs border border-white/80 group transition-transform duration-200 hover:scale-105">
             <img
               src={brandLogo}
               alt="Safety Line"
-              className="h-8 sm:h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+              className="h-7 sm:h-8 w-auto object-contain"
             />
-            <span className="font-serif font-black text-sm tracking-[0.16em] uppercase">
-              <span className="text-[#EA2227]">SAFETY</span> <span className="text-white">LINE</span>
+            <span className="font-display font-black text-sm tracking-[0.16em] uppercase leading-none whitespace-nowrap">
+              <span className="text-[#EA2227]">SAFETY</span> <span className="text-black">LINE</span>
             </span>
           </Link>
 
@@ -96,7 +96,7 @@ export default function BlogList() {
         </div>
       </header>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 pt-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7 pt-2">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
           <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#FF5A36] font-bold">
@@ -287,7 +287,7 @@ export default function BlogList() {
         )}
 
         {/* Wholesale & OEM Inquiry CTA */}
-        <div className="bg-[#0B3D3B] text-white rounded-2xl p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="bg-[#0B3D3B] text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1.5 text-center md:text-left max-w-xl">
             <p className="text-[11px] font-mono uppercase tracking-widest text-[#D9F0EC] font-bold">
               Direct Manufacturing

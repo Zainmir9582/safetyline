@@ -81,8 +81,11 @@ export default function InquiryLoadingModal({
         </button>
 
         <div className="p-6 sm:p-8 pb-4 border-b border-white/10">
-          <p className="text-[11px] font-mono text-slate-300 uppercase tracking-wider mb-1">
-            Safety Line · Sialkot, Pakistan
+          <p className="text-[11px] font-mono text-slate-300 uppercase tracking-wider mb-1.5 flex items-center gap-2">
+            <span className="inline-flex items-center gap-1 bg-white/95 px-2 py-0.5 rounded font-black">
+              <span className="text-[#EA2227]">SAFETY</span> <span className="text-black">LINE</span>
+            </span>
+            <span>· Sialkot, Pakistan</span>
           </p>
           <h3 className="text-xl sm:text-2xl font-display font-bold tracking-tight text-white">
             Request a Quote or Sample

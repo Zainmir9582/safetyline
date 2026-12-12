@@ -146,14 +146,14 @@ export default function CategoryHub({
         className="fixed top-0 left-0 right-0 z-50 bg-[#0B3D3B] text-white py-3.5 px-4 sm:px-8 border-b border-white/10 shadow-md"
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <Link to="/" className="flex items-center space-x-3 cursor-pointer group shrink-0">
+          <Link to="/" className="inline-flex items-center space-x-2.5 bg-white/95 px-3 py-1.5 rounded-xl shadow-xs border border-white/80 cursor-pointer group shrink-0 transition-transform duration-200 hover:scale-105">
             <img
               src={brandLogo}
               alt="Safety Line Logo"
-              className="h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+              className="h-7 sm:h-8 w-auto object-contain"
             />
             <span className="font-display font-black text-sm uppercase tracking-wider leading-none whitespace-nowrap">
-              <span className="text-[#EA2227]">SAFETY</span> <span className="text-white">LINE</span>
+              <span className="text-[#EA2227]">SAFETY</span> <span className="text-black">LINE</span>
             </span>
           </Link>
 
@@ -272,7 +272,7 @@ export default function CategoryHub({
       {/* Hero Section */}
       <section
         id="hero-section"
-        className="relative pt-24 sm:pt-28 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8 bg-[#0B3D3B] text-white overflow-hidden"
+        className="relative pt-20 sm:pt-22 pb-7 sm:pb-9 px-4 sm:px-6 lg:px-8 bg-[#0B3D3B] text-white overflow-hidden"
       >
         {/* Background Image with Clean Scrim */}
         <div className="absolute inset-0 z-0 pointer-events-none">
@@ -289,9 +289,12 @@ export default function CategoryHub({
         </div>
 
         <div className="max-w-7xl mx-auto relative z-10">
-          <div className="max-w-3xl space-y-3.5">
-            <p className="text-xs font-mono font-bold tracking-[0.18em] uppercase text-[#D9F0EC]">
-              {isGearwear ? 'Safety Line · Gearwear' : 'Safety Line · Accessories'}
+          <div className="max-w-3xl space-y-2.5">
+            <p className="text-xs font-mono font-bold tracking-[0.18em] uppercase text-[#D9F0EC] flex items-center gap-2">
+              <span className="inline-flex items-center gap-1 bg-white/95 px-2 py-0.5 rounded font-black">
+                <span className="text-[#EA2227]">SAFETY</span> <span className="text-black">LINE</span>
+              </span>
+              <span>· {isGearwear ? 'Gearwear' : 'Accessories'}</span>
             </p>
 
             <motion.h1
@@ -328,8 +331,8 @@ export default function CategoryHub({
       )}
 
       {/* Manufacturing Standards Section */}
-      <section id="features-section" className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
+      <section id="features-section" className="py-10 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
+        <div className="text-center max-w-2xl mx-auto space-y-2">
           <p className="text-xs font-mono font-bold uppercase tracking-widest text-[#FF5A36]">
             Manufacturing Quality
           </p>
@@ -343,11 +346,11 @@ export default function CategoryHub({
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {categoryFeatures.map((f, idx) => (
-            <div key={idx} className="bg-white p-6 rounded-2xl border border-slate-200 space-y-3 flex flex-col justify-between">
-              <div className="space-y-2.5">
-                <div className="bg-[#D9F0EC] p-3 rounded-xl inline-block">
+            <div key={idx} className="bg-white p-5 rounded-2xl border border-slate-200 space-y-2.5 flex flex-col justify-between">
+              <div className="space-y-2">
+                <div className="bg-[#D9F0EC] p-2.5 rounded-xl inline-block">
                   {f.icon}
                 </div>
                 <h3 className="font-display font-bold text-base text-[#0B3D3B]">
@@ -361,7 +364,7 @@ export default function CategoryHub({
           ))}
         </div>
 
-        <div className="bg-[#0B3D3B] text-white p-8 sm:p-10 rounded-3xl grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+        <div className="bg-[#0B3D3B] text-white p-6 sm:p-7 rounded-3xl grid grid-cols-1 md:grid-cols-3 gap-5 items-center">
           <div className="space-y-1 md:col-span-1">
             <span className="text-[#D9F0EC] font-mono text-xs font-bold uppercase tracking-wider block">Production Standards</span>
             <h3 className="font-display font-extrabold text-2xl text-white">Sialkot Manufacturing Quality</h3>
@@ -381,19 +384,19 @@ export default function CategoryHub({
       </section>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-slate-200 py-12 text-slate-600 font-sans text-xs">
+      <footer className="bg-white border-t border-slate-200 py-8 text-slate-600 font-sans text-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
-            <div className="space-y-4">
-              <div className="flex items-baseline space-x-1">
-                <span className="font-serif font-black text-xs uppercase tracking-wider">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+            <div className="space-y-3">
+              <div className="flex items-baseline space-x-1.5">
+                <span className="font-serif font-black text-sm uppercase tracking-wider">
                   <span className="text-[#EA2227]">SAFETY</span> <span className="text-black">LINE</span>
                 </span>
-                <span className="text-[10px] font-mono font-bold text-[#FF5A36] uppercase ml-1">
+                <span className="text-xs font-mono font-bold text-[#FF5A36] uppercase ml-1">
                   &middot; {isGearwear ? 'GEARWEAR' : 'ACCESSORIES'}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-500 leading-relaxed">
+              <p className="text-[13px] text-slate-600 leading-relaxed">
                 {isGearwear
                   ? 'Protective gloves, tactical, motorsport, golf, cycling handwear, fishing apparel, and weightlifting gear manufactured in Sialkot.'
                   : 'Gymwear, fitness apparel, combed cotton t-shirts, jackets, hoodies, and summer or winter tracksuits manufactured in Sialkot.'}
@@ -404,24 +407,24 @@ export default function CategoryHub({
                   href={isGearwear ? settings.instagramGearwear : settings.instagramHosiery}
                   target="_blank"
                   referrerPolicy="no-referrer"
-                  className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-white font-mono text-[11px] font-bold transition-opacity hover:opacity-90 ${
+                  className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl text-white font-mono text-xs font-bold transition-opacity hover:opacity-90 ${
                     isGearwear
                       ? 'bg-gradient-to-r from-[#E1306C] to-[#FF5A36]'
                       : 'bg-gradient-to-r from-[#833AB4] to-[#E1306C]'
                   }`}
                 >
-                  <Instagram className="w-3.5 h-3.5 shrink-0" />
+                  <Instagram className="w-4 h-4 shrink-0" />
                   <span>{isGearwear ? '@safetyline_industries_official' : '@safetylineindustries__official'}</span>
-                  <ExternalLink className="w-3 h-3 opacity-70" />
+                  <ExternalLink className="w-3.5 h-3.5 opacity-70" />
                 </a>
               </div>
             </div>
 
             <div>
-              <h4 className="font-display font-bold text-xs text-[#0B3D3B] uppercase tracking-wider mb-3">
+              <h4 className="font-display font-bold text-sm text-[#0B3D3B] uppercase tracking-wider mb-3">
                 {isGearwear ? 'Gearwear' : 'Accessories'}
               </h4>
-              <ul className="space-y-2 text-slate-600">
+              <ul className="space-y-2 text-[13px] text-slate-600">
                 <li><button onClick={() => navScroll(windowsSectionId)} className="hover:text-[#0B3D3B] cursor-pointer">Browse Categories</button></li>
                 <li><button onClick={() => navScroll('features-section')} className="hover:text-[#0B3D3B] cursor-pointer">Quality Standards</button></li>
                 <li><Link to="/about" className="hover:text-[#0B3D3B] cursor-pointer">Factory Capabilities</Link></li>
@@ -430,10 +433,10 @@ export default function CategoryHub({
             </div>
 
             <div>
-              <h4 className="font-display font-bold text-xs text-[#0B3D3B] uppercase tracking-wider mb-3">
+              <h4 className="font-display font-bold text-sm text-[#0B3D3B] uppercase tracking-wider mb-3">
                 Company
               </h4>
-              <ul className="space-y-2 text-slate-600">
+              <ul className="space-y-2 text-[13px] text-slate-600">
                 <li><Link to="/" className="hover:text-[#0B3D3B] font-semibold">Home</Link></li>
                 <li>
                   <Link to={isGearwear ? '/accessories' : '/gearwear'} className="hover:text-[#0B3D3B]">
@@ -441,32 +444,32 @@ export default function CategoryHub({
                   </Link>
                 </li>
                 <li><Link to="/blog" className="hover:text-[#0B3D3B]">Buyer Guides</Link></li>
-                <li><Link to="/about" className="hover:text-[#0B3D3B]">About Safety Line</Link></li>
+                <li><Link to="/about" className="hover:underline">About <span className="text-[#EA2227] font-semibold">Safety</span> <span className="text-black font-semibold">Line</span></Link></li>
                 <li><Link to="/contact" className="hover:text-[#0B3D3B]">Contact Us</Link></li>
               </ul>
             </div>
 
-            <div className="space-y-3">
-              <h4 className="font-display font-bold text-xs text-[#0B3D3B] uppercase tracking-wider mb-3">
+            <div className="space-y-2.5">
+              <h4 className="font-display font-bold text-sm text-[#0B3D3B] uppercase tracking-wider mb-3">
                 Contact
               </h4>
-              <ul className="space-y-2 text-xs">
+              <ul className="space-y-2 text-[13px]">
                 <li className="flex items-center space-x-2">
-                  <Mail className="w-3.5 h-3.5 text-[#FF5A36] shrink-0" />
+                  <Mail className="w-4 h-4 text-[#FF5A36] shrink-0" />
                   <a href={`mailto:${settings.contactEmail}`} className="text-slate-700 hover:text-[#0B3D3B] font-mono font-medium transition-colors">
                     {settings.contactEmail}
                   </a>
                 </li>
                 {settings.salesEmail && (
                   <li className="flex items-center space-x-2">
-                    <Mail className="w-3.5 h-3.5 text-[#0B3D3B] shrink-0" />
+                    <Mail className="w-4 h-4 text-[#0B3D3B] shrink-0" />
                     <a href={`mailto:${settings.salesEmail}`} className="text-slate-700 hover:text-[#0B3D3B] font-mono font-medium transition-colors">
                       {settings.salesEmail}
                     </a>
                   </li>
                 )}
                 <li className="flex items-center space-x-2">
-                  <Mail className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                  <Mail className="w-4 h-4 text-amber-600 shrink-0" />
                   <a
                     href={`mailto:${settings.companyPersonalEmail || 'safetylineindustriesofficial@gmail.com'}`}
                     className="text-slate-700 hover:text-amber-700 font-mono font-medium transition-colors break-all"
@@ -475,20 +478,20 @@ export default function CategoryHub({
                   </a>
                 </li>
                 <li className="flex items-center space-x-2">
-                  <PhoneCall className="w-3.5 h-3.5 text-[#FF5A36] shrink-0" />
+                  <PhoneCall className="w-4 h-4 text-[#FF5A36] shrink-0" />
                   <a href={`tel:${settings.contactPhone.replace(/\s+/g, '')}`} className="font-mono text-slate-700 hover:text-[#0B3D3B] transition-colors font-medium">
                     {settings.contactPhone}
                   </a>
                 </li>
-                <li className="flex items-start space-x-2 pt-1 text-[11px] text-slate-500">
-                  <MapPin className="w-3.5 h-3.5 text-slate-400 mt-0.5 shrink-0" />
+                <li className="flex items-start space-x-2 pt-0.5 text-[13px] text-slate-500">
+                  <MapPin className="w-4 h-4 text-slate-400 mt-0.5 shrink-0" />
                   <span>Sialkot, Pakistan</span>
                 </li>
               </ul>
             </div>
           </div>
 
-          <div className="border-t border-slate-200 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-400 font-mono">
+          <div className="border-t border-slate-200 pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-[13px] text-slate-500 font-mono">
             <span>&copy; {new Date().getFullYear()} <span className="text-[#EA2227] font-bold">SAFETY</span> <span className="text-black font-bold">LINE</span>. ALL RIGHTS RESERVED.</span>
             <div className="flex items-center gap-2">
               <Link to="/" className="text-[#0B3D3B] hover:text-[#FF5A36] font-semibold">Home</Link>

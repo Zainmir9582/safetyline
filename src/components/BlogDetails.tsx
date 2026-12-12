@@ -258,13 +258,13 @@ export default function BlogDetails({ slug }: BlogDetailsProps) {
   const shareUrl = typeof window !== 'undefined' ? window.location.href : articleUrl;
 
   return (
-    <div id="blog-details-page" className="bg-[#FAFCFB] min-h-screen pt-20 pb-24 font-sans text-[#1A1A1A]">
+    <div id="blog-details-page" className="bg-[#FAFCFB] min-h-screen pt-18 pb-12 font-sans text-[#1A1A1A]">
       {/* Top Navigation Bar */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B3D3B] text-white py-3.5 px-4 sm:px-8 border-b border-white/10 shadow-sm">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
           <Link to="/" className="flex items-center">
-            <span className="font-display font-extrabold text-sm uppercase tracking-wider">
-              <span className="text-[#EA2227]">SAFETY</span> <span className="text-white">LINE</span>
+            <span className="inline-flex items-center gap-1.5 bg-white/95 px-2.5 py-1 rounded-lg shadow-xs border border-white/80 font-display font-black text-sm uppercase tracking-wider leading-none">
+              <span className="text-[#EA2227]">SAFETY</span> <span className="text-black">LINE</span>
             </span>
           </Link>
 
@@ -306,7 +306,7 @@ export default function BlogDetails({ slug }: BlogDetailsProps) {
         schema={articleSchemas}
       />
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 pt-8">
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 pt-5">
         {/* Navigation Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-500">
           <Link to="/" className="hover:text-[#0B3D3B] transition-colors">
@@ -386,7 +386,7 @@ export default function BlogDetails({ slug }: BlogDetailsProps) {
         </div>
 
         {/* Article Body */}
-        <article className="bg-white p-7 sm:p-10 rounded-2xl border border-slate-200 shadow-xs space-y-7">
+        <article className="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-xs space-y-5">
           <p className="text-base sm:text-lg font-normal text-slate-700 leading-relaxed border border-slate-200 bg-[#FAFCFB] p-5 rounded-xl">
             {article.excerpt}
           </p>

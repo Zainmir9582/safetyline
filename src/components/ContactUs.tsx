@@ -32,13 +32,13 @@ export default function ContactUs({ settings }: ContactUsProps) {
   )}`;
 
   return (
-    <div id="contact-us-container" className="bg-[#FAFCFB] min-h-screen pt-20 pb-24 font-sans text-[#1A1A1A]">
+    <div id="contact-us-container" className="bg-[#FAFCFB] min-h-screen pt-18 pb-12 font-sans text-[#1A1A1A]">
       {/* Sticky Top Navigation Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B3D3B] text-white py-3.5 px-4 sm:px-8 border-b border-white/10 shadow-sm">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link to="/" className="flex items-center cursor-pointer">
-            <span className="font-serif font-black text-sm uppercase tracking-wider">
-              <span className="text-[#EA2227]">SAFETY</span> <span className="text-white">LINE</span>
+            <span className="inline-flex items-center gap-1.5 bg-white/95 px-2.5 py-1 rounded-lg shadow-xs border border-white/80 font-display font-black text-sm uppercase tracking-wider leading-none">
+              <span className="text-[#EA2227]">SAFETY</span> <span className="text-black">LINE</span>
             </span>
           </Link>
 
@@ -91,7 +91,7 @@ export default function ContactUs({ settings }: ContactUsProps) {
         ]}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 pt-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 pt-4">
         {/* Breadcrumbs */}
         <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-xs font-mono text-slate-500">
           <Link to="/" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">
@@ -140,16 +140,19 @@ export default function ContactUs({ settings }: ContactUsProps) {
         </div>
 
         {/* 2-Column Contact Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left Column: Direct Contacts */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="bg-[#0B3D3B] text-white p-8 rounded-2xl space-y-6 shadow-sm">
+          <div className="lg:col-span-6 space-y-4">
+            <div className="bg-[#0B3D3B] text-white p-6 sm:p-7 rounded-2xl space-y-5 shadow-sm">
               <div className="space-y-1.5">
                 <span className="text-[#D9F0EC] font-mono text-xs uppercase tracking-wider block font-bold">
                   Headquarters &amp; Factory
                 </span>
-                <h2 className="font-display text-2xl font-extrabold tracking-tight text-white">
-                  Safety Line Industries
+                <h2 className="font-display text-2xl font-extrabold tracking-tight text-white flex items-center gap-2 flex-wrap">
+                  <span className="inline-flex items-center gap-1.5 bg-white/95 px-2.5 py-0.5 rounded-lg">
+                    <span className="text-[#EA2227]">Safety</span> <span className="text-black">Line</span>
+                  </span>
+                  <span>Industries</span>
                 </h2>
                 <p className="text-white/80 font-normal text-xs leading-relaxed">
                   Our manufacturing plant and showroom in Sialkot welcome international buyers, brands, and wholesale partners.
@@ -284,7 +287,13 @@ export default function ContactUs({ settings }: ContactUsProps) {
                         className="col-span-full flex items-center space-x-2 bg-white/10 hover:bg-white/20 p-2.5 rounded-lg transition-colors duration-200 text-white"
                       >
                         <Facebook className="w-3.5 h-3.5 shrink-0" />
-                        <span className="text-[11px] truncate">Facebook: Safety Line Official</span>
+                        <span className="text-[11px] truncate flex items-center gap-1.5">
+                          <span>Facebook:</span>
+                          <span className="inline-flex items-center gap-1 bg-white/95 px-1.5 py-0.5 rounded font-bold">
+                            <span className="text-[#EA2227]">Safety</span> <span className="text-black">Line</span>
+                          </span>
+                          <span>Official</span>
+                        </span>
                       </a>
                     )}
                   </div>
@@ -320,7 +329,7 @@ export default function ContactUs({ settings }: ContactUsProps) {
           </div>
 
           {/* Right Column: Departments & Map */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 space-y-4">
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
               <h2 className="font-display text-base font-bold text-[#0B3D3B] uppercase tracking-wider flex items-center gap-2">
                 <Building2 className="w-4 h-4 text-[#FF5A36]" />
@@ -422,11 +431,11 @@ export default function ContactUs({ settings }: ContactUsProps) {
       </div>
 
       {/* Footer */}
-      <footer className="mt-20 border-t border-slate-200 bg-white py-8 px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-slate-500">
+      <footer className="mt-10 border-t border-slate-200 bg-white py-6 px-4 sm:px-8">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-sm font-mono text-slate-600">
           <div className="flex items-center space-x-2">
             <ShieldCheck className="w-4 h-4 text-[#FF5A36]" />
-            <span>Safety Line · Sialkot, Pakistan</span>
+            <span><span className="text-[#EA2227] font-bold">Safety</span> <span className="text-black font-bold">Line</span> · Sialkot, Pakistan</span>
           </div>
           <div className="flex items-center space-x-5 uppercase font-bold">
             <Link to="/" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Home</Link>

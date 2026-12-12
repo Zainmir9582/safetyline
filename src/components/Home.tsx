@@ -91,7 +91,7 @@ export default function Home({ products, settings }: HomeProps) {
          ========================================== */}
       <section 
         id="home-hero"
-        className="relative min-h-[640px] lg:h-[760px] flex items-center px-4 sm:px-8 lg:px-16 bg-[#0B3D3B] text-white overflow-hidden pt-28 pb-16"
+        className="relative min-h-[540px] lg:h-[620px] flex items-center px-4 sm:px-8 lg:px-16 bg-[#0B3D3B] text-white overflow-hidden pt-22 pb-10"
       >
         {/* Real Factory Complex Background Image with High-End Overlay */}
         <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
@@ -273,7 +273,7 @@ export default function Home({ products, settings }: HomeProps) {
       {/* ==========================================
           METRICS STRIP (Full-Bleed Soft Mint Color Block)
          ========================================== */}
-      <section className="bg-[#D9F0EC] border-b border-[#0B3D3B]/10 py-10 px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#D9F0EC] border-b border-[#0B3D3B]/10 py-7 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {metrics.map((m, idx) => (
             <div key={idx} className="space-y-1">
@@ -290,18 +290,18 @@ export default function Home({ products, settings }: HomeProps) {
       {/* ==========================================
           BUSINESS FEATURES (Why Choose Us)
          ========================================== */}
-      <section id="business-features" className="py-24 bg-[#FAFCFB] border-y border-slate-200">
+      <section id="business-features" className="py-12 sm:py-14 bg-[#FAFCFB] border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
+          <div className="text-center max-w-2xl mx-auto mb-9 space-y-2.5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#D9F0EC] text-[#0B3D3B] text-xs font-mono font-bold uppercase tracking-wider">
-              <span>Why Choose Safety Line</span>
+              <span>Why Choose <span className="text-[#EA2227]">Safety</span> <span className="text-black">Line</span></span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-[#0B3D3B] tracking-tight">
               In-House Manufacturing Built For Quality
             </h2>
             <p className="text-slate-600 font-normal text-sm sm:text-base">
-              Explore the four production capabilities behind Safety Line gloves, sportswear, and private-label garment exports from Sialkot.
+              Explore the four production capabilities behind <span className="text-[#EA2227] font-semibold">Safety</span> <span className="text-black font-semibold">Line</span> gloves, sportswear, and private-label garment exports from Sialkot.
             </p>
           </div>
 
@@ -335,10 +335,10 @@ export default function Home({ products, settings }: HomeProps) {
       {/* ==========================================
           LATEST PRODUCTS PREVIEW (DIGITAL CATALOGUE)
          ========================================== */}
-      <section id="latest-products-showcase" className="py-24 bg-white">
+      <section id="latest-products-showcase" className="py-12 sm:py-14 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-9 gap-5">
             <div className="space-y-3">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#D9F0EC] text-[#0B3D3B] text-xs font-mono font-bold uppercase tracking-wider">
                 <span>Featured Catalogue Releases</span>
@@ -389,8 +389,8 @@ export default function Home({ products, settings }: HomeProps) {
       {/* ==========================================
           BLOG HIGHLIGHTS (SEO Growth Engine Preview)
          ========================================== */}
-      <section id="blog-highlights" className="py-24 bg-[#FAFCFB] border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section id="blog-highlights" className="py-12 sm:py-14 bg-[#FAFCFB] border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
           
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-3">
@@ -475,12 +475,12 @@ export default function Home({ products, settings }: HomeProps) {
       {/* ==========================================
           CONTACT PORTAL & INTERACTIVE MAP EMBED
          ========================================== */}
-      <section id="contact-overview" className="py-24 bg-white">
+      <section id="contact-overview" className="py-12 sm:py-14 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             
             {/* Contact Portal Card */}
-            <div className="space-y-8">
+            <div className="space-y-5">
               <div className="space-y-3">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#D9F0EC] text-[#0B3D3B] text-xs font-mono font-bold uppercase tracking-wider">
                   <span>Connect With Our Team</span>

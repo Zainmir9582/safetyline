@@ -47,19 +47,15 @@ export default function ProductDetails({ slug, products }: ProductDetailsProps) 
   const [isHovering, setIsHovering] = useState(false);
   const [zoomPos, setZoomPos] = useState<{ x: number; y: number }>({ x: 50, y: 50 });
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
-  const [selectedSize, setSelectedSize] = useState<string>('');
   const [isFullscreenZoom, setIsFullscreenZoom] = useState(false);
   const [fullscreenScale, setFullscreenScale] = useState<number>(2);
   const [fullscreenZoomPos, setFullscreenZoomPos] = useState<{ x: number; y: number }>({ x: 50, y: 50 });
   const [isInquiryModalOpen, setIsInquiryModalOpen] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
 
-  // Initialize selected size when product loads
+  // Reset gallery state when product loads
   useEffect(() => {
     if (product) {
-      if (product.sizes && product.sizes.length > 0) {
-        setSelectedSize(product.sizes[0]);
-      }
       setActiveIndex(0);
       setIsZoomed(false);
       setZoomPos({ x: 50, y: 50 });
@@ -231,13 +227,13 @@ export default function ProductDetails({ slug, products }: ProductDetailsProps) 
   const parentCategoryLabel = isGearwear ? 'Gearwear' : 'Accessories';
 
   return (
-    <div id="product-details-root" className="bg-[#FAFCFB] min-h-screen pt-20 pb-24 font-sans text-[#1A1A1A]">
+    <div id="product-details-root" className="bg-[#FAFCFB] min-h-screen pt-18 pb-12 font-sans text-[#1A1A1A]">
       {/* Top Navigation Bar */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-[#0B3D3B] text-white py-3.5 px-4 sm:px-8 border-b border-white/10 shadow-sm">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <Link to="/" className="flex items-center cursor-pointer">
-            <span className="font-serif font-black text-sm uppercase tracking-wider">
-              <span className="text-[#EA2227]">SAFETY</span> <span className="text-white">LINE</span>
+            <span className="inline-flex items-center gap-1.5 bg-white/95 px-2.5 py-1 rounded-lg shadow-xs border border-white/80 font-display font-black text-sm uppercase tracking-wider leading-none">
+              <span className="text-[#EA2227]">SAFETY</span> <span className="text-black">LINE</span>
             </span>
           </Link>
 
@@ -282,7 +278,7 @@ export default function ProductDetails({ slug, products }: ProductDetailsProps) 
         schema={productSchemas}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 pt-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 pt-5">
         {/* Breadcrumb */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-xs font-mono text-slate-500">
@@ -319,7 +315,7 @@ export default function ProductDetails({ slug, products }: ProductDetailsProps) 
         </div>
 
         {/* 2-Column Product Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 bg-white p-6 sm:p-10 rounded-2xl border border-slate-200 shadow-xs">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 bg-white p-5 sm:p-7 rounded-2xl border border-slate-200 shadow-xs">
           {/* LEFT: Image Gallery */}
           <div className="lg:col-span-6 space-y-4">
             <div
@@ -477,33 +473,6 @@ export default function ProductDetails({ slug, products }: ProductDetailsProps) 
                 </div>
               </div>
 
-              {/* Available Sizes */}
-              {!isGearwear && product.sizes && product.sizes.length > 0 && (
-                <div className="space-y-2">
-                  <div className="flex justify-between items-center">
-                    <h2 className="font-display font-bold text-[#0B3D3B] text-xs uppercase tracking-wider">
-                      Available Sizes
-                    </h2>
-                    <span className="text-[11px] text-slate-500 font-mono">Selected: {selectedSize}</span>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    {product.sizes.map((s) => (
-                      <button
-                        key={s}
-                        onClick={() => setSelectedSize(s)}
-                        className={`text-xs font-mono font-bold px-3.5 py-1.5 rounded-lg border transition-colors duration-200 cursor-pointer ${
-                          selectedSize === s
-                            ? 'bg-[#0B3D3B] text-white border-[#0B3D3B]'
-                            : 'bg-white hover:bg-slate-50 border-slate-200 text-slate-800'
-                        }`}
-                      >
-                        {s}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
               {/* Key Features */}
               {product.features && product.features.length > 0 && (
                 <div className="space-y-2">
@@ -621,11 +590,11 @@ export default function ProductDetails({ slug, products }: ProductDetailsProps) 
       </div>
 
       {/* Footer */}
-      <footer className="mt-20 border-t border-slate-200 bg-white py-8 px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-slate-500">
+      <footer className="mt-10 border-t border-slate-200 bg-white py-6 px-4 sm:px-8">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4 text-sm font-mono text-slate-600">
           <div className="flex items-center space-x-2">
             <ShieldCheck className="w-4 h-4 text-[#FF5A36]" />
-            <span>Safety Line · {parentCategoryLabel}</span>
+            <span><span className="text-[#EA2227] font-bold">Safety</span> <span className="text-black font-bold">Line</span> · {parentCategoryLabel}</span>
           </div>
           <div className="flex flex-wrap items-center gap-5 uppercase font-bold">
             <Link to="/" className="hover:text-[#0B3D3B] transition-colors cursor-pointer">Home</Link>

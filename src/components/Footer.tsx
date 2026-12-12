@@ -16,12 +16,12 @@ export default function Footer({ settings }: FooterProps) {
   const whatsappUrl = `https://wa.me/${settings.whatsappNumber.replace(/[^0-9]/g, '')}`;
 
   return (
-    <footer id="footer-root" className="bg-white text-slate-600 pt-16 pb-8 border-t border-slate-200 font-sans">
+    <footer id="footer-root" className="bg-white text-slate-600 pt-10 pb-6 border-t border-slate-200 font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-7 mb-7">
           
           {/* Column 1: Brand details */}
-          <div className="space-y-4">
+          <div className="space-y-3">
             <Link
               to="/"
               onClick={scrollTop}
@@ -29,26 +29,26 @@ export default function Footer({ settings }: FooterProps) {
             >
               <div className="flex flex-col">
                 <div className="flex items-baseline space-x-1">
-                  <span className="font-serif text-sm font-black tracking-wider uppercase leading-none transition-colors">
+                  <span className="font-serif text-base font-black tracking-wider uppercase leading-none transition-colors">
                     <span className="text-[#EA2227]">SAFETY</span> <span className="text-black">LINE</span>
                   </span>
                 </div>
-                <span className="text-[8px] font-mono tracking-widest text-[#FF5A36] uppercase font-bold mt-1">
+                <span className="text-[11px] font-mono tracking-widest text-[#FF5A36] uppercase font-bold mt-1">
                   Gloves &amp; Apparel Manufacturers
                 </span>
               </div>
             </Link>
-            <p className="text-xs text-slate-600 leading-relaxed font-normal">
+            <p className="text-sm text-slate-600 leading-relaxed font-normal">
               {settings.slogan}
             </p>
-            <div className="inline-flex items-center gap-1.5 bg-[#D9F0EC] border border-[#0B3D3B]/10 rounded-md px-2.5 py-1 text-[10px] text-[#0B3D3B] font-mono font-bold tracking-wider">
-              <Sparkles className="w-3 h-3 text-[#FF5A36]" />
+            <div className="inline-flex items-center gap-1.5 bg-[#D9F0EC] border border-[#0B3D3B]/10 rounded-md px-2.5 py-1 text-xs text-[#0B3D3B] font-mono font-bold tracking-wider">
+              <Sparkles className="w-3.5 h-3.5 text-[#FF5A36]" />
               <span>Official Digital Catalogue</span>
             </div>
 
             {/* Social Channels */}
-            <div className="pt-2 space-y-2">
-              <span className="block text-[10px] font-mono uppercase text-slate-400 font-bold tracking-wider">
+            <div className="pt-1 space-y-2">
+              <span className="block text-xs font-mono uppercase text-slate-500 font-bold tracking-wider">
                 Official Channels
               </span>
               <div className="space-y-1.5">
@@ -58,11 +58,11 @@ export default function Footer({ settings }: FooterProps) {
                     target="_blank"
                     referrerPolicy="no-referrer"
                     title="Instagram - Gearwear Athletic"
-                    className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-[#E1306C] hover:text-white text-slate-700 border border-slate-200/80 transition-all group text-xs font-medium"
+                    className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-[#E1306C] hover:text-white text-slate-700 border border-slate-200/80 transition-all group text-[13px] font-medium"
                   >
-                    <Instagram className="w-3.5 h-3.5 text-[#E1306C] group-hover:text-white shrink-0 transition-colors" />
-                    <span className="text-[11px] font-mono">IG: Gearwear</span>
-                    <ExternalLink className="w-2.5 h-2.5 ml-auto opacity-50" />
+                    <Instagram className="w-4 h-4 text-[#E1306C] group-hover:text-white shrink-0 transition-colors" />
+                    <span className="text-xs font-mono">IG: Gearwear</span>
+                    <ExternalLink className="w-3 h-3 ml-auto opacity-50" />
                   </a>
                 )}
                 {settings.instagramHosiery && (
@@ -71,11 +71,11 @@ export default function Footer({ settings }: FooterProps) {
                     target="_blank"
                     referrerPolicy="no-referrer"
                     title="Instagram - Accessories & Hosiery"
-                    className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-[#833AB4] hover:text-white text-slate-700 border border-slate-200/80 transition-all group text-xs font-medium"
+                    className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-[#833AB4] hover:text-white text-slate-700 border border-slate-200/80 transition-all group text-[13px] font-medium"
                   >
-                    <Instagram className="w-3.5 h-3.5 text-[#833AB4] group-hover:text-white shrink-0 transition-colors" />
-                    <span className="text-[11px] font-mono">IG: Accessories</span>
-                    <ExternalLink className="w-2.5 h-2.5 ml-auto opacity-50" />
+                    <Instagram className="w-4 h-4 text-[#833AB4] group-hover:text-white shrink-0 transition-colors" />
+                    <span className="text-xs font-mono">IG: Accessories</span>
+                    <ExternalLink className="w-3 h-3 ml-auto opacity-50" />
                   </a>
                 )}
               </div>
@@ -107,10 +107,10 @@ export default function Footer({ settings }: FooterProps) {
 
           {/* Column 2: Collections */}
           <div>
-            <h3 className="font-display text-[#0B3D3B] font-bold text-xs tracking-wider uppercase mb-4">
+            <h3 className="font-display text-[#0B3D3B] font-bold text-sm tracking-wider uppercase mb-3">
               Product Categories
             </h3>
-            <ul className="space-y-2.5 text-xs">
+            <ul className="space-y-2 text-[13px]">
               <li>
                 <Link
                   to="/gearwear"
@@ -143,10 +143,10 @@ export default function Footer({ settings }: FooterProps) {
 
           {/* Column 3: Corporate & Heritage */}
           <div>
-            <h3 className="font-display text-[#0B3D3B] font-bold text-xs tracking-wider uppercase mb-4">
+            <h3 className="font-display text-[#0B3D3B] font-bold text-sm tracking-wider uppercase mb-3">
               Company &amp; Standards
             </h3>
-            <ul className="space-y-2.5 text-xs">
+            <ul className="space-y-2 text-[13px]">
               <li>
                 <Link
                   to="/about"
@@ -178,13 +178,13 @@ export default function Footer({ settings }: FooterProps) {
           </div>
 
           {/* Column 4: Contact info */}
-          <div className="space-y-3">
-            <h3 className="font-display text-[#0B3D3B] font-bold text-xs tracking-wider uppercase mb-4">
+          <div className="space-y-2.5">
+            <h3 className="font-display text-[#0B3D3B] font-bold text-sm tracking-wider uppercase mb-3">
               Headquarters & Desk
             </h3>
-            <ul className="space-y-2.5 text-xs">
+            <ul className="space-y-2 text-[13px]">
               <li className="flex items-start space-x-2">
-                <MapPin className="w-3.5 h-3.5 text-[#FF5A36] mt-0.5 shrink-0" />
+                <MapPin className="w-4 h-4 text-[#FF5A36] mt-0.5 shrink-0" />
                 <div className="flex flex-col">
                   <span className="font-normal leading-relaxed text-slate-600">{settings.officeAddress}</span>
                   {settings.googleMapsUrl && (
@@ -192,36 +192,36 @@ export default function Footer({ settings }: FooterProps) {
                       href={settings.googleMapsUrl}
                       target="_blank"
                       referrerPolicy="no-referrer"
-                      className="inline-flex items-center gap-1 text-[11px] text-[#0B3D3B] hover:text-[#FF5A36] font-medium transition-colors mt-0.5"
+                      className="inline-flex items-center gap-1 text-xs text-[#0B3D3B] hover:text-[#FF5A36] font-medium transition-colors mt-0.5"
                     >
                       <span>Open in Google Maps</span>
-                      <ExternalLink className="w-2.5 h-2.5" />
+                      <ExternalLink className="w-3 h-3" />
                     </a>
                   )}
                 </div>
               </li>
               <li className="flex items-center space-x-2">
-                <Phone className="w-3.5 h-3.5 text-[#FF5A36] shrink-0" />
+                <Phone className="w-4 h-4 text-[#FF5A36] shrink-0" />
                 <a href={`tel:${settings.contactPhone.replace(/\s+/g, '')}`} className="font-mono text-slate-600 hover:text-[#0B3D3B] transition-colors font-semibold">
                   {settings.contactPhone}
                 </a>
               </li>
               <li className="flex items-center space-x-2">
-                <Mail className="w-3.5 h-3.5 text-[#FF5A36] shrink-0" />
+                <Mail className="w-4 h-4 text-[#FF5A36] shrink-0" />
                 <a href={`mailto:${settings.contactEmail}`} className="text-slate-600 hover:text-[#0B3D3B] transition-colors font-medium">
                   {settings.contactEmail}
                 </a>
               </li>
               {settings.salesEmail && (
                 <li className="flex items-center space-x-2">
-                  <Mail className="w-3.5 h-3.5 text-[#0B3D3B] shrink-0" />
+                  <Mail className="w-4 h-4 text-[#0B3D3B] shrink-0" />
                   <a href={`mailto:${settings.salesEmail}`} className="text-slate-600 hover:text-[#0B3D3B] transition-colors font-medium">
                     {settings.salesEmail}
                   </a>
                 </li>
               )}
               <li className="flex items-center space-x-2">
-                <Mail className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+                <Mail className="w-4 h-4 text-amber-600 shrink-0" />
                 <a 
                   href={`mailto:${settings.companyPersonalEmail || 'safetylineindustriesofficial@gmail.com'}`} 
                   className="text-slate-600 hover:text-amber-700 transition-colors font-medium break-all"
@@ -236,18 +236,18 @@ export default function Footer({ settings }: FooterProps) {
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-slate-200 pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="text-[11px] text-slate-500 font-medium tracking-wider">
+        <div className="border-t border-slate-200 pt-4 flex flex-col md:flex-row items-center justify-between gap-3">
+          <div className="text-xs sm:text-[13px] text-slate-600 font-medium tracking-wider">
             &copy; {currentYear} <span className="text-[#EA2227] font-bold">SAFETY</span> <span className="text-black font-bold">LINE</span> APPAREL INDUSTRIES INC. ALL RIGHTS RESERVED.
           </div>
           
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
-              <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Sialkot, Pakistan</span>
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Sialkot, Pakistan</span>
             </div>
             <div className="h-3 w-px bg-slate-200"></div>
-            <span className="border border-slate-200 bg-[#FAFCFB] rounded px-2 py-0.5 text-slate-500 text-[9px] font-mono">
+            <span className="border border-slate-200 bg-[#FAFCFB] rounded px-2.5 py-0.5 text-slate-600 text-[11px] font-mono">
               Est. 2008 • Direct OEM Exports
             </span>
           </div>

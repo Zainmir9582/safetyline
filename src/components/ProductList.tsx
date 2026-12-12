@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { Search, SlidersHorizontal, ArrowRight, Layers, Sparkles, X } from 'lucide-react';
+import { Search, ArrowRight, Layers, Sparkles, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { navigate } from '../lib/router';
 import { Product, Category } from '../types';
@@ -14,13 +14,12 @@ interface ProductListProps {
 
 export default function ProductList({ categorySlug, products, categories }: ProductListProps) {
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedSize, setSelectedSize] = useState<string>('All');
 
   const currentCategory = useMemo(() => {
     return categories.find(c => c.slug === categorySlug);
   }, [categories, categorySlug]);
 
-  // Filter products by category, search, and sizes
+  // Filter products by category and search
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
       if (p.status !== 'Active') return false;
@@ -33,26 +32,9 @@ export default function ProductList({ categorySlug, products, categories }: Prod
         p.productCode.toLowerCase().includes(s) ||
         p.material.toLowerCase().includes(s);
 
-      const matchesSize = selectedSize === 'All' || p.sizes.includes(selectedSize);
-
-      return matchesSearch && matchesSize;
+      return matchesSearch;
     });
-  }, [products, currentCategory, searchQuery, selectedSize]);
-
-  // Extract all available sizes for dynamic filtering dropdowns
-  const filterOptions = useMemo(() => {
-    const sizesSet = new Set<string>();
-
-    products.forEach((p) => {
-      if (p.status === 'Active' && currentCategory && p.categoryId === currentCategory.id) {
-        p.sizes.forEach(s => sizesSet.add(s));
-      }
-    });
-
-    return {
-      sizes: ['All', ...Array.from(sizesSet)]
-    };
-  }, [products, currentCategory]);
+  }, [products, currentCategory, searchQuery]);
 
   const itemListSchema = useMemo(() => {
     if (!currentCategory) return null;
@@ -79,7 +61,7 @@ export default function ProductList({ categorySlug, products, categories }: Prod
   }, [currentCategory, filteredProducts]);
 
   return (
-    <div id="product-list-container" className="bg-[#FAFCFB] min-h-screen pt-28 pb-24 font-sans text-[#1A1A1A]">
+    <div id="product-list-container" className="bg-[#FAFCFB] min-h-screen pt-22 pb-12 font-sans text-[#1A1A1A]">
       <SEO 
         title={`${currentCategory?.name || (categorySlug === 'gearwear' ? 'Gearwear' : 'Accessories')} Collection | Safety Line`}
         description={currentCategory?.description || 'Browse Safety Line protective gloves, motorsport handwear, and performance athletic apparel.'}
@@ -87,7 +69,7 @@ export default function ProductList({ categorySlug, products, categories }: Prod
         schema={itemListSchema}
       />
       
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         
         {/* Navigation Breadcrumbs */}
         <div className="flex items-center space-x-2 text-xs font-mono text-slate-500">
@@ -100,7 +82,7 @@ export default function ProductList({ categorySlug, products, categories }: Prod
         <div className="text-center max-w-3xl mx-auto space-y-4">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-md bg-[#D9F0EC] text-[#0B3D3B] text-xs font-mono font-bold tracking-wider uppercase">
             <Sparkles className="w-3.5 h-3.5 text-[#FF5A36]" />
-            <span>Safety Line Product Catalogue</span>
+            <span><span className="text-[#EA2227]">Safety</span> <span className="text-black">Line</span> Product Catalogue</span>
           </div>
           <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-[#0B3D3B] tracking-tight">
             {currentCategory?.name || (categorySlug === 'gearwear' ? 'Gearwear' : 'Accessories')}
@@ -126,44 +108,19 @@ export default function ProductList({ categorySlug, products, categories }: Prod
             />
           </div>
 
-          {/* Sizes & Colors dropdown filters */}
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center space-x-1.5 text-slate-400 text-xs font-mono uppercase tracking-wider font-bold">
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>Filters:</span>
-            </div>
-
-            {/* Size Dropdown - Hidden for gearwear */}
-            {currentCategory !== 'gearwear' && (
-              <select
-                id="filter-size-select"
-                value={selectedSize}
-                onChange={(e) => setSelectedSize(e.target.value)}
-                className="bg-[#FAFCFB] border border-slate-200 rounded-lg px-3.5 py-2 text-xs font-medium text-slate-800 outline-none focus:border-[#0B3D3B] cursor-pointer transition-colors"
-              >
-                {filterOptions.sizes.map(size => (
-                  <option key={size} value={size}>
-                    {size === 'All' ? 'All Sizes' : `Size: ${size}`}
-                  </option>
-                ))}
-              </select>
-            )}
-
-            {/* Clear Filters Button */}
-            {(searchQuery !== '' || selectedSize !== 'All') && (
+          {/* Clear Search Button */}
+          {searchQuery !== '' && (
+            <div className="flex flex-wrap items-center gap-3">
               <button
                 id="clear-filters-btn"
-                onClick={() => {
-                  setSearchQuery('');
-                  setSelectedSize('All');
-                }}
+                onClick={() => setSearchQuery('')}
                 className="text-xs text-[#FF5A36] hover:text-[#e44e2b] font-bold tracking-wider uppercase transition-colors inline-flex items-center gap-1 cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
                 <span>Reset</span>
               </button>
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
         {/* Dynamic Products Grid (4 per row desktop, 2 per row tablet, 1 on mobile) */}
@@ -187,16 +144,13 @@ export default function ProductList({ categorySlug, products, categories }: Prod
               No matching products found
             </h3>
             <p className="text-slate-500 font-normal text-sm max-w-sm mx-auto">
-              Try clearing search terms or selecting a different size attribute.
+              Try clearing your search terms to view all products in this collection.
             </p>
             <button
-              onClick={() => {
-                setSearchQuery('');
-                setSelectedSize('All');
-              }}
+              onClick={() => setSearchQuery('')}
               className="bg-[#0B3D3B] hover:bg-[#072725] text-white px-5 py-2.5 rounded-lg text-xs font-bold tracking-wider uppercase transition-colors cursor-pointer"
             >
-              Reset Filters
+              Reset Search
             </button>
           </div>
         )}
